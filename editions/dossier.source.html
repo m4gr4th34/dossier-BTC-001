@@ -1,28 +1,27 @@
 <!--edition
-eyebrow: An Open Dossier · <b>NNN</b>
-title: Audit Trail — @@TITLE@@
-byline: @@NAME@@ · companion verification record
+eyebrow: An Open Dossier · <b>BTC-001</b>
+title: Audit Trail — A Better Bitcoin
+byline: Irfan Ali-Khan · companion verification record
 active: dossier.html
 -->
 <!--slot:body-->
 <div class="statusbar">
-    <span class="chip"><span class="dot t"></span>avenues&nbsp;<b>N surveyed</b></span>
-    <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>N (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>N verified · N flagged</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>N resolved · N open</b></span>
+    <span class="chip"><span class="dot t"></span>claims&nbsp;<b>17 on the landscape · 81 in the ledger</b></span>
+    <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>3 (all signposted, none adopted)</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>12 verified · 12 flagged · 60 reported</b></span>
+    <span class="chip"><span class="dot o"></span>findings&nbsp;<b>54 resolved · 17 open</b></span>
   </div>
 
-<!-- ============================================================
-     SURVEY-shaped audit trail. For a survey the citation audit is
-     the centrepiece (most verification weight sits there, since
-     there is no single headline number), so it leads. Red-team
-     findings follow. The pipeline is unchanged machinery.
-     ============================================================ -->
+<section>
+  <div class="kicker coral">READ THIS FIRST</div>
+  <h2>What “verified” means on this page</h2>
+  <p class="lede">This chapter was researched, drafted and checked by an AI system in a single session on 11 and 12 December 2026. No human has reviewed any claim, and no person has opened any source. “Verified” below means that an automated reader fetched the document and reported that it says what the chapter says it says. “Read twice” means a second automated pass the same day re-extracted the specific numbers the chapter uses and they matched. “Flagged” means only an abstract, a draft or a secondary copy was read. Many pages were served as stored copies with a retrieval date, not live. Documents from project teams, companies, institutes that do not publish through journals, public data sites and the press are marked REPORTED whether or not their wording was confirmed, because where a claim comes from is the point of that label. The arithmetic checks (83 of them) recompute sums from the numbers the chapter states; they do not check that the inputs are right.</p>
+</section>
 
 <section>
   <div class="kicker violet">SOURCES — THE CENTREPIECE</div>
   <h2>Citation audit</h2>
-  <p class="lede">In a survey, the citations carry the verification weight: every avenue stands on its sources, so every source is checked against the primary work or triangulated through three or more independent citing works. Interested-party sources (vendor roadmaps, press releases) are marked REPORTED, not verified — the provenance is the point.</p>
+  <p class="lede">Every source the chapters cite, grouped by how it was read; sources cited only in Chapter 2 are marked [Ch. 2] and listed after Chapter 1's. Peer-reviewed papers and standards-body documents can be verified; everything else is reported.</p>
   <table>
     <thead><tr><th>#</th><th>Reference</th><th>Status</th></tr></thead>
     <tbody id="cites"></tbody>
@@ -31,36 +30,310 @@ active: dossier.html
 
 <section>
   <div class="kicker coral">ADVERSARIAL REVIEW</div>
-  <h2>Red-team findings</h2>
-  <p class="lede">A hostile pass over the finished survey, published with it. Resolved findings were fixed before launch; open findings are stated as caveats in the avenues themselves.</p>
+  <h2>Findings</h2>
+  <p class="lede">Findings marked D were caught while drafting, when a second automated pass re-read the numbers that carry the argument. Findings marked R come from a hostile-referee pass by a fresh AI session that had not seen the chapter being written; where a referee finding was only partly fixed, the remainder is listed separately with a b. Findings marked O are open questions for the author or standing limits of this draft. Resolved findings were fixed in the text; open ones are stated as caveats in the chapter itself.</p>
 
-  <!-- RESOLVED FINDING EXAMPLE -->
   <details class="finding resolved">
-    <summary><span class="tag res">RESOLVED</span>DESCRIBE WHAT WAS CAUGHT AND FIXED</summary>
-    <div class="body">What was wrong, how it was found, what was corrected. The catch is the point — this is armor, not embarrassment. (For a survey, common catches: an avenue mislabeled ESTABLISHED on an interested-party source; a forecast missing its signpost; a REPORTED item stated without its mundane explanation.)</div>
+    <summary><span class="tag res">RESOLVED</span>D1 · Hashrate shares used before the paper's body had been read</summary>
+    <div class="body">The research notes gave the Qubic pool's share of Monero's hashrate (22% on average, 28% in attack windows) as findings of Lee and Kim (AFT 2026). The second pass read only the abstract, which gives no shares, so the draft left them out. After the referee pass the full text was read by an automated reader: the figures are in the body, along with the statement that the share approached or briefly passed half in six-hour windows. The chapter now uses that statement and not the averages.</div>
   </details>
-
-  <!-- OPEN FINDING EXAMPLE -->
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>D2 · A source conflict that was not one (see R2)</summary>
+    <div class="body">The first draft said two accounts differed on whether Qubic reached a majority. That was an artefact of reading one of them only as an abstract. See finding R2.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>D3 · A figure quoted from a part of a report that could not be read</summary>
+    <div class="body">The notes gave the cost of buying a majority of mining hardware as 1.41% of Bitcoin's market value, citing the Cambridge report. The second pass found the dollar figure in the readable text but not the percentage, which sits in a chart. Neither number is used.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>D4 · Split height stated as fact</summary>
+    <div class="body">The notes placed the August 2026 chain split at block 961,632. The mailing-list thread gives the date and the block counts but no split height; 961,632 is where the proposal's mandatory signalling begins. The chapter gives the date and the counts only.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>D5 · A stated total that does not equal the product of its stated inputs</summary>
+    <div class="body">Cambridge reports about 105 W per Ethereum node, about 8,522 nodes and about 7.87 GWh a year. 105 × 8,522 × 8,760 hours is 7.84 GWh. The difference is small and is probably rounding of the per-node figure, but the chapter gives both numbers and the check uses the product. Ledger row E4.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>D6 · Pool share summed from rounded percentages</summary>
+    <div class="body">The notes gave 62.2% for the top three pools, while their three rounded shares add to 62.1%. The chapter computes the share from the block counts (2,639 of 4,243) and the check recomputes it.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>D7 · Upgrade block height not in the source</summary>
+    <div class="body">The notes gave a block height for Zcash's Ironwood activation, citing a research note that does not state one. The height is not used.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>D8 · Unsourced reasoning inside two forecasts</summary>
+    <div class="body">The first drafts of F1 and F2 leaned on a company research note about miner signalling and on a claim about how long past activations took, neither of which the second pass checked. Both forecasts now rest only on facts cited in the chapter.</div>
+  </details>
   <details class="finding">
-    <summary><span class="tag open">OPEN</span>DESCRIBE AN OPEN FINDING</summary>
-    <div class="body">What the risk is, why it's open, what would close it. If the author has made a deliberate choice to leave it open (per-claim waiver), state that here.</div>
+    <summary><span class="tag open">OPEN</span>O1 · Doctrine: reported figures used as premises</summary>
+    <div class="body">The constitution keeps REPORTED material out of the abstract and forbids it as a premise for any higher claim. That cannot hold literally in a chapter whose subject is the record of live networks, where most of the relevant facts come from project teams, institutes and public data sites. Until the author rules, reported figures are attributed where they appear, the conjecture is worded as conditional on them, and this finding stays open.</div>
   </details>
-
-  <!-- Add more findings as needed. Use class="finding resolved" for fixed ones. -->
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>O2 · Doctrine: how wide the REPORTED label should be</summary>
+    <div class="body">The constitution defines REPORTED for non-scientific sources. This chapter applies it more widely: to institute reports that were not journal-reviewed (Cambridge), to public chain-data sites (mempool.space), to proposal texts and mailing-list posts, and to exchange notices. That is the stricter reading, and it means several facts that anyone with a node could recompute still wear a coral label. The author may prefer a separate label for recomputable public data.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>O3 · Sources read only as abstracts, stored copies or relays</summary>
+    <div class="body">Abstract only: Lee and Kim 2026; Gervais et al. 2016; Kwon et al. 2019; Roetteler et al. 2017; Krombholz et al. 2016; Schrottenloher 2026; Aggarwal et al. 2018; Linus et al. 2026. Draft, not the journal text: Budish 2025. arXiv abstract in place of the journal page: Google Quantum AI 2024. First 100,000 characters only: both Cambridge PDFs. Press relay with the original not opened: the Bitwise custody statement, the River and Chainalysis lost-coin estimates, the Orchard disclosure. Stored copies with a retrieval date in place of a live page: mempool.space, BitcoinTreasuries, the mailing-list threads. This list is the chapter's verification debt.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>O4 · Public chain data could not be recomputed here</summary>
+    <div class="body">The workspace could not reach mempool.space directly, so the block height, the fee total and the pool block counts come from stored copies read by an automated reader on 11 December 2026. They were not recomputed from a node. Anyone with a node can do so; the first person to confirm or correct them gets named credit.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>O5 · No human review</summary>
+    <div class="body">The author has not reviewed this draft. No person has opened any source. The three forecasts are proposals drafted by an AI system and are not the author's until he adopts them.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>O6 · Topics researched but left out</summary>
+    <div class="body">The research notes cover more than the chapter uses: the inscriptions episode and the 2025 dispute over data-carrying limits, covenant proposals, the big-block forks' usage figures, Lightning reliability studies, legal actions against mixing services, shielded-pool adoption, and ownership concentration. They were left out for length or because the available sources were press relays. Their absence is a choice, not a finding that they do not matter.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R1 · CRITICAL · The opening misdescribed how BIP 110 failed</summary>
+    <div class="body">The draft said the proposal needed 55% of blocks and that its software split away when a deadline passed. No deadline had passed. 55% was only the early lock-in route; the software was built to reject non-signalling blocks from block 961,632 regardless, the same forcing device used in 2017. Section 01 now says this, and section 07 adds that the device worked in 2017 with wide support and failed in 2026 with almost none, which is evidence for the rival view as much as for the conjecture.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R2 · CRITICAL · An ESTABLISHED card carried the dossier's own inference, and a stated conflict was false</summary>
+    <div class="body">The card 'A permanent subsidy did not keep Monero out of trouble' was labelled ESTABLISHED on Lee and Kim, who never discuss the subsidy; the remark is the Cambridge report's. The card now states only what the paper shows, and the remark is attributed to Cambridge in the text. The claimed disagreement over whether Qubic reached a majority was also false: the paper's body reports brief majorities in six-hour windows, which agrees with Cambridge. The conflict is deleted from the text, the ledger and the standing context. The citation now gives the published venue and DOI.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R3 · CRITICAL · 'Four hidden-inflation bugs' under 'privacy by default' was wrong on both counts</summary>
+    <div class="body">Three of the four systems are optional pools, not private by default, and four was not a count: the chapter's own Liquid flaw is a fifth, and the referee recalls others that this pass did not fetch. The draft also said such flaws cannot be confirmed from the chain, omitting Zcash's turnstile, which bounds what can leave a pool. Section 05 now says 'at least five, four of them in optional pools or side systems', describes the turnstile, and says the list is what this pass found.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R4 · CRITICAL · 'The one fork attempted in 2026' contradicted the research notes</summary>
+    <div class="body">The notes record a second activation attempt in 2026, for BIP 119, with a signalling window open until March 2027. The drafting session re-read the announcement, added it to section 01 and to forecast F1, and removed an unnamed, uncited reference to 'several' failures.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R5 · CRITICAL · 'Bought goods from hundreds of merchants' contradicted the citation card</summary>
+    <div class="body">The 2013 study's authors made 344 transactions of their own with exchanges, vendors and other services. Section 05 now says so.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R6 · CRITICAL · Ledger rows marked VERIFIED on abstracts, a draft or an unresolved DOI</summary>
+    <div class="body">Nine rows (S10, C4, C6, C10, P1, Q2, Q6, Q9, G11) are now OPEN-CAVEATED with the scope stated: only an abstract, a draft or a secondary copy was read. S1, the subsidy schedule read through the Cambridge report, is now REPORTED. The abstract and the landscape introduction now say that several peer-reviewed papers were read only as abstracts.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>R6b · Two ESTABLISHED cards still lean on sources read in part</summary>
+    <div class="body">The cards on fee-only instability and on capacity cite Budish 2025 (a conference draft was read, not the journal text) and Gervais et al. 2016 (abstract only). The label describes the standing of the result, which is peer-reviewed; the depth of reading is the caveat. Reading both in full would close this.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R7 · MAJOR · The Liquid box omitted that backing was restored</summary>
+    <div class="body">By a press report the drafting session then read, the attacker kept about 600 BTC after a bounty demand was refused, Blockstream supplied replacements, and full backing was announced on 3 November 2026. The box and the card now say so, and the box reports Blockstream's statement about the member's online key instead of the flat 'no keys were compromised'.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>R8 · MAJOR · The fork's chain was not followed after 9 August 2026</summary>
+    <div class="body">The draft said the fork 'stopped'. That was one editor's report on the day after the split. The referee cites press that its miner later said it would resume. The chapter now says the miner had stopped by the next day and that this pass did not follow the chain further. The card now attributes the figures to the editor who posted them and records that a second participant asked to wait.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R9 · MAJOR · 'Five years with no rule change' had no base rate, and 2017 was left out</summary>
+    <div class="body">The gap before Taproot was 1,543 days against 1,853 now, about a fifth longer; the chapter now gives both, with a check. Section 03 now says the 2015 to 2017 dispute ended with a contested consensus change, Segregated Witness, pushed through with a threat of mandatory signalling. 'Of any kind' is now 'consensus-rule change'.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R10 · MAJOR · Evidence against the conjecture was in the notes and not in the chapter</summary>
+    <div class="body">Ethereum replaced its consensus engine seven years after launch, so 'only at the start' cannot be a law about chains. Section 08 now says this, and the abstract limits the claim to Bitcoin.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>R10b · Chains that made these choices at the start are not examined</summary>
+    <div class="body">Tezos (on-chain amendment), Decred, the Quantum Resistant Ledger and Algorand appear in the research notes through their own teams' statements. The chapter names two and says it has not examined how they fared. Until someone does, the conjecture's claim that early settlement matters has no test.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R11 · MAJOR · The conjecture's failure conditions disagreed between sections, and half of it could not fail</summary>
+    <div class="body">T1 is now split into a judgement, stated to be an opinion no observation can refute, and a dated prediction with one set of failure conditions. Section 10 no longer says two forecasts coming true would refute it; it says what each would and would not show.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>R11b · No observation yet favours the conjecture over its rival</summary>
+    <div class="body">The chapter says so in section 08. The two views fit the same history. The first test that could separate them is a change that becomes necessary and is, or is not, made.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R12 · MAJOR · 'Each cost at least as much as it bought' was not supported</summary>
+    <div class="body">The sections support only 'each carried a cost'. There is no common unit, and on energy alone proof of stake plainly came out ahead. Sections 01 and 08 and ledger row T2 now say this.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R13 · MAJOR · Flat verdicts on one case each</summary>
+    <div class="body">'It did not buy safety' is now 'it did not prevent disruption', with the caveats that a subsidy is aimed at a different problem and that the campaign did not pay. 'Did not hold up at all' is now 'one bad case on record and no clean test'. The Ethereum Classic attack is now described as a case of hired mining power, not of CPU-friendly mining.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R14 · MAJOR · The conjecture's side was asserted flatly; the rival had one paragraph</summary>
+    <div class="body">Four pull-quotes are hedged. 'No procedure' is 'no formal procedure'. Section 06 now reports the drafted rule for dormant coins (BIP 361) and that BIP 360 expects a signature proposal to follow. The rival has its own evidence in section 08: the 2017 and 2026 outcomes read together, and Ethereum's record read as a warning.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R15 · MAJOR · The 600-fold headline used the largest ratio available and misstated the confound</summary>
+    <div class="body">The 2022 paper's one-day figure, 13 million, is now given beside its one-hour figure, with both ratios (26 and about 630). The caption now says the estimates share an error rate and differ in circuits and target time. 'Best-documented' is removed, and a 2026 company result some 300 times better per cycle is reported, labelled as trade press.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>R15b · Newer error-correction results were read only through trade press</summary>
+    <div class="body">The October 2026 memory result is a company claim relayed by a trade publication. A 2026 preprint reporting dozens of logical qubits and a 2023 resource estimate of 6.9 million qubits are in the research notes and are not used. The size of the remaining hardware gap is therefore stated loosely.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R16 · MAJOR · The two theory results dropped limits the notes recorded</summary>
+    <div class="body">Section 02 and the card now say the 2016 result holds strictly at zero subsidy with no backlog, and that the 2025 model has an exception for hardware that loses value in an attack, which is Bitcoin's case.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>R16b · The journal text of Budish 2025 has not been read</summary>
+    <div class="body">A conference draft was read. Ledger row S10 is OPEN-CAVEATED. The referee could not check the sentence that Carlsten et al. recommend a permanent block reward.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R17 · MAJOR · The sanctions delay was charged to proof of stake</summary>
+    <div class="body">The paper ties the filtering to particular block builders, relays and validators and records that a large mining pool cut such transactions before the switch. The drafting session read the full text and section 04 now says so; 'came with the change' is 'came after the change'.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R18 · MAJOR · The forecast signposts could resolve either way</summary>
+    <div class="body">All three now resolve from the chain and the software, not from what an organisation chooses to publish. F2 names the signature schemes and excludes output types that only hide the key. F3 is a calendar-year figure, so a short burst cannot resolve it.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R19 · MAJOR · Section 07 opened with a claim its own sections contradicted</summary>
+    <div class="body">'Each of the last five sections ended at the same place' is now 'two of the last five'.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R20 · MAJOR · 'Would hand the vote to custodians' outran the evidence</summary>
+    <div class="body">Now 'would give a few custodians a large bloc'. The box says the tally mixes custody with own-account holdings and that the press report names no source.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>R20b · A caveat in the custody press report was not re-read</summary>
+    <div class="body">The referee reports that the same article says the largest fund has added a second custodian. The drafting session did not re-read the article, so the chapter does not state it. Ledger row G9 records it.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R21 · MINOR · Two capacities for the same chain</summary>
+    <div class="body">Section 03 gave under seven payments a second and section 06 implied about fifteen. Section 03 now gives both and says why they differ.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R22 · MINOR · Ethereum's upgrade count and the 3.6 million figure</summary>
+    <div class="body">Two automated readers counted 21 and 22 entries on the timeline, which includes the launch and several minor forks. The text now says 'about twenty, some of them minor, roughly two a year', and attaches 3.6 million to what was drained, not to what the fork moved.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R23 · MINOR · The de Vries card's numbers did not reproduce its percentages</summary>
+    <div class="body">The card now gives the pre-switch range the percentages come from.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R24 · MINOR · The energy comparison mixed years</summary>
+    <div class="body">The 138 TWh figure is now dated to mid-2024 and the ratio is said to rest on figures of different years. A press account of newer preliminary Cambridge data (about 190 TWh) is recorded in the ledger and not used.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R25 · MINOR · The tracing comparison used the weakest baseline</summary>
+    <div class="body">Section 05 and the card now give 12.7% for the best earlier method beside the 2013 figure, and describe the test set.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R26 · MINOR · '39 to 82 times larger' holds only at the smallest parameter sets</summary>
+    <div class="body">The card now says so.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R27 · MINOR · Small numeric and attribution slips</summary>
+    <div class="body">Liquid's outstanding amount is 'about 600'. The fee window is 'the last 4,320 blocks, about thirty days'. The preprint's affiliations are given generically. The exposure figures are described as relayed. 'The first careful count' is 'a widely used count'.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R28 · MINOR · The investment-advice disclaimer was missing from the reading surface</summary>
+    <div class="body">It is now in the abstract.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>R29 · MINOR · 'Repairs nobody opposes' was unsupported</summary>
+    <div class="body">The cleanup package has a stated opponent in the notes, and the timestamp thread reached no agreement. Section 08 now says 'repairs that are written and waiting' and section 07 no longer says nobody defends the bugs.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>R30 · MINOR · Jargon</summary>
+    <div class="body">Several terms are now explained where they first appear (signalling, discarded blocks, reorganisations, decoys, zero-knowledge proof, false-discovery rate). The citation cards still use specialist terms (Toffoli gates, timewarp, range proof, selfish mining) without explanation.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>R31 · What the referee could not check</summary>
+    <div class="body">The referee's search allowance ran out and seven pages were refused. It did not re-verify Webber et al. 2022, de Vries 2023, Möser et al. 2018, Carlsten et al. 2016, Budish 2025, Meiklejohn et al. 2013, Krombholz et al. 2016, Roetteler et al. 2017, Aggarwal et al. 2018, the primary FIPS texts, the mempool.space and BitcoinTreasuries figures, Digiconomist, the exchange notices, the 2017 and 2019 disclosures, the lost-coin press items, the 2106 thread or the Taproot activation date. It notes that several of these agree with its memory, and that memory is not verification.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C1 · CRITICAL · Chapter 2 · 'Switching off classical keys confiscates nothing' was false</summary>
+    <div class="body">The post-quantum leaf is a wallet standard the chain cannot check; hash-based keys cannot be derived from a shared public key; channels and pre-signed contracts need a counterparty's post-quantum signature; hybrid leaves freeze. Section 14 and ledger D3 now say the switch is expected to take nothing only from single owners whose wallets followed the standard, and list who it would freeze. The post-quantum key's derivation is now specified (a branch no shared key reaches), after the referee showed an unspecified derivation could leak it.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C2 · CRITICAL · Chapter 2 · The rebuttal to the tripwire's critics rested on a backstop the same critics can block</summary>
+    <div class="body">The procedure of section 18 takes about four weeks even at 90% signalling and can be blocked by just over a tenth of mining power, the group Riard warned about. Section 14 now says the design changes what the switch costs, not who can stop it, and section 20 adds the test.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C3 · CRITICAL · Chapter 2 · The design's timeline contradicted itself</summary>
+    <div class="body">It was called a chain starting today while its block 1,260,000 was dated 2032 on Bitcoin's heights. Section 11 now defines the design as Bitcoin's rules written today, on Bitcoin's chain; section 19 says that as a new coin the floor would arrive some 24 years after launch and the coin would have to decide whether to re-run Bitcoin's early distribution.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C4 · CRITICAL · Chapter 2 · An unverified inference presented as something Chapter 1 found</summary>
+    <div class="body">Section 17 said Chapter 1 'found' that hiding amounts made supply bugs invisible; that is ledger P8, an OPEN-UNVERIFIED reading. It is now worded as this dossier's unverified reading, with its own citations.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C5 · CRITICAL · Chapter 2 · The developers' statement was credited with more than it says</summary>
+    <div class="body">The signed statement promises at least one new output type, not the chapter's design, and the hash-based remark was one signer's reply. Section 14, the reported box, section 19 and the card now say so, and give the January 2027 date as the article's account.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C6 · CRITICAL · Chapter 2 · The tripwire's scope was misstated</summary>
+    <div class="body">Wuille's tripwire covers only a new output type and does not decide the fate of existing dormant coins. The sentence is replaced.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C7 · CRITICAL · Chapter 2 · Pull-quotes worded as fact on unverified claims</summary>
+    <div class="body">Four pull-quotes are now hedged to match ledger D1, D3, D6 and T3.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C8 · MAJOR · Chapter 2 · What Bitcoin could adopt was overstated and miscounted</summary>
+    <div class="body">T4 now lists three exceptions everywhere, and says several cleanups would apply only to new outputs. Section 19 now says the design's main protection, for coins that already exist, is exactly what Bitcoin cannot get, and restates Chapter 1's conjecture in place with its rival.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C9 · MAJOR · Chapter 2 · The signature choice hid the evidence against it</summary>
+    <div class="body">Falcon fits about twice as many payments after the switch and ML-DSA slightly more, and ML-DSA is a standard. The text, the figure and new checks now show this, and D4 states the tension. The '32-byte key' advantage is dropped (any scheme can commit to a hash of its key).</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C10 · MAJOR · Chapter 2 · Block growth was deferred to a procedure that cannot enact it</summary>
+    <div class="body">The procedure allows tightenings only; section 14 now says growing blocks would need a hard fork.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C11 · MAJOR · Chapter 2 · The tripwire's one-week delay had the wrong rationale</summary>
+    <div class="body">Classical spends in that week expose their keys. Wallets are now told to stop classical spends at once; the week is for pre-signed contracts and for the chain to settle.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C12 · MAJOR · Chapter 2 · 'The supply need not grow forever' was misleading</summary>
+    <div class="body">Issued supply grows without limit; only the held supply levels off, over centuries, and under the same losses Bitcoin's held supply shrinks. Section 12 now says this.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C13 · MAJOR · Chapter 2 · The case for the subsidy floor cited only one side</summary>
+    <div class="body">Section 12 now cites a preprint finding that full blocks limit undercutting, notes that the design's post-switch blocks would likely stay full, and names Dogecoin's longer-running fixed tail; 'the one repair' is dropped.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C14 · MAJOR · Chapter 2 · A peer-reviewed paper was labelled a preprint</summary>
+    <div class="body">Budish, Lewis-Pye and Roughgarden appeared at ACM EC 2024; H19 is now CITE, OPEN-CAVEATED (read through notes), and the card gives the DOI.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C15 · MAJOR · Chapter 2 · Claims resting on 'Chapter 1 found' with no citation in this chapter</summary>
+    <div class="body">Each now carries its own full citation card in Chapter 2 (energy, exposed coins, the 2026 fork, the 2010 overflow, custody, Taproot), or was cut.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C16 · MAJOR · Chapter 2 · The state commitment's trust was not stated; the uniformity benefit overstated</summary>
+    <div class="body">Section 15 now says a newcomer trusts the miners' commitment until its background check finishes. Section 14 and 17 now say spending a tree reveals the leaf used, a loss against Taproot for multi-party spends.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C17 · MAJOR · Chapter 2 · The failure tests missed the likely failures</summary>
+    <div class="body">Section 20 adds tests for the veto by a tenth of mining power, outputs created without a post-quantum leaf, contracts at the switch, and a new coin's ability to attract mining power.</div>
+  </details>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>C18 · MINOR · Chapter 2 · Small corrections</summary>
+    <div class="body">Utreexo roots are counted over all outputs ever created, so 'a few dozen hashes, about a kilobyte' replaces 'at most 28'. The witness overhead is 43 bytes, not 48 (the totals hold). BIP 360 is cited at v0.13.0 with the 135-byte figure attributed to its formula. The timewarp rule is described as a lower bound with its second rule. ASERT's forward-timestamp bound is now given as this dossier's arithmetic (about 2.9%, not cumulative). BIP 8's recommendation of forced activation is cited alongside its warning. Bitcoin Core ships snapshot hashes, not snapshots. The 2026 Utreexo figure has its own source. The aggregation comparison notes the hardware differs. Weight units are explained. 'About ten rules' is now 'nine design choices'. The Rootstock figure is described as the project's hashrate ratio.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>C19 · Chapter 2 · The design has not had a second referee pass, and several of its sources were read only through notes</summary>
+    <div class="body">The revised chapter was not re-refereed. Not re-checked by anyone: the Monero specification (the drafting session read it once), Todd's post, Lopp's benchmark, the Tsabary and Eyal, Lee, Budinský, Roughgarden and Gong texts, BIPs 446/448, 352 and 361, the prototype thread, and the second half of the tripwire thread.</div>
+  </details>
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>C20 · Chapter 2 · The central weakness is unsolved</summary>
+    <div class="body">A quiet owner of a quantum computer who never trips the wire faces only the ordinary procedure, which a tenth of mining power can block. The design does not yet say what threshold the quantum switch should have; a forced or lower threshold has its own costs.</div>
+  </details>
 </section>
 
 <section>
   <div class="kicker teal">THE METHOD</div>
-  <h2>The Open Dossier pipeline</h2>
-  <p class="lede">The architecture that produced this record — reusable for every subsequent dossier.</p>
+  <h2>How this chapter was made</h2>
+  <p class="lede">What was actually done, in order, on 11 and 12 December 2026.</p>
   <ol class="phases">
-    <li><b>Prior-art reconnaissance</b><span>Extract candidate novelty claims; search each one, its components, and combinations; produce the established / adjacent / open table.</span></li>
-    <li><b>Claim ledger</b><span>Every claim typed — CITE, NUM, DERIV, NOVEL, EST, FORECAST — routed to its mandated verifier. A FORECAST's verifier is its dated, falsifiable signpost.</span></li>
-    <li><b>Drafting</b><span>Survey written against the open ledger. Reproducibility section and AI-assistance disclosure are mandatory.</span></li>
-    <li><b>Mechanical verification</b><span>Consistency checks recomputed by script; every citation checked. Fail = fix the paper, never the tolerance.</span></li>
-    <li><b>Adversarial review</b><span>Fresh AI sessions briefed as hostile referees. Findings published RESOLVED or OPEN.</span></li>
-    <li><b>Human review</b><span>Consistency and reality checks on end results. Per-claim waiver allowed — at exactly one price: the label tells the truth.</span></li>
-    <li><b>Publication</b><span>Repo live → GitHub Pages → Zenodo DOI (auto) → OpenTimestamps (auto) → community review via issues.</span></li>
+    <li><b>Question and reading</b><span>The author asked for a project on “a better bitcoin”. The AI system read that as: with hindsight, what would a redesign change, and which changes hold up against the record. The author has not confirmed the framing.</span></li>
+    <li><b>Six research passes</b><span>Six AI sub-sessions researched in parallel: security budget and monetary policy; consensus, energy and mining; scaling; privacy; quantum exposure; governance and custody. Each dated its numbers, recorded sources, and ended with a list of what it could not verify. Their raw notes are in <span class="mono">expedition/research_notes/</span>.</span></li>
+    <li><b>Second pass on the load-bearing numbers</b><span>The drafting session re-read sixteen sources for the specific figures the argument rests on. That pass produced findings D1 to D8.</span></li>
+    <li><b>Drafting against the ledger</b><span>The chapter was written with every claim given a ledger row and a label. Arithmetic was declared once in <span class="mono">avenues.json</span> and is recomputed by a script and by the console on the front page.</span></li>
+    <li><b>Mechanical gates</b><span>Typesetting, figure sealing, the numeric verifier, the edition, markdown and projection gates, the placeholder check and the test suite were run locally and passed.</span></li>
+    <li><b>Hostile referee</b><span>A fresh AI session, given the chapter, the ledger and the research report and allowed to check sources, was asked to break it. It returned 6 critical, 14 major and 10 minor findings and ran out of search allowance before checking everything. They are published above as R-numbered entries.</span></li>
+    <li><b>Chapter 2</b><span>On 12 and 13 December 2026, at the author's direction (“a better bitcoin for today”, no DOI), four more research passes covered signatures and quantum readiness, money and consensus, node cost and script, and governance. The drafting session re-read twelve of their sources and wrote the design as nine design choices, each labelled OPEN-UNVERIFIED, with its tests.</span></li>
+    <li><b>Revision</b><span>The drafting session re-read eight more sources, rewrote the passages the referee had broken, split the conjecture into a judgement and a dated prediction, rewrote the forecasts to resolve from chain data, and re-ran every gate. The revised chapter has not been put to a second referee.</span></li>
+    <li><b>Chapter 2 referee</b><span>A fresh AI session refereed Chapter 2 on 13 December 2026 and returned 7 critical, 13 major and 10 minor findings, published above as C-numbered entries. The drafting session revised the chapter against them and re-ran every gate. The revised Chapter 2 has not had a second referee pass.</span></li>
+    <li><b>Human review</b><span>Not yet done. The author reviews by consistency and reality checks on end results; until he has, every label on this dossier is an AI system's label.</span></li>
   </ol>
 </section>
 
@@ -80,7 +353,8 @@ active: dossier.html
   table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
   th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
-  td.st{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+  td.st{font-family:var(--mono);font-size:11.5px}
+  td{overflow-wrap:anywhere}
   td.st.v{color:var(--pass)}
   td.st.fl{color:var(--open)}
   td.st.rp{color:var(--coral)}
@@ -120,24 +394,434 @@ active: dossier.html
 <!--/slot:head_extra-->
 <!--slot:cites-->
 <script>
-// ---------------------------------------------------------------
-// CITATION TABLE — fill in your references here.
-// Format: ["KEY", "Author(s) — Venue, volume, page (year)", "STATUS"]
-// STATUS codes: "V" = verified primary, "T" = triangulated,
-//               "F" = flagged, "R" = REPORTED (interested-party /
-//               not independently reproduced — provenance, not a pass)
-// ---------------------------------------------------------------
 const cites = [
-  ["REF1", "Author et al. — Journal Vol, Page (Year)", "V"],
-  ["REF2", "Author et al. — Journal Vol, Page (Year)", "T"],
-  ["REF5", "Vendor roadmap / press release (Year)", "R"],
-  // add all your references here
+ [
+  "bip141",
+  "Lombrozo, Lau and Wuille (2015) — BIP 141, “Segregated Witness (Consensus layer)”, 2015, https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+  "V"
+ ],
+ [
+  "carlsten2016",
+  "Carlsten, Kalodner, Weinberg and Narayanan (2016) — “On the Instability of Bitcoin Without the Block Reward”, ACM CCS 2016, 154–167, doi:10.1145/2976749.2978408",
+  "V"
+ ],
+ [
+  "croman2016",
+  "Croman, Decker, Eyal, Gencer, Juels, Kosba, Miller, Saxena, Shi, Sirer, Song and Wattenhofer (2016) — “On Scaling Decentralized Blockchains (A Position Paper)”, Financial Cryptography workshops 2016, doi:10.1007/978-3-662-53357-4_8",
+  "V"
+ ],
+ [
+  "devries2023",
+  "de Vries (2023) — “Cryptocurrencies on the road to sustainability: Ethereum paving the way for Bitcoin”, Patterns 4(1), 100633 (2023), doi:10.1016/j.patter.2022.100633",
+  "V"
+ ],
+ [
+  "kappos2022",
+  "Kappos, Yousaf, Stütz, Rollet, Haslhofer and Meiklejohn (2022) — “How to Peel a Million: Validating and Expanding Bitcoin Clusters”, USENIX Security 2022, 2207–2223",
+  "V"
+ ],
+ [
+  "moser2018",
+  "Möser, Soska, Heilman, Lee, Heffan, Srivastava, Hogan, Hennessey, Miller, Narayanan and Christin (2018) — “An Empirical Analysis of Traceability in the Monero Blockchain”, Proceedings on Privacy Enhancing Technologies 2018(3), 143–163, doi:10.1515/popets-2018-0025",
+  "V"
+ ],
+ [
+  "webber2022",
+  "Webber, Elfving, Weidt and Hensinger (2022) — “The impact of hardware specifications on reaching quantum advantage in the fault tolerant regime”, AVS Quantum Science 4, 013801 (2022), doi:10.1116/5.0073075",
+  "V"
+ ],
+ [
+  "fips204",
+  "National Institute of Standards and Technology (2024) — FIPS 204, “Module-Lattice-Based Digital Signature Standard”, NIST, 13 Aug 2024, doi:10.6028/NIST.FIPS.204",
+  "V"
+ ],
+ [
+  "fips205",
+  "National Institute of Standards and Technology (2024, hash-based standard) — FIPS 205, “Stateless Hash-Based Digital Signature Standard”, NIST, 13 Aug 2024, doi:10.6028/NIST.FIPS.205",
+  "V"
+ ],
+ [
+  "leekim2026",
+  "Lee and Kim (2026) — “Inside Qubic’s Selfish Mining Campaign on Monero: Evidence, Tactics, and Limits”, Advances in Financial Technologies (AFT) 2026, doi:10.4230/LIPIcs.AFT.2026.28, arXiv:2512.01437",
+  "S"
+ ],
+ [
+  "wahrstatter2024",
+  "Wahrstätter, Ernstberger, Yaish, Zhou, Qin, Tsuchiya, Steinhorst, Svetinovic, Christin, Barczentewicz and Gervais (2024) — “Blockchain Censorship”, The Web Conference (WWW) 2024, doi:10.1145/3589334.3645431",
+  "S"
+ ],
+ [
+  "nist8547",
+  "Moody, Perlner, Regenscheid, Robinson and Cooper (NIST, 2026) — NIST IR 8547, “Transition to Post-Quantum Cryptography Standards”, Oct 2026, https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf",
+  "S"
+ ],
+ [
+  "budish2025",
+  "Budish (2025) — “Trust at Scale: The Economic Limits of Cryptocurrencies and Blockchains”, Quarterly Journal of Economics 140(1), 1–62 (2025), doi:10.1093/qje/qjae033",
+  "F"
+ ],
+ [
+  "gervais2016",
+  "Gervais, Karame, Wüst, Glykantzis, Ritzdorf and Capkun (2016) — “On the Security and Performance of Proof of Work Blockchains”, ACM CCS 2016, IACR ePrint 2016/555",
+  "F"
+ ],
+ [
+  "kwon2019",
+  "Kwon, Kim, Shin and Kim (2019) — “Bitcoin vs. Bitcoin Cash: Coexistence or Downfall of Bitcoin Cash?”, IEEE Symposium on Security and Privacy 2019, arXiv:1902.11064",
+  "F"
+ ],
+ [
+  "bitvm2",
+  "Linus, Aumayr, Avarikioti, Maffei, Pelosi, Thyfronitis Litos, Stefo, Tse and Zamyatin (2026) — “Bridging Bitcoin to Second Layers via BitVM2”, USENIX Security 2026, 969–988, IACR ePrint 2025/1158",
+  "F"
+ ],
+ [
+  "meiklejohn2013",
+  "Meiklejohn, Pomarole, Jordan, Levchenko, McCoy, Voelker and Savage (2013) — “A Fistful of Bitcoins: Characterizing Payments Among Men with No Names”, ACM Internet Measurement Conference 2013, doi:10.1145/2504730.2504747",
+  "F"
+ ],
+ [
+  "roetteler2017",
+  "Roetteler, Naehrig, Svore and Lauter (2017) — “Quantum resource estimates for computing elliptic curve discrete logarithms”, ASIACRYPT 2017, arXiv:1706.06752",
+  "F"
+ ],
+ [
+  "willow2024",
+  "Google Quantum AI and collaborators (2024) — “Quantum error correction below the surface code threshold”, Nature (2024), doi:10.1038/s41586-024-08449-y",
+  "F"
+ ],
+ [
+  "aggarwal2018",
+  "Aggarwal, Brennen, Lee, Santha and Tomamichel (2018) — “Quantum Attacks on Bitcoin, and How to Protect Against Them”, Ledger 3 (2018), doi:10.5195/ledger.2018.127",
+  "F"
+ ],
+ [
+  "krombholz2016",
+  "Krombholz, Judmayer, Gusenbauer and Weippl (2016) — “The Other Side of the Coin: User Experiences with Bitcoin Security and Privacy”, Financial Cryptography 2016, doi:10.1007/978-3-662-54970-4_33",
+  "F"
+ ],
+ [
+  "bip341",
+  "Wuille, Nick and Towns (2020) — BIP 341, “Taproot: SegWit version 1 spending rules”, 2020, https://bips.dev/341/",
+  "R"
+ ],
+ [
+  "mempoolln2026",
+  "mempool.space (Lightning statistics, read 2026) — mempool.space API, lightning/statistics/3y, stored copy with series ending 30 Aug 2026, https://mempool.space/api/v1/lightning/statistics/3y",
+  "R"
+ ],
+ [
+  "ccafmining2025",
+  "Neumueller, Pieters, Mohaddes, Rousseau and Zhang (Cambridge Centre for Alternative Finance, 2025) — “Cambridge Digital Mining Industry Report: Global Operations, Sentiment, and Energy Use”, CCAF, Apr 2025, https://www.jbs.cam.ac.uk/wp-content/uploads/2025/04/2025-04-cambridge-digital-mining-industry-report.pdf",
+  "R"
+ ],
+ [
+  "digiconomist2026",
+  "de Vries (Digiconomist index, read December 2026) — Bitcoin Energy Consumption Index, Digiconomist, page dated 10 Dec 2026, https://digiconomist.net/bitcoin-energy-consumption",
+  "R"
+ ],
+ [
+  "ethws2026",
+  "ethereum.org (developer documentation, 2026) — “Weak subjectivity”, ethereum.org developer docs, page updated 26 Feb 2026, https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/weak-subjectivity/",
+  "R"
+ ],
+ [
+  "bitquery2020",
+  "Studnev (Bitquery, 2020) — “Attacker Stole 807K ETC in Ethereum Classic 51% Attack”, Bitquery blog, Aug 2020, https://bitquery.io/blog/attacker-stole-807k-etc-in-ethereum-classic-51-attack",
+  "R"
+ ],
+ [
+  "binance2024",
+  "Binance (2024) — Binance delisting announcement, 6 Feb 2024, https://www.binance.com/en/support/articles/f73b083ba6834771b07dbe5319917ae5",
+  "R"
+ ],
+ [
+  "kraken2024",
+  "Kraken (2024) — Kraken support notice on Monero in Europe, 2024, https://support.kraken.com/articles/support-for-monero-xmr-in-europe",
+  "R"
+ ],
+ [
+  "overflow2010",
+  "Bitcoin Wiki (value overflow incident of 2010) — “Value overflow incident”, Bitcoin Wiki, https://en.bitcoin.it/wiki/Value_overflow_incident",
+  "R"
+ ],
+ [
+  "core2018",
+  "Bitcoin Core project (2018) — “CVE-2018-17144 Full Disclosure”, bitcoincore.org, 20 Sep 2018, https://bitcoincore.org/en/2018/09/20/notice/",
+  "R"
+ ],
+ [
+  "monero2017",
+  "Monero project (2017) — “Disclosure of a Major Bug in CryptoNote Based Currencies”, getmonero.org, 17 May 2017, https://www.getmonero.org/2017/05/17/disclosure-of-a-major-bug-in-cryptonote-based-currencies.html",
+  "R"
+ ],
+ [
+  "zcash2019",
+  "Electric Coin Company (2019) — “Zcash Counterfeiting Vulnerability Successfully Remediated”, Electric Coin Co., 5 Feb 2019, https://zodl.com/zcash-counterfeiting-vulnerability-successfully-remediated",
+  "R"
+ ],
+ [
+  "chaincode2025",
+  "Milton and Shikhelman (Chaincode Labs, 2025) — “Bitcoin and Quantum Computing: Current Status and Future Directions”, Chaincode Labs, May 2025, https://chaincode.com/bitcoin-post-quantum.pdf",
+  "R"
+ ],
+ [
+  "schrottenloher2026",
+  "Schrottenloher (2026) — “Optimized Point Addition Circuits for Elliptic Curve Discrete Logarithms”, arXiv:2606.02235 (2026)",
+  "R"
+ ],
+ [
+  "ts2106",
+  "Haim and others (bitcoindev mailing list, 2025) — “Year 2106 Timestamp Overflow – Proposal for uint64 Migration”, bitcoindev mailing list, Dec 2025, https://groups.google.com/g/bitcoindev/c/PHZEIRb04RY",
+  "R"
+ ],
+ [
+  "bitwise2026",
+  "Crypto Briefing (press report, August 2026) — Crypto Briefing article on spot ETF custody, 4 Aug 2026, https://cryptobriefing.com/coinbase-dominates-spot-etf-custody/",
+  "R"
+ ],
+ [
+  "river2025",
+  "CryptoSlate (press report on a River study, January 2025) — CryptoSlate summary of a River study, 15 Jan 2025, https://cryptoslate.com/insights/river-study-suggests-over-1-5-billion-in-bitcoin-lost-to-self-custody",
+  "R"
+ ],
+ [
+  "fortune2017",
+  "Roberts and Rapp (Fortune, 2017) — Fortune, 25 Nov 2017, https://fortune.com/crypto/2017/11/25/lost-bitcoins",
+  "R"
+ ],
+ [
+  "todd2022",
+  "Todd (bitcoin-dev mailing list, 2022) — bitcoin-dev mailing list post, 9 Jul 2022, https://gnusha.org/pi/bitcoindev/YsmbKPrsM0wKXAYQ@petertodd.org",
+  "R"
+ ],
+ [
+  "bip148",
+  "Shaolin Fry (2017) — BIP 148, “Mandatory activation of segwit deployment”, 2017, https://bips.dev/148/",
+  "R"
+ ],
+ [
+  "atack2026",
+  "Atack, Murch, Towns, Provoost, Tonoski and others (bitcoindev mailing list, 2026) — “BIP 110: update status to closed”, bitcoindev mailing list, 9–10 Aug 2026, https://groups.google.com/g/bitcoindev/c/b_aV3JUtUqg",
+  "RS"
+ ],
+ [
+  "bip110",
+  "Ohm (2025) — BIP 110, “Reduced Data Temporary Softfork”, assigned 3 Dec 2025, status Closed, https://bips.dev/110/",
+  "RS"
+ ],
+ [
+  "bip54",
+  "Poinsot and Corallo (2025) — BIP 54, “Consensus Cleanup”, assigned 11 Apr 2025, v1.0.0 22 May 2026, https://bips.dev/54",
+  "RS"
+ ],
+ [
+  "mempool2026",
+  "mempool.space (public block explorer, read December 2026) — mempool.space API, mining/reward-stats/4320 and mining/pools/1m, stored copies dated 11 Dec 2026, https://mempool.space/api/v1/mining/reward-stats/4320",
+  "RS"
+ ],
+ [
+  "ccaf2026",
+  "Wu, Neumueller and Wang (Cambridge Centre for Alternative Finance, 2026) — “Funding Bitcoin’s Future: Paying for Security as the Block Subsidy Fades”, CCAF and Fii, Oct 2026, https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf",
+  "RS"
+ ],
+ [
+  "liquid2026",
+  "Blockstream (2026) — “Liquid Network security incident assessment”, Blockstream blog 23 Sep 2026 and Liquid blog 25 Sep 2026, https://blog.liquid.net/liquid-network-security-incident-assessment/",
+  "RS"
+ ],
+ [
+  "ccafeth2026",
+  "Cambridge Centre for Alternative Finance (July 2026) — “Ethereum After the Merge – A Change in Power”, CCAF, press note of 10 Jul 2026, https://www.jbs.cam.ac.uk/2026/new-report-maps-ethereums-climate-footprint-with-new-precision/",
+  "RS"
+ ],
+ [
+  "galaxy2026",
+  "Tcheyan (Galaxy Research, 2026) — Galaxy Research note on the Zcash Ironwood upgrade, 31 Jul 2026, https://www.galaxy.com/insights/research/zcash-ironwood-upgrade",
+  "RS"
+ ],
+ [
+  "burkett2026",
+  "Burkett (Litecoin project, 2026) — “Litecoin MWEB Security Incident Postmortem”, litecoin.com, 28 Apr 2026, https://litecoin.com/news/litecoin-mweb-security-incident-postmortem",
+  "RS"
+ ],
+ [
+  "bip361",
+  "Lopp, Papathanasiou, Smith, Ross, Vaile and Dallaire-Demers (2026) — BIP 361, “Post Quantum Migration and Legacy Signature Sunset” (draft, informational), https://raw.githubusercontent.com/bitcoin/bips/master/bip-0361.mediawiki",
+  "RS"
+ ],
+ [
+  "babbush2026",
+  "Babbush, Zalcman, Gidney, Broughton, Khattar, Neven, Bergamaschi, Drake and Boneh (2026) — “Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations”, arXiv:2603.28846 (v2, Apr 2026)",
+  "RS"
+ ],
+ [
+  "darky2026",
+  "Darky (bitcoindev mailing list, 2026) — bitcoindev mailing list thread, 4 and 9 Dec 2026, https://groups.google.com/g/bitcoindev/c/Zq8d4cpe_-k",
+  "RS"
+ ],
+ [
+  "bip360",
+  "Beast, Heilman and Duke (2026) — BIP 360, “Pay-to-Merkle-Root (P2MR)”, draft v0.12.1, 24 Jul 2026, https://raw.githubusercontent.com/bitcoin/bips/master/bip-0360.mediawiki",
+  "RS"
+ ],
+ [
+  "ethforks",
+  "ethereum.org (fork timeline, read 2026) — “Timeline of all Ethereum forks”, ethereum.org, https://ethereum.org/ethereum-forks.md",
+  "RS"
+ ],
+ [
+  "treasuries2026",
+  "BitcoinTreasuries.net (aggregator, read December 2026) — BitcoinTreasuries.net front page, stored copy of 11 Dec 2026, https://bitcointreasuries.net/",
+  "RS"
+ ],
+ [
+  "ctv2026",
+  "1440000bytes (Delving Bitcoin forum, 2026) — “BIP 119 CTV activation client”, Delving Bitcoin, 9 Feb 2026, https://delvingbitcoin.org/t/bip-119-ctv-activation-client/2242",
+  "RS"
+ ],
+ [
+  "theblock2026",
+  "The Block (press report, November 2026) — The Block, 3 Nov 2026, https://theblock.co/news/ecosystems/2026-11-03-liquid-network-restores-full-bitcoin-backing-following-exploit-432387",
+  "RS"
+ ],
+ [
+  "qcr2026",
+  "Abdel-Kareem (Quantum Computing Report, 2026) — Quantum Computing Report, 19 Oct 2026, https://quantumcomputingreport.com/quantinuum-demonstrates-99-9995-logical-memory-fidelity-on-helios-trapped-ion-processor/",
+  "RS"
+ ],
+ [
+  "devs2026",
+  "Bitcoin Magazine (press report, December 2026) — Bitcoin Magazine, Dec 2026, https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures",
+  "RS"
+ ],
+ [
+  "tsabary2018",
+  "[Ch. 2] Tsabary and Eyal (2018) — “The Gap Game”, ACM CCS 2018, doi:10.1145/3243734.3243737, arXiv:1805.05288",
+  "F"
+ ],
+ [
+  "blr2024",
+  "[Ch. 2] Budish, Lewis-Pye and Roughgarden (2024) — “The Economic Limits of Permissionless Consensus”, ACM EC 2024, doi:10.1145/3670865.3673548, arXiv:2405.09173",
+  "F"
+ ],
+ [
+  "judmayer2017",
+  "[Ch. 2] Judmayer, Zamyatin, Stifter, Voyiatzis and Weippl (2017) — “Merged Mining: Curse or Cure?”, Cryptocurrencies and Blockchain Technology (CBT) 2017, IACR ePrint 2017/791",
+  "F"
+ ],
+ [
+  "lee2026",
+  "[Ch. 2] Lee (2026) — “Bitcoin After Block Rewards”, arXiv:2606.05503 (June 2026)",
+  "R"
+ ],
+ [
+  "roughgarden2020",
+  "[Ch. 2] Roughgarden (2020) — “Transaction Fee Mechanism Design for the Ethereum Blockchain: An Economic Analysis of EIP-1559”, arXiv:2012.00854 (December 2020)",
+  "R"
+ ],
+ [
+  "budinsky2023",
+  "[Ch. 2] Budinský, Homoliak and Stančíková (2023) — “Fee-Redistribution Smart Contracts for Transaction-Fee-Based Regime of Blockchains with the Longest Chain Rule”, arXiv:2302.04910 (2023)",
+  "R"
+ ],
+ [
+  "nevado2025",
+  "[Ch. 2] Nevado, Kim and Stopar (Ethereum research forum, 2025) — “Lattice-based signature aggregation”, ethresear.ch, 7 May 2025, https://ethresear.ch/t/lattice-based-signature-aggregation/22282",
+  "R"
+ ],
+ [
+  "lopp2025",
+  "[Ch. 2] Lopp (2025) — “2025 Bitcoin Node Performance Tests”, blog.lopp.net, 30 Dec 2025",
+  "R"
+ ],
+ [
+  "mempoolutxo2025",
+  "[Ch. 2] mempool.space Research (2025) — mempool.space Research, “UTXO Set Report”, 2025",
+  "R"
+ ],
+ [
+  "utreexo2019",
+  "[Ch. 2] Dryja (2019) — “Utreexo: A dynamic hash-based accumulator optimized for the Bitcoin UTXO set”, IACR ePrint 2019/611",
+  "R"
+ ],
+ [
+  "assumeutxo",
+  "[Ch. 2] Bitcoin Core project (assumeUTXO) — Bitcoin Core release notes 28.0 and src/kernel/chainparams.cpp, https://github.com/bitcoin/bitcoin",
+  "R"
+ ],
+ [
+  "bip352",
+  "[Ch. 2] josibake, Somsen and Falbesoner (2024) — BIP 352, “Silent Payments”, status Complete, https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki",
+  "R"
+ ],
+ [
+  "bip448",
+  "[Ch. 2] Sanders, Poinsot and Roose (2026) — BIP 446 and BIP 448 (draft, 2026), https://github.com/bitcoin/bips",
+  "R"
+ ],
+ [
+  "feichtinger2023",
+  "[Ch. 2] Feichtinger, Fritsch, Vonlanthen and Wattenhofer (2023) — “The Hidden Shortcomings of (D)AOs – An Empirical Study of On-Chain Governance”, arXiv:2302.12125 (2023)",
+  "R"
+ ],
+ [
+  "gong2020",
+  "[Ch. 2] Gong, Minaei, Sun and Kate (2020) — “Towards Overcoming the Undercutting Problem”, arXiv:2007.11480",
+  "R"
+ ],
+ [
+  "utreexo2026",
+  "[Ch. 2] Dryja (Delving Bitcoin forum, 2026) — “New Utreexo releases”, Delving Bitcoin, 3 Apr 2026",
+  "R"
+ ],
+ [
+  "monerospec",
+  "[Ch. 2] Monero project (technical specifications, read 2026) — Monero technical specs, https://docs.getmonero.org/technical-specs/",
+  "RS"
+ ],
+ [
+  "delving2640",
+  "[Ch. 2] show1225, Wuille and others (Delving Bitcoin forum, 2026) — “Addressing the Diminishing Block Subsidy”, Delving Bitcoin, from 23 Jun 2026, https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640",
+  "RS"
+ ],
+ [
+  "asert2020",
+  "[Ch. 2] freetrader, Toomim, Culianu and Lundeberg (2020) — “ASERT difficulty adjustment algorithm (aserti3-2d)”, v0.6, 12 Aug 2020, https://upgradespecs.bitcoincashnode.org/2020-11-15-asert",
+  "RS"
+ ],
+ [
+  "kudinov2025",
+  "[Ch. 2] Kudinov and Nick (Blockstream Research, 2025) — “Hash-based Signature Schemes for Bitcoin”, IACR ePrint 2025/2203; bitcoindev mailing list thread from 8 Dec 2025, https://groups.google.com/g/bitcoindev/c/gOfL5ag_bDU",
+  "RS"
+ ],
+ [
+  "shrincs2026",
+  "[Ch. 2] conduition for the SHRINCS working group (bitcoindev mailing list, 2026) — “SHRINCS: an efficient hash-based signature scheme for Bitcoin (first draft)”, bitcoindev, from 26 Aug 2026, https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8",
+  "RS"
+ ],
+ [
+  "wuille2026",
+  "[Ch. 2] Wuille and others (bitcoindev mailing list, 2026) — “Giving teeth to expected EC disabling: P2XX(-T)(-ML)”, bitcoindev, from 25 Jun 2026, https://groups.google.com/g/bitcoindev/c/aWYtPLVPZ3U",
+  "RS"
+ ],
+ [
+  "bip8",
+  "[Ch. 2] Fry and Dashjr (2017) — BIP 8, “Version bits with lock-in by height”, https://raw.githubusercontent.com/bitcoin/bips/master/bip-0008.mediawiki",
+  "RS"
+ ],
+ [
+  "rootstock2026",
+  "[Ch. 2] Rootstock (project report, 2026) — “Rootstock x Bitcoin Merged Mining Insights Report Q2 2026”, 27 Aug 2026, https://rootstock.io/blog/rootstock-x-bitcoin-merged-mining-insights-report-q2-2026/",
+  "RS"
+ ]
 ];
 const lab = {
-  V: ["VERIFIED — primary source", "v"],
-  T: ["VERIFIED — triangulated \u00d73", "v"],
-  F: ["FLAGGED — check before submission", "fl"],
-  R: ["REPORTED — interested party, not independent", "rp"]
+  V:  ["VERIFIED — primary, automated read", "v"],
+  S:  ["VERIFIED — primary, read twice", "v"],
+  F:  ["FLAGGED — abstract, draft or copy only", "fl"],
+  R:  ["REPORTED — team, company, institute, data site or press", "rp"],
+  RS: ["REPORTED — as above; numbers read twice", "rp"]
 };
 document.getElementById('cites').innerHTML = cites.map((c, i) =>
   '<tr><td>' + (i+1) + '</td><td>' + c[1] + '</td>' +

@@ -1,0 +1,443 @@
+<!--edition
+eyebrow: An Open Dossier · <b>BTC-001</b> · Chapter 2
+title: A Better Bitcoin for Today
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Chapter 2 — a better Bitcoin for today. Working draft, produced by an AI system and not yet reviewed by the author.</b> The first chapter of this dossier asked what hindsight says a redesign of Bitcoin would change. This chapter does the redesign. It specifies Bitcoin's rules as one might write them down in December 2026, parameter by parameter: how it pays for security, what secures it, how its signatures survive a quantum computer, what a node must store, which old bugs it never has, and how its own rules may change. Each choice is set against the evidence for it and the price it carries, and each is marked as a design choice whose effects are unverified, because nothing here has been built or simulated. The chapter ends with the question the first chapter left open: how much of this design could Bitcoin itself still adopt. Its answer is most of the rules, technically, except three: the money, the difficulty rule and the timestamp; and none of the protection the design gives coins that already exist. Results from independent, peer-reviewed work are asserted plainly; figures from project teams, proposal texts, mailing lists and the press are attributed where they appear; the arithmetic is recomputed by the console on the front page, which checks the sums, not the inputs. Nothing here is investment advice.</p>
+
+<div class="kicker teal">CHAPTER 2 · A BETTER BITCOIN FOR TODAY</div>
+<h2><span class="num">11</span>THE BRIEF</h2>
+
+<p>Chapter 1 ended on three decisions that a chain finds cheap to make at birth and Bitcoin has not made: how those who secure the chain are paid once new coins stop, how a broken signature scheme is replaced, and how the rules themselves change. It also found that most dramatic redesigns traded one weakness for another. That gives this chapter its brief. Keep what Bitcoin got right. Settle the three decisions in the rules themselves. Fix the known bugs, which a rule set written from scratch can do for nothing. Add nothing else unless the evidence for it is strong.</p>
+
+<p>The result is called here simply <em>the 2026 design</em>. It is a rule set, written against Bitcoin's own chain and schedule: where it names a block height, it means that height on Bitcoin's chain. It is what Bitcoin's rules would say if they were written today, not a new coin; section 19 asks how one could get there, either by changing Bitcoin or by launching something new. It is deliberately dull. Ten-minute blocks, proof of work, a supply that is close to fixed, a public ledger. The differences sit in rules most users never read.</p>
+
+<p>Every choice below wears the same honest label. It is a <em>design choice</em>: the dossier's proposal, not a finding. Its rationale cites evidence, and that evidence carries its own label. Whether the choice does what it is meant to do is OPEN-UNVERIFIED until someone builds or simulates it. Section 20 lists the tests that would break each one.</p>
+
+<p class="punch">A better Bitcoin for today is meant to keep almost everything, and to settle in advance what Bitcoin left to be argued later.</p>
+
+<h2><span class="num">12</span>THE MONEY: A FLOOR, NOT A FOUNTAIN</h2>
+
+<p>Peer-reviewed models say that a chain paid only by fees is unstable: when a block is worth only the fees inside it, forking a rich block can pay better than building on it, and the authors of the first such study recommended keeping a permanent block reward <button class="cite" data-c="carlsten2016">Carlsten ’16</button>. A related result finds that miners begin to leave gaps in mining well before fees are their only income <button class="cite" data-c="tsabary2018">Tsabary &amp; Eyal ’18</button>. Bitcoin's own record, so far, is calm: no deviation of the predicted kind was seen around the 2024 halving, by the account of a 2026 preprint that looked <button class="cite" data-c="lee2026">Lee ’26</button>. The subsidy has never yet been small.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Design choice D1 (ledger <span class="mono">D1</span>): a permanent floor under issuance.</b> The 2026 design keeps Bitcoin's halving schedule until the subsidy reaches 0.78125 coins a block, at block 1,260,000, and then stops halving. From then on every block pays 0.78125 new coins, forever: about 41,090 a year, which is about 0.2% of the supply at that point and a slowly falling share after it. On Bitcoin's schedule that block is reached around 2032. Whether this floor is large enough to keep mining honest when fees are low is unverified.
+</div>
+
+<p>Why that size? It is the subsidy Bitcoin itself will pay from about 2032 to 2036, so it changes nothing that happens before then; it only declines to cut further into a regime nobody has tested. It is a quarter of Monero's rate. Monero pays 0.6 coins on every two-minute block <button class="cite" data-c="monerospec">Monero docs</button>, about 157,800 a year, which on Monero's own supply figures is a little under 1% a year. It is about three times the 0.25 coins a block proposed for Bitcoin in a June 2026 forum post, which Pieter Wuille called a non-starter for Bitcoin while saying that tail inflation might be better tested in a separate currency <button class="cite" data-c="delving2640">show1225 ’26</button>. Section 19 returns to what that answer means.</p>
+
+<figure class="living-figure" data-figure='{"type":"qc","kind":"lines","stage":"#ffffff","h":430,"title":"New coins each year, as a share of the coins already issued","xaxis":{"min":2024,"max":2064,"fmt":"plain","ticks":[2024,2032,2040,2048,2056,2064],"label":"year (approximate, at ten minutes a block)"},"yaxis":{"min":0.001,"max":1,"log":true,"ticks":[0.01,0.1,1],"label":"% of supply per year (log)"},"series":[{"name":"Bitcoin schedule","color":"violet","pts":[[2024.29,0.8349],[2024.69,0.8321],[2025.09,0.8293],[2025.49,0.8266],[2025.89,0.8239],[2026.29,0.8212],[2026.69,0.8185],[2027.08,0.8158],[2027.48,0.8132],[2027.88,0.8105],[2028.28,0.404],[2028.68,0.4033],[2029.08,0.4027],[2029.48,0.402],[2029.88,0.4014],[2030.28,0.4007],[2030.68,0.4001],[2031.08,0.3995],[2031.48,0.3988],[2031.88,0.3982],[2032.28,0.1988],[2032.67,0.1986],[2033.07,0.1985],[2033.47,0.1983],[2033.87,0.1981],[2034.27,0.198],[2034.67,0.1978],[2035.07,0.1977],[2035.47,0.1975],[2035.87,0.1974],[2036.27,0.0986],[2036.67,0.0986],[2037.07,0.0985],[2037.47,0.0985],[2037.86,0.0985],[2038.26,0.0984],[2038.66,0.0984],[2039.06,0.0983],[2039.46,0.0983],[2039.86,0.0983],[2040.26,0.0491],[2040.66,0.0491],[2041.06,0.0491],[2041.46,0.0491],[2041.86,0.0491],[2042.26,0.0491],[2042.66,0.0491],[2043.06,0.049],[2043.45,0.049],[2043.85,0.049],[2044.25,0.0245],[2044.65,0.0245],[2045.05,0.0245],[2045.45,0.0245],[2045.85,0.0245],[2046.25,0.0245],[2046.65,0.0245],[2047.05,0.0245],[2047.45,0.0245],[2047.85,0.0245],[2048.25,0.0122],[2048.65,0.0122],[2049.04,0.0122],[2049.44,0.0122],[2049.84,0.0122],[2050.24,0.0122],[2050.64,0.0122],[2051.04,0.0122],[2051.44,0.0122],[2051.84,0.0122],[2052.24,0.0061],[2052.64,0.0061],[2053.04,0.0061],[2053.44,0.0061],[2053.84,0.0061],[2054.24,0.0061],[2054.63,0.0061],[2055.03,0.0061],[2055.43,0.0061],[2055.83,0.0061],[2056.23,0.0031],[2056.63,0.0031],[2057.03,0.0031],[2057.43,0.0031],[2057.83,0.0031],[2058.23,0.0031],[2058.63,0.0031],[2059.03,0.0031],[2059.43,0.0031],[2059.82,0.0031],[2060.22,0.0015],[2060.62,0.0015],[2061.02,0.0015],[2061.42,0.0015],[2061.82,0.0015],[2062.22,0.0015],[2062.62,0.0015],[2063.02,0.0015],[2063.42,0.0015],[2063.82,0.0015]]},{"name":"2026 design","color":"teal","pts":[[2024.29,0.8349],[2024.69,0.8321],[2025.09,0.8293],[2025.49,0.8266],[2025.89,0.8239],[2026.29,0.8212],[2026.69,0.8185],[2027.08,0.8158],[2027.48,0.8132],[2027.88,0.8105],[2028.28,0.404],[2028.68,0.4033],[2029.08,0.4027],[2029.48,0.402],[2029.88,0.4014],[2030.28,0.4007],[2030.68,0.4001],[2031.08,0.3995],[2031.48,0.3988],[2031.88,0.3982],[2032.28,0.1988],[2032.67,0.1986],[2033.07,0.1985],[2033.47,0.1983],[2033.87,0.1981],[2034.27,0.198],[2034.67,0.1978],[2035.07,0.1977],[2035.47,0.1975],[2035.87,0.1974],[2036.27,0.1972],[2036.67,0.1971],[2037.07,0.1969],[2037.47,0.1967],[2037.86,0.1966],[2038.26,0.1964],[2038.66,0.1963],[2039.06,0.1961],[2039.46,0.196],[2039.86,0.1958],[2040.26,0.1957],[2040.66,0.1955],[2041.06,0.1954],[2041.46,0.1952],[2041.86,0.1951],[2042.26,0.1949],[2042.66,0.1948],[2043.06,0.1946],[2043.45,0.1945],[2043.85,0.1943],[2044.25,0.1942],[2044.65,0.194],[2045.05,0.1939],[2045.45,0.1937],[2045.85,0.1936],[2046.25,0.1934],[2046.65,0.1933],[2047.05,0.1931],[2047.45,0.193],[2047.85,0.1928],[2048.25,0.1927],[2048.65,0.1925],[2049.04,0.1924],[2049.44,0.1922],[2049.84,0.1921],[2050.24,0.1919],[2050.64,0.1918],[2051.04,0.1916],[2051.44,0.1915],[2051.84,0.1913],[2052.24,0.1912],[2052.64,0.191],[2053.04,0.1909],[2053.44,0.1908],[2053.84,0.1906],[2054.24,0.1905],[2054.63,0.1903],[2055.03,0.1902],[2055.43,0.19],[2055.83,0.1899],[2056.23,0.1897],[2056.63,0.1896],[2057.03,0.1895],[2057.43,0.1893],[2057.83,0.1892],[2058.23,0.189],[2058.63,0.1889],[2059.03,0.1887],[2059.43,0.1886],[2059.82,0.1885],[2060.22,0.1883],[2060.62,0.1882],[2061.02,0.188],[2061.42,0.1879],[2061.82,0.1877],[2062.22,0.1876],[2062.62,0.1875],[2063.02,0.1873],[2063.42,0.1872],[2063.82,0.187]]}],"notes":[{"x":2035.5,"y":0.3,"text":"floor from about 2032: 0.78125 coins a block","color":"teal"},{"x":2046,"y":0.004,"text":"Bitcoin halves toward zero","color":"violet"}],"caption":"Yearly issuance divided by coins already issued, computed from the subsidy rule at every 21,000th block. Bitcoin’s schedule is its protocol rule; the 2026 design is this dossier’s proposal (ledger D1), identical to Bitcoin’s until block 1,260,000 and constant after. Years assume exactly ten minutes a block from block 979,653 on 11 December 2026 [OPEN-CAVEATED: actual block times drift]. A share of supply is not a security budget; what the coins are worth decides that."}'>
+    <style class="lf-tier-style">.lf-svg text{font-size:13px}.lf-svg .lf-tick{font-size:11px}.lf-svg .lf-axis{font-size:13px}.lf-svg .lf-callout{font-size:15px}.lf-caption{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#586a6f;margin:10px 14px 0;max-width:78ch;}</style>
+    <svg data-poster="1" viewBox="0 0 800 430" width="100%" class="lf-svg" role="img" aria-label="New coins each year, as a share of the coins already issued" style="background:#ffffff"><line x1="74" y1="56" x2="74" y2="370" stroke="#dbe3e1" stroke-width="1"></line><text x="74" y="388" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">2024</text><line x1="214" y1="56" x2="214" y2="370" stroke="#dbe3e1" stroke-width="1"></line><text x="214" y="388" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">2032</text><line x1="354" y1="56" x2="354" y2="370" stroke="#dbe3e1" stroke-width="1"></line><text x="354" y="388" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">2040</text><line x1="494" y1="56" x2="494" y2="370" stroke="#dbe3e1" stroke-width="1"></line><text x="494" y="388" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">2048</text><line x1="634" y1="56" x2="634" y2="370" stroke="#dbe3e1" stroke-width="1"></line><text x="634" y="388" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">2056</text><line x1="774" y1="56" x2="774" y2="370" stroke="#dbe3e1" stroke-width="1"></line><text x="774" y="388" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">2064</text><line x1="74" y1="265.33" x2="774" y2="265.33" stroke="#dbe3e1" stroke-width="1"></line><text x="66" y="269.33" class="lf-tick" fill="#586a6f" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace">0.01</text><line x1="74" y1="160.67" x2="774" y2="160.67" stroke="#dbe3e1" stroke-width="1"></line><text x="66" y="164.67" class="lf-tick" fill="#586a6f" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace">0.1</text><line x1="74" y1="56" x2="774" y2="56" stroke="#dbe3e1" stroke-width="1"></line><text x="66" y="60" class="lf-tick" fill="#586a6f" text-anchor="end" font-family="ui-monospace,Menlo,Consolas,monospace">1</text><line x1="74" y1="370" x2="774" y2="370" stroke="#17262c" stroke-width="1.5"></line><line x1="74" y1="56" x2="74" y2="370" stroke="#17262c" stroke-width="1.5"></line><text x="424" y="410" class="lf-axis" fill="#586a6f" text-anchor="middle">year (approximate, at ten minutes a block)</text><g transform="rotate(-90 20 213)"><text x="20" y="213" class="lf-axis" fill="#586a6f" text-anchor="middle">% of supply per year (log)</text></g><rect x="74" y="22" width="14" height="4" rx="2" fill="#6b4e9b"></rect><text x="94" y="29" class="lf-tick" fill="#17262c">Bitcoin schedule</text><rect x="225.6" y="22" width="14" height="4" rx="2" fill="#0c8f86"></rect><text x="245.6" y="29" class="lf-tick" fill="#17262c">2026 design</text><path d="M79.07 64.2 L86.08 64.35 L93.07 64.51 L100.08 64.66 L107.08 64.81 L114.07 64.95 L121.08 65.1 L127.9 65.25 L134.9 65.4 L141.9 65.55 L148.9 97.2 L155.9 97.28 L162.9 97.35 L169.9 97.42 L176.9 97.49 L183.9 97.57 L190.9 97.64 L197.9 97.71 L204.9 97.79 L211.9 97.86 L218.9 129.43 L225.73 129.48 L232.72 129.5 L239.73 129.55 L246.72 129.59 L253.72 129.62 L260.73 129.66 L267.72 129.68 L274.73 129.73 L281.72 129.75 L288.72 161.31 L295.73 161.31 L302.72 161.35 L309.73 161.35 L316.55 161.35 L323.55 161.4 L330.55 161.4 L337.55 161.45 L344.55 161.45 L351.55 161.45 L358.55 193 L365.55 193 L372.55 193 L379.55 193 L386.55 193 L393.55 193 L400.55 193 L407.55 193.09 L414.38 193.09 L421.37 193.09 L428.38 224.6 L435.38 224.6 L442.37 224.6 L449.38 224.6 L456.37 224.6 L463.38 224.6 L470.38 224.6 L477.37 224.6 L484.38 224.6 L491.37 224.6 L498.37 256.29 L505.38 256.29 L512.2 256.29 L519.2 256.29 L526.2 256.29 L533.2 256.29 L540.2 256.29 L547.2 256.29 L554.2 256.29 L561.2 256.29 L568.2 287.8 L575.2 287.8 L582.2 287.8 L589.2 287.8 L596.2 287.8 L603.2 287.8 L610.03 287.8 L617.03 287.8 L624.02 287.8 L631.02 287.8 L638.03 318.57 L645.03 318.57 L652.03 318.57 L659.02 318.57 L666.02 318.57 L673.03 318.57 L680.03 318.57 L687.03 318.57 L694.02 318.57 L700.85 318.57 L707.85 351.57 L714.85 351.57 L721.85 351.57 L728.85 351.57 L735.85 351.57 L742.85 351.57 L749.85 351.57 L756.85 351.57 L763.85 351.57 L770.85 351.57" fill="none" stroke="#6b4e9b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path><path d="M79.07 64.2 L86.08 64.35 L93.07 64.51 L100.08 64.66 L107.08 64.81 L114.07 64.95 L121.08 65.1 L127.9 65.25 L134.9 65.4 L141.9 65.55 L148.9 97.2 L155.9 97.28 L162.9 97.35 L169.9 97.42 L176.9 97.49 L183.9 97.57 L190.9 97.64 L197.9 97.71 L204.9 97.79 L211.9 97.86 L218.9 129.43 L225.73 129.48 L232.72 129.5 L239.73 129.55 L246.72 129.59 L253.72 129.62 L260.73 129.66 L267.72 129.68 L274.73 129.73 L281.72 129.75 L288.72 129.8 L295.73 129.82 L302.72 129.87 L309.73 129.92 L316.55 129.94 L323.55 129.98 L330.55 130.01 L337.55 130.05 L344.55 130.08 L351.55 130.12 L358.55 130.15 L365.55 130.19 L372.55 130.22 L379.55 130.26 L386.55 130.29 L393.55 130.33 L400.55 130.36 L407.55 130.4 L414.38 130.43 L421.37 130.47 L428.38 130.5 L435.38 130.54 L442.37 130.57 L449.38 130.61 L456.37 130.64 L463.38 130.68 L470.38 130.71 L477.37 130.75 L484.38 130.78 L491.37 130.83 L498.37 130.85 L505.38 130.9 L512.2 130.92 L519.2 130.97 L526.2 130.99 L533.2 131.04 L540.2 131.06 L547.2 131.11 L554.2 131.13 L561.2 131.18 L568.2 131.2 L575.2 131.25 L582.2 131.28 L589.2 131.3 L596.2 131.35 L603.2 131.37 L610.03 131.42 L617.03 131.44 L624.02 131.49 L631.02 131.51 L638.03 131.56 L645.03 131.59 L652.03 131.61 L659.02 131.66 L666.02 131.68 L673.03 131.73 L680.03 131.75 L687.03 131.8 L694.02 131.83 L700.85 131.85 L707.85 131.9 L714.85 131.92 L721.85 131.97 L728.85 132 L735.85 132.04 L742.85 132.07 L749.85 132.09 L756.85 132.14 L763.85 132.17 L770.85 132.21" fill="none" stroke="#0c8f86" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"></path><text x="275.25" y="110.73" class="lf-tick" fill="#0c8f86" text-anchor="start">floor from about 2032: 0.78125 coins a block</text><text x="459" y="306.98" class="lf-tick" fill="#6b4e9b" text-anchor="start">Bitcoin halves toward zero</text></svg>
+    <figcaption class="lf-caption">Yearly issuance divided by coins already issued, computed from the subsidy rule at every 21,000th block. Bitcoin’s schedule is its protocol rule; the 2026 design is this dossier’s proposal (ledger D1), identical to Bitcoin’s until block 1,260,000 and constant after. Years assume exactly ten minutes a block from block 979,653 on 11 December 2026 [OPEN-CAVEATED: actual block times drift]. A share of supply is not a security budget; what the coins are worth decides that.</figcaption></figure>
+
+<p>Does a permanent floor mean the supply grows forever? The number of coins ever issued does, without limit, by about 41,090 a year. The number still held by someone need not. A developer argued in 2022 that if coins are lost at a steady fraction each year, a fixed issuance leads to a held supply that levels off where yearly losses equal yearly issuance <button class="cite" data-c="todd2022">Todd ’22</button>. The arithmetic is simple and the input is unknown. If one coin in a thousand were lost each year, the held supply would drift, over many centuries, towards about 41 million; if two in a thousand, towards about 20.5 million. Under the same losses Bitcoin's held supply would shrink towards nothing, so the comparison with its 21 million cap is not like for like. Nobody has measured the loss rate. The honest statement is that the 2026 design is not capped, that its issuance as a share of supply keeps falling, and that what it means in the long run depends on a number this dossier cannot supply.</p>
+
+<p>Two other repairs were considered and left out. One is to burn fees, as Ethereum has done since 2021. A burn exists to stop miners and users colluding around a fee rule, and the economist who analysed it for Ethereum notes that it must withhold the fee from the miner to work <button class="cite" data-c="roughgarden2020">Roughgarden ’20</button>. On a chain whose security is paid by miner income, burning the fees removes exactly the income that is meant to replace the subsidy. The other is to smooth fees by paying part of each block's fees to later miners, which a 2023 preprint finds reduces the incentive to undercut in simulation <button class="cite" data-c="budinsky2023">Budinský ’23</button>. It was left out because it shares the burn's weakness: anything withheld from the current miner invites the user to pay that miner directly, off the chain, and no proof found by this dossier shows that smoothing survives such side payments. A permanent floor needs no such assumption. It is also the repair Carlsten and colleagues recommended.</p>
+
+<p>The case for the floor is not one-sided. A later preprint modelled undercutting with a block-size limit and a backlog of waiting transactions and found that transactions left behind may not fit into the next block without squeezing others out, which limits what undercutting gains <button class="cite" data-c="gong2020">Gong ’20</button>. After the quantum switch of section 14, blocks would hold far fewer payments and would likely stay full, which is the condition under which that result bites. And the longest-running experiment with a fixed tail is not Monero's but Dogecoin's, which pays a perpetual 10,000 coins a block <button class="cite" data-c="ccaf2026">Wu ’26</button>; this dossier did not examine how its mining has fared.</p>
+
+<p class="punch">The design pays for security with a small permanent subsidy, a repair that does not depend on miners refusing side payments; whether it is enough is unverified.</p>
+
+<h2><span class="num">13</span>THE ENGINE: PROOF OF WORK, STEERED EVERY BLOCK</h2>
+
+<p>Proof of stake cut Ethereum's power demand by at least 99.84%, by a peer-reviewed estimate <button class="cite" data-c="devries2023">de Vries ’23</button>, and changed what must be trusted: a new node needs a recent checkpoint from someone. The economics points the other way too. A peer-reviewed 2024 paper by Budish, Lewis-Pye and Roughgarden shows that no longest-chain protocol, of work or of stake, can make every attack costly to the attacker, while stake that can be destroyed for cheating can, if messages arrive within a known delay <button class="cite" data-c="blr2024">Budish ’24</button>. That is an argument for stake. The 2026 design keeps proof of work anyway, for one reason: a new node can find the true chain by arithmetic alone, with no checkpoint from anyone. For a money meant to outlive the institutions around it, that property is the one most worth keeping. The cost, the electricity, is accepted openly.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Design choice D2 (ledger <span class="mono">D2</span>): proof of work on SHA-256, ten-minute blocks, difficulty set every block.</b> The design keeps Bitcoin's mining puzzle and its ten-minute target. It replaces Bitcoin's two-week difficulty adjustment with ASERT, the per-block rule Bitcoin Cash adopted in November 2020: the target rises or falls exponentially with how far the chain runs ahead of or behind a fixed schedule, with a half-life of two days <button class="cite" data-c="asert2020">freetrader ’20</button>. ASERT's target depends only on the newest timestamp against a fixed schedule, so a miner who stamps a block two hours into the future, the most the rules allow, makes the next block about 2.9% easier, and the effect does not build up. That bound is this dossier's arithmetic, and the two-hour limit rests on each node's own clock.
+</div>
+
+<p>Why keep ten minutes? Measurements in 2016 found Bitcoin discarding 0.41% of blocks as stale at ten-minute intervals, and the same study concluded that much faster blocks would cost little security if blocks spread quickly <button class="cite" data-c="gervais2016">Gervais ’16</button>. So a faster interval is possible. It buys quicker first confirmations, which payment layers already provide, and it adds stale blocks and bandwidth pressure. With no evidence of demand for it, the design leaves the interval alone.</p>
+
+<p>Why ASERT? Bitcoin's rule averages over 2,016 blocks and has a boundary between periods that a mining majority can exploit, the timewarp described in section 16. The authors of ASERT report that in simulation it kept block times nearest ten minutes and reduced the advantage of switching hash power between chains, and that it removed the daily swings the previous Bitcoin Cash rule had caused <button class="cite" data-c="asert2020">freetrader ’20</button>. Those are the designers' own simulations. This dossier found no quantitative measurement of how ASERT has performed since 2020, which is why D2 is unverified on that point.</p>
+
+<p class="punch">Proof of work stays because it lets a stranger find the true chain with no one's help; the adjustment changes because Bitcoin's has a known seam.</p>
+
+<h2><span class="num">14</span>SIGNATURES: TWO KEYS IN EVERY OUTPUT, AND A TRIPWIRE</h2>
+
+<p>This is where the design earns its keep. The hardest quantum question for Bitcoin is what to do with coins whose public keys are already exposed, about 1.72 million of them in the earliest kind of output alone by a 2023 count <button class="cite" data-c="chaincode2025">Milton ’25</button>, many probably lost, which a quantum computer could take and which Bitcoin can only protect by changing what ownership means. Rules written today can keep most coins from ever reaching that state.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Design choice D3 (ledger <span class="mono">D3</span>): every output is expected to hide two keys.</b> The design has one output type. Like the Pay-to-Merkle-Root proposal for Bitcoin, it commits to a small tree of spending conditions and never reveals a key until the coins are spent <button class="cite" data-c="bip360">Beast ’26</button>. The wallet standard puts two leaves in every tree: one spendable with today's Schnorr signature, one with a post-quantum signature only. The post-quantum key must come from the wallet seed by a branch that no shared public key and no elliptic-curve private key can reach, or a quantum attacker who breaks one could derive the other. At the switch below, every elliptic-curve signature check starts to fail. For a single owner whose wallet followed the standard and who can restore the post-quantum leaf from the seed, this is expected to take nothing.
+</div>
+
+<p>It does not protect everyone, and the design should say so plainly. The chain sees only the root of each tree, so it cannot check that a post-quantum leaf exists: outputs created by software that ignores the standard have none, and freeze at the switch. Hash-based keys cannot be derived from a shared public key, a limitation Kudinov and Nick list <button class="cite" data-c="kudinov2025">Kudinov &amp; Nick ’25</button>, so services that hand out deposit addresses from a watch-only key cannot add the leaf without the signing device. Contracts that need another party's signature, such as payment channels and other pre-signed arrangements, need that party's post-quantum signature after the switch, and freeze if it cannot be had in time. And any leaf that mixes an elliptic-curve check with a post-quantum one freezes, a case one developer raised against Wuille's proposal and Wuille declined to cater for <button class="cite" data-c="wuille2026">Wuille ’26</button>. The design narrows the confiscation problem to these cases; it does not remove it.</p>
+
+<p>The price before the switch is small. A spend through a one-level tree carries 69 more bytes of witness than a Taproot key-path spend <button class="cite" data-c="bip360">Beast ’26</button>. A prototype measured a simple one-input, one-output Taproot payment at 444 weight units <button class="cite" data-c="darky2026">Darky ’26</button>; with the tree it comes to about 513, so a full block holds about 7,800 such payments instead of about 9,000.</p>
+
+<p>The price after the switch is large, and it is the design's real cost. Post-quantum signatures are big. The design uses a hash-based scheme, because its security rests only on hash functions, which the chain already depends on for mining; lattice schemes add a newer mathematical assumption. That is this dossier's reasoning. It points the same way as a remark by one of the nine developers whose December 2026 statement is reported below, that the group is looking at a hash-based scheme <button class="cite" data-c="devs2026">Bitcoin Magazine ’26</button>. The standardised hash-based scheme, SLH-DSA, takes 7,856 bytes per signature at its smallest <button class="cite" data-c="fips205">NIST FIPS 205 ’24</button>. Two Blockstream researchers proposed variants that limit how many signatures one key may make, to two to the fortieth power, about a trillion, and bring the signature to 4,036 bytes <button class="cite" data-c="kudinov2025">Kudinov &amp; Nick ’25</button>.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Design choice D4 (ledger <span class="mono">D4</span>): the post-quantum leaf uses a hash-based signature limited to about a trillion uses per key.</b> The design adopts the 4,036-byte parameter set proposed by Kudinov and Nick. The parameter set is a proposal on a mailing list and in a preprint; it is not a standard and has not been through peer review. That is a real tension: the design prefers an unreviewed parameter set resting on a minimal assumption to a published standard resting on a newer one. If it fails review, the fallback is standard SLH-DSA at almost twice the size. Wallets that keep reliable state may also offer a stateful hash-based leaf, which a working group's draft puts at 548 bytes for its smallest signature, with a 5,777-byte stateless fallback built in <button class="cite" data-c="shrincs2026">conduition ’26</button>.
+</div>
+
+<p>Block space is measured in weight units: each byte of signature data counts once and every other byte four times, and a block may hold four million. With the 4,036-byte signature, a one-input, one-output payment comes to roughly 4,500 weight units. That is this dossier's estimate, built from the prototype's measured overhead, not a measurement. A full block would then hold about 890 such payments, about one and a half a second, against about fifteen a second for the smallest payments today. The same prototype measured the standardised schemes directly: 4,156 weight units with the lattice scheme ML-DSA-44 and 8,307 with SLH-DSA <button class="cite" data-c="darky2026">Darky ’26</button>. Both of those standards fit more payments than the design's choice: Falcon about twice as many, ML-DSA slightly more, and ML-DSA is published as a federal standard. The design gives that up for the hash-only assumption, and a lattice leaf could be added later by the procedure of section 18. Every post-quantum option costs a Bitcoin-like chain most of its base-layer capacity.</p>
+
+<figure class="living-figure" data-figure='{"type":"qc","kind":"ruler","stage":"#ffffff","h":330,"title":"Simple payments that fit in one block","axis":{"min":300,"max":12000,"label":"one-input, one-output payments per 4,000,000-weight block (log scale)"},"points":[{"v":481,"name":"SLH-DSA","sub":"481","color":"violet"},{"v":890,"name":"design","sub":"about 890","color":"coral"},{"v":2014,"name":"Falcon","sub":"2,014","color":"amber"},{"v":9009,"name":"Taproot today","sub":"9,009","color":"teal"}],"span":{"lo":890,"hi":9009,"label":"cost of the switch: about tenfold"},"caption":"Payments per block computed as 4,000,000 divided by the weight of one payment. Taproot, Falcon-512, ML-DSA-44 and SLH-DSA-128s weights are from an unaudited test-network prototype [REPORTED: Darky, bitcoindev, Dec 2026]. ML-DSA-44 fits 962, almost on top of the design’s point and so not labelled. The 2026 design after the switch is this dossier’s estimate for a 4,036-byte hash-based signature [REPORTED: Kudinov and Nick, 2025]. Before the switch the design fits about 7,800 (Taproot weight plus 69 bytes of tree overhead, by the formula in the BIP 360 text [REPORTED]), too close to 9,009 on this scale to label separately."}'>
+    <style class="lf-tier-style">.lf-svg text{font-size:13px}.lf-svg .lf-tick{font-size:11px}.lf-svg .lf-axis{font-size:13px}.lf-svg .lf-callout{font-size:15px}.lf-caption{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#586a6f;margin:10px 14px 0;max-width:78ch;}</style>
+    <svg data-poster="1" viewBox="0 0 800 330" width="100%" class="lf-svg" role="img" aria-label="Simple payments that fit in one block" style="background:#ffffff"><line x1="46" y1="230" x2="754" y2="230" stroke="#17262c" stroke-width="1.5"></line><line x1="277.08" y1="225" x2="277.08" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="277.08" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">1,000</text><line x1="719.01" y1="225" x2="719.01" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="719.01" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">10⁴</text><text x="400" y="276" class="lf-axis" fill="#586a6f" text-anchor="middle">one-input, one-output payments per 4,000,000-weight block (log scale)</text><line x1="136.61" y1="150" x2="136.61" y2="230" stroke="#6b4e9b" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="136.61" cy="150" r="8" fill="#6b4e9b" stroke="#ffffff" stroke-width="2"></circle><text x="136.61" y="118" class="lf-axis" fill="#6b4e9b" text-anchor="middle" font-weight="600">SLH-DSA</text><text x="136.61" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">481</text><line x1="254.71" y1="150" x2="254.71" y2="230" stroke="#cf5d36" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="254.71" cy="150" r="8" fill="#cf5d36" stroke="#ffffff" stroke-width="2"></circle><text x="254.71" y="118" class="lf-axis" fill="#cf5d36" text-anchor="middle" font-weight="600">design</text><text x="254.71" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">about 890</text><line x1="411.45" y1="150" x2="411.45" y2="230" stroke="#bd861d" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="411.45" cy="150" r="8" fill="#bd861d" stroke="#ffffff" stroke-width="2"></circle><text x="411.45" y="118" class="lf-axis" fill="#bd861d" text-anchor="middle" font-weight="600">Falcon</text><text x="411.45" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">2,014</text><line x1="698.98" y1="150" x2="698.98" y2="230" stroke="#0c8f86" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="698.98" cy="150" r="8" fill="#0c8f86" stroke="#ffffff" stroke-width="2"></circle><text x="698.98" y="118" class="lf-axis" fill="#0c8f86" text-anchor="middle" font-weight="600">Taproot today</text><text x="698.98" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">9,009</text><line x1="254.71" y1="60" x2="698.98" y2="60" stroke="#0c8f86" stroke-width="2"></line><line x1="254.71" y1="60" x2="254.71" y2="68" stroke="#0c8f86" stroke-width="2"></line><line x1="698.98" y1="60" x2="698.98" y2="68" stroke="#0c8f86" stroke-width="2"></line><text x="476.84" y="50" class="lf-callout" fill="#0c8f86" text-anchor="middle" font-weight="600">cost of the switch: about tenfold</text></svg>
+    <figcaption class="lf-caption">Payments per block computed as 4,000,000 divided by the weight of one payment. Taproot, Falcon-512, ML-DSA-44 and SLH-DSA-128s weights are from an unaudited test-network prototype [REPORTED: Darky, bitcoindev, Dec 2026]. ML-DSA-44 fits 962, almost on top of the design’s point and so not labelled. The 2026 design after the switch is this dossier’s estimate for a 4,036-byte hash-based signature [REPORTED: Kudinov and Nick, 2025]. Before the switch the design fits about 7,800 (Taproot weight plus 69 bytes of tree overhead, by the formula in the BIP 360 text [REPORTED]), too close to 9,009 on this scale to label separately.</figcaption></figure>
+
+<p>The design accepts this cost and does not pre-commit a remedy. Two remedies exist on paper. Signatures could be aggregated, and a 2025 measurement of a lattice-based aggregation of 10,000 Falcon signatures produced a 74-kilobyte proof, but verifying it took several times longer than checking the signatures one by one at the speed the prototype above measured (the two were measured on different machines), and its authors call the code immature <button class="cite" data-c="nevado2025">Nevado ’25</button>. Aggregation could come by a tightening of the rules, through the procedure of section 18. Or blocks could grow, which old software would reject and which would need a hard fork outside that procedure. Writing either into the rules now would be guessing.</p>
+
+<p>When does the switch happen? A fixed date would act whether or not a quantum computer exists. The design uses a tripwire, a mechanism Pieter Wuille put to the developers' mailing list in June 2026, crediting the idea to Tadge Dryja <button class="cite" data-c="wuille2026">Wuille ’26</button>.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Design choice D5 (ledger <span class="mono">D5</span>): a tripwire switches off the classical leaves.</b> The rules fix a public key for which nobody knows a private key, built so that this can be checked. If any mined transaction ever contains a valid signature for that key, something only a working quantum computer (or a broken curve) could produce, every elliptic-curve signature check fails from 1,008 blocks later, about a week. Wallets should stop spending classical leaves at once, because any classical spend in that week exposes its key while it waits. The week is for pre-signed contracts and for the chain to settle, in the order of days Wuille suggested. The switch can also be made through the ordinary procedure of section 18 without a tripwire.
+</div>
+
+<p>The objections to the tripwire, raised in the same thread, stand. Whoever first builds such a machine has no reason to trip it; they can simply take coins. Antoine Riard argued that miners colluding with such a party could keep the tripping transaction out of the chain; another developer warned that miners might trip it early to collect the fees of a rush to move coins <button class="cite" data-c="wuille2026">Wuille ’26</button>. In Wuille's proposal the tripwire covers only a new output type and is an upper bound on a later, deliberate rule change, not a substitute for it. The 2026 design inherits the same weakness. Its other route, the procedure of section 18, takes about a month even if 90% of miners signal at once, and a group with more than a tenth of the mining power can block it, which is the same group Riard warned about. What the design changes is what the switch costs once made: for standard single-owner coins, nothing. It does not change who can stop the switch.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Source: a report in Bitcoin Magazine of a statement signed by nine Bitcoin developers as individuals, 3 December 2026.</b> The signers said making post-quantum signatures available in Bitcoin is now their top priority; by the article's account they plan to draft proposals by the end of January 2027 covering a post-quantum signature scheme, its integration into Bitcoin's script and at least one new output type. One signer, Murch, said in a reply that the group is looking at a hash-based scheme <button class="cite" data-c="devs2026">Bitcoin Magazine ’26</button>. This is a statement of intent relayed by the press, not a proposal or a rule, and it names no particular output design. The ordinary reading: developers announcing priorities is common, and Taproot, the last change to activate, did so in November 2021 <button class="cite" data-c="bip341">Wuille ’20</button>.
+</div>
+
+<p>There is one thing the design gives up. Hash-based signatures do not yet support the conveniences Bitcoin wallets rely on: watch-only wallets that derive new addresses from a public key, combining several keys into one signature, threshold signing. Kudinov and Nick list these as open problems <button class="cite" data-c="kudinov2025">Kudinov &amp; Nick ’25</button>. They keep working on the classical leaf until the switch. After it, they are open problems. Spending through a tree also reveals which leaf was used, so a multi-party spend shows its script where Taproot would have let it look like an ordinary single-signature payment.</p>
+
+<p class="punch">Giving every standard coin a post-quantum key from its first day is meant to shrink the hardest question in Bitcoin, what to do with coins that will never move, to the cases the standard cannot reach.</p>
+
+<h2><span class="num">15</span>THE NODE: COMMIT TO THE STATE</h2>
+
+<p>A full node is how a user checks the rules for themselves, so its cost matters. Bitcoin's chain was 707 gigabytes at block 928,000 in December 2025, and a full sync took 12 hours and 7 minutes on a tuned desktop with 32 gigabytes of memory and a fast drive, by Jameson Lopp's yearly benchmark <button class="cite" data-c="lopp2025">Lopp ’25</button>. The set of unspent coins, which must be consulted at every step, held about 173 million entries in April 2025 by a public data site's count, and the research behind this chapter judged it the main cost of syncing <button class="cite" data-c="mempoolutxo2025">mempool.space ’25</button>.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Design choice D6 (ledger <span class="mono">D6</span>): every block commits to the set of unspent coins.</b> Each block carries the roots of a Utreexo accumulator, Tadge Dryja's design for summarising the unspent set in a forest of hash trees <button class="cite" data-c="utreexo2019">Dryja ’19</button>. A node that keeps only the roots can check any spend if the spender supplies a short proof. The roots come to a few dozen hashes, about a kilobyte. A new node can start from any recent block and check the coins it is given against the committed roots, while it verifies the full history in the background. Bitcoin Core already supports this kind of start, with the hash of each permitted snapshot written into the software <button class="cite" data-c="assumeutxo">Bitcoin Core</button>; the 2026 design has the chain commit to it instead. Until its background check finishes, the newcomer trusts that the miners committed honestly, a weaker trust than section 13's reason for keeping proof of work, and one that ends when the check does.
+</div>
+
+<p>The cost is bandwidth and a choice of hash function fixed forever. The original simulation added about a quarter to the data a new node downloads <button class="cite" data-c="utreexo2019">Dryja ’19</button>; the developers report a worst case, without caching, of about 200 extra gigabytes in 2026 <button class="cite" data-c="utreexo2026">Dryja ’26</button>. Those are the project's own figures, read here only through summaries.</p>
+
+<p class="punch">A chain that commits to its own state is meant to let a newcomer start from today without trusting whoever handed them the data, only, for a while, the miners.</p>
+
+<h2><span class="num">16</span>THE BUGS IT NEVER HAS</h2>
+
+<p>Chapter 1 described Bitcoin's queue of fixes waiting for activation. A rule set written today simply includes them. The Consensus Cleanup proposal, marked Complete with no activation date, specifies four <button class="cite" data-c="bip54">Poinsot ’25</button>. It forbids the first block of each difficulty period to be dated more than 7,200 seconds before the block that precedes it, and the last block of a period to be dated before its first, which closes the timewarp: without it, by the proposal's own account, a majority of miners could push difficulty to its minimum in about 38 days. It caps each transaction at 2,500 expensive legacy signature checks, which its authors say cuts the worst-case time to validate a block about fortyfold. It makes transactions of exactly 64 bytes invalid, so that one cannot pose as a branch of a Merkle tree and fool a lightweight wallet. And it makes every block's first transaction unique by tying it to the block's height.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Design choice D7 (ledger <span class="mono">D7</span>): the known defects are absent from the rules.</b> The design includes the four cleanup rules (ASERT has no period boundary for the timewarp rule to guard, so that rule is replaced by the test in section 20; the sigops cap, the 64-byte rule and unique coinbases stay). Timestamps are 64-bit. Bitcoin's 32-bit field runs out in February 2106, and a proposal in December 2025 to widen it by hard fork reached no agreement <button class="cite" data-c="ts2106">Haim ’25</button>. Every amount is range-checked with arithmetic that cannot overflow, the failure that created about 184 billion coins in August 2010 <button class="cite" data-c="overflow2010">Bitcoin Wiki ’10</button>. Transaction identifiers exclude signatures from the start, so a third party cannot alter them. Only the signature-hashing rules of SegWit and Taproot exist; the legacy rules with quadratic costs do not. Whether this list is complete is unverified: it is the list known in 2026.
+</div>
+
+<p class="punch">The cheapest improvement available to a rule set written today is to leave out the bugs everyone already agrees on; for Bitcoin itself, section 19 sorts which of them it can still drop.</p>
+
+<h2><span class="num">17</span>WHAT SCRIPTS CAN SAY, AND WHAT THE LEDGER SHOWS</h2>
+
+<p>Bitcoin's script language cannot, today, constrain where coins go next. A family of proposals would let it, which allows vaults that hold a withdrawal for a day so a theft can be clawed back, simpler payment channels, and pooled ownership of a single coin. None has activated. The most recent bundle, from Sanders, Poinsot and Roose in 2026, pairs a commitment to the spending transaction's template with a check of a signature over arbitrary data, aiming at simpler Lightning channels <button class="cite" data-c="bip448">Sanders ’26</button>.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Design choice D8 (ledger <span class="mono">D8</span>): a template commitment, and signature-over-data checks for both schemes.</b> The design includes a template-hash opcode of the kind in that bundle. A template commitment uses only hashing, so it survives the quantum switch. It also includes the check of a signature over arbitrary data, in a classical form and a post-quantum form, so that contracts built on it can move to the post-quantum form at the switch. Vaults of the fixed-destination kind can be built from templates. More general contract opcodes are left to the procedure of section 18. Whether this pair is the right minimum is unverified; no version of it has run on a production chain.
+</div>
+
+<p>On privacy the design is conservative, and on purpose. Systems that hide amounts have disclosed flaws that would have let coins be created unseen, among them Zcash's in 2019 <button class="cite" data-c="zcash2019">ECC ’19</button> and Litecoin's optional privacy layer's in 2026 <button class="cite" data-c="burkett2026">Burkett ’26</button>. This dossier's reading, which is unverified, is that hiding amounts moves supply auditing from the whole ledger to the edges of the hidden pool, where a transparent ledger lets anyone add it up. So amounts stay public. What the design changes is uniformity: with one output type and keys hidden until spending, the type of output no longer reveals the kind of wallet, though, as section 14 noted, spending a tree reveals the leaf used. One popular privacy tool is missing. Bitcoin's reusable private addresses, silent payments, rely on elliptic-curve key exchange <button class="cite" data-c="bip352">josibake ’24</button>, which a quantum computer breaks; this dossier found no post-quantum replacement ready to adopt, so the design leaves reusable addresses to wallets until one exists.</p>
+
+<p class="punch">The design lets scripts commit to their next step, keeps amounts where anyone can add them up, and admits it has no quantum-safe reusable address yet.</p>
+
+<h2><span class="num">18</span>RULES FOR CHANGING THE RULES</h2>
+
+<p>The third decision is the hardest to write down, because no code can bind its own authors. This dossier's search found no chain whose rules include a part its own governance cannot change. What a rule set can do is state a procedure clearly enough that nobody has to invent one under pressure.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>Design choice D9 (ledger <span class="mono">D9</span>): a written activation procedure, with no forced activation.</b> Rule changes are tightenings only, signalled by miners in the block header. A change locks in when 90% of the blocks in a 2,016-block period signal for it, the threshold BIP 8 recommends <button class="cite" data-c="bip8">Fry &amp; Dashjr ’17</button>; the window closes after a year if it does not; and there is no mandatory-signalling phase. The procedure itself, the supply schedule and the switch of section 14 are declared in a founding document published with the rules. The procedure can change them only by the same route, and the genesis document says that the schedule should never change. That last clause is a promise, not a rule, and the design says so.
+</div>
+
+<p>Why no forced activation? BIP 8 recommends forcing for changes that face opposition from a meaningful share of miners, and warns in the same text that nodes forcing a change may follow a chain with less work for a long time <button class="cite" data-c="bip8">Fry &amp; Dashjr ’17</button>. The forcing device has two outcomes on record: in 2017 Bitcoin users threatened to reject every block that did not signal for Segregated Witness, which then activated <button class="cite" data-c="bip148">Shaolin Fry ’17</button>; in August 2026 the same device, with just under 2.5% of blocks behind it, split off and stalled <button class="cite" data-c="atack2026">Atack ’26</button>. A procedure that cannot force a change protects the dull chain this design wants to be. The price is that a determined majority of miners can block a change that users want. Why not coin voting, as Tezos and Cardano use? On Bitcoin a single company is reported to hold the coins of nine of the eleven United States spot funds <button class="cite" data-c="bitwise2026">Crypto Briefing ’26</button>, and preprint studies of token voting on Ethereum find that in most of the organisations studied fewer than ten participants control a majority <button class="cite" data-c="feichtinger2023">Feichtinger ’23</button>. A coin vote would hand the decision to whoever holds other people's coins.</p>
+
+<p>This section is where the design is weakest, and the weakness is informative. Of the three decisions, the subsidy floor can be written fully into code. The post-quantum succession can be written into code only partly: the switch is code, but whether each output carries a post-quantum leaf is a wallet standard the chain cannot check. The amendment procedure can only be written down. A founding document is a better starting point than an argument begun during a crisis, but it binds nobody.</p>
+
+<p class="punch">We conjecture that one decision can be settled in code, one only partly, and the third only promised.</p>
+
+<h2><span class="num">19</span>HOW MUCH OF THIS CAN BITCOIN STILL HAVE?</h2>
+
+<p>The design could be launched as a new coin. Its block heights would then count from that coin's own start, so the floor would arrive some 24 years after launch, and the coin would have to decide whether to re-run Bitcoin's early distribution at 50 coins a block. That path also has two problems. A new chain on SHA-256 starts with a sliver of the mining power that Bitcoin's miners could point at it: Ethereum Classic was attacked in 2020 with about 192,000 dollars of rented mining power <button class="cite" data-c="bitquery2020">Studnev ’20</button>, and a game-theoretic analysis finds that when two chains share hardware the smaller can be left with only a loyal few <button class="cite" data-c="kwon2019">Kwon ’19</button>. Merged mining, letting Bitcoin's miners secure it at the same time, is the usual answer; Rootstock reports a ratio of its own to Bitcoin's hashrate of about 84% for the second quarter of 2026 <button class="cite" data-c="rootstock2026">Rootstock ’26</button>. But a peer-reviewed study found merge-mined chains running for long periods with pool concentration at or beyond safe limits <button class="cite" data-c="judmayer2017">Judmayer ’17</button>. And a new coin starts with none of Bitcoin's value or users. So the more useful question is which parts Bitcoin itself could adopt.</p>
+
+<p>Taken part by part, most of the design's rules could reach Bitcoin as tightenings, which old software still accepts. The cleanup rules can, and are written <button class="cite" data-c="bip54">Poinsot ’25</button>. A hidden-key output with a post-quantum leaf can; the developers above say they will propose at least one new output type. The tripwire can, as Wuille proposed it. The template commitment and signature-over-data checks can. A commitment to the unspent set can, carried in the first transaction of each block. Several cleanups apply only to new outputs: old coins keep their old output types and legacy signature hashing, so a single output type and the end of quadratic hashing cannot be had for coins that already exist without freezing them. Three parts cannot be had as tightenings at all. Replacing the difficulty rule with ASERT would let blocks through that old software rejects. So would widening the timestamp, though not for eighty years. And the subsidy floor pays coins that Bitcoin's rules forbid; the long-time Bitcoin Core developer Pieter Wuille has called it a non-starter <button class="cite" data-c="delving2640">show1225 ’26</button>.</p>
+
+<p>There is one more gap, and it is the one that matters most. A post-quantum leaf protects only outputs created after the change. The coins already sitting in outputs with exposed keys, about 1.72 million in the earliest kind alone <button class="cite" data-c="chaincode2025">Milton ’25</button>, cannot be given a leaf retroactively. For them Bitcoin still needs the decision the 2026 design largely avoids, and a draft proposal would make it by freezing them in two stages over five years unless their owners move them <button class="cite" data-c="bip361">Lopp ’26</button>. Section 14 said this is where the design earns its keep. It is exactly the part Bitcoin cannot get by adopting the design's rules.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-CAVEATED</span><b>Claim T4: technically, Bitcoin could adopt every rule in the 2026 design as a tightening except the subsidy floor, the difficulty rule and the 64-bit timestamp; several of them would apply only to new outputs.</b> The caveat is the scope. This is a statement about what old software would accept, made by this dossier from the rule descriptions and not checked against an implementation. It says nothing about whether Bitcoin's users would agree to any of it, which chapter 1's record makes doubtful. And the coins that already exist would keep their exposure unless a dormant-coin rule is adopted.
+</div>
+
+<p>That bears on chapter 1's conjecture. Its prediction was that Bitcoin will have settled none of three decisions, how security is paid for, how signatures are replaced and what becomes of coins that never move, and how rules change, by the end of 2035; its signature leg fails only if a post-quantum scheme activates together with a rule for exposed dormant coins. This chapter suggests the scheme is the reachable half of that leg and the dormant-coin rule the unreachable one, and that the money is the decision both outside the reach of a tightening and rejected by at least one long-time developer. The rival view, that Bitcoin's refusal to change is what makes it credible, reads the same facts as a system working as intended. This chapter offers no observation that separates the two.</p>
+
+<p class="punch">Bitcoin could adopt most of the design's rules, but probably not its answer about money, and not the protection that justified the design for the coins that already exist.</p>
+
+<h2><span class="num">20</span>WHAT WOULD BREAK IT</h2>
+
+<p>A design is only as good as the tests it survives, and none of these has been run. Each is named with the result that would change the design.</p>
+
+<p><b>The floor.</b> Simulate mining with fees at today's level and a subsidy of 0.78125 coins against the strategies Carlsten and colleagues describe. If undercutting or long mining gaps still pay at that subsidy, the floor is too low or the wrong instrument. If the simulation shows a far smaller floor works, D1 should shrink. A measured loss rate for coins would turn the supply question of section 12 into a number.</p>
+
+<p><b>The difficulty rule.</b> Model a mining majority that sets every timestamp as far forward as the rules allow under ASERT, and measure how much it can lower difficulty. If the answer is more than the cleanup rules allow under Bitcoin's scheme, D2 needs a timestamp bound of its own.</p>
+
+<p><b>The post-quantum leaf.</b> Submit the reduced parameter set for independent cryptanalysis; if it falls, D4 reverts to standard SLH-DSA and the capacity after the switch roughly halves again. Build the two-leaf wallet and test seed backup and recovery with ordinary users; if they cannot restore the post-quantum leaf reliably, the switch would destroy coins after all.</p>
+
+<p><b>The tripwire and the veto.</b> Model a mining coalition that controls a quantum computer and a share of hash power, and find the share at which keeping the tripping transaction out of the chain pays, and whether that share also exceeds the tenth that can block the procedure of section 18. If it does, a quiet attacker who never trips the wire faces no switch at all, and the design needs a quantum switch with its own lower or forced threshold, at the price that forcing carries.</p>
+
+<p><b>Outputs without a post-quantum leaf.</b> Count, on a test network with real wallet and exchange software, the share of outputs created without the standard's post-quantum leaf. If it is large, the switch freezes a large share of coins and D3's claim fails.</p>
+
+<p><b>Contracts at the switch.</b> Run payment channels and pre-signed vaults through a switch with one party offline, and measure what is lost. If they freeze, the delay of 1,008 blocks is too short or such contracts need a post-quantum path from the start.</p>
+
+<p><b>A new coin's security.</b> For the new-coin path of section 19, measure what share of Bitcoin's mining power would merge-mine it and how concentrated that share is. If it cannot attract enough, the design reaches the world only through Bitcoin.</p>
+
+<p><b>The state commitment.</b> Measure proof bandwidth and sync time for a node keeping only roots, on modest hardware. If it is worse than downloading the history, D6 is the wrong trade.</p>
+
+<p><b>The procedure.</b> There is no laboratory test for D9. Its test is the first contested change.</p>
+
+<p>Until those tests run, the fair summary is this. The 2026 design is a candidate, not a proposed blueprint. It suggests that a Bitcoin designed today with chapter 1's evidence in hand would differ from Bitcoin in nine design choices, that three of them carry nearly all the weight, and that of those three one can be written fully into code, one only partly, and one not at all.</p>
+
+<p class="punch">This is a first attempt at writing down a dull, better Bitcoin; it has not been built.</p>
+<!--/slot:body-->
+<!--slot:head_extra-->
+
+  @media(max-width:700px){
+    figure.living-figure{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    figure.living-figure svg.lf-svg{min-width:640px}
+  }
+<!--/slot:head_extra-->
+<!--slot:cites-->
+<script type="application/json" id="cites-data">
+{
+ "bip360": {
+  "who": "Beast, Heilman and Duke (2026)",
+  "what": "The draft proposal for a Bitcoin output type, Pay-to-Merkle-Root, that commits to a tree of spending conditions and has no key path, so it never reveals a public key before spending. By its formula, a spend at depth one carries 135 bytes of witness against 66 for a Taproot key-path spend. Its text states that it adds no post-quantum signature scheme (a separate proposal may follow), gives no activation method, and protects long-exposed keys but not keys exposed while a transaction waits.",
+  "src": "BIP 360, “Pay-to-Merkle-Root (P2MR)”, draft v0.13.0 (December 2026), https://raw.githubusercontent.com/bitcoin/bips/master/bip-0360.mediawiki"
+ },
+ "bip361": {
+  "who": "Lopp, Papathanasiou, Smith, Ross, Vaile and Dallaire-Demers (2026)",
+  "what": "A draft proposal to retire Bitcoin's current signatures in two phases: about three years after activation, no new payments to quantum-vulnerable outputs; two years after that, no spending from them except through a rescue protocol. It requires a post-quantum signature proposal that is not yet named. It states that on 1 March 2026 over 34% of all bitcoin had a revealed public key.",
+  "src": "BIP 361, “Post Quantum Migration and Legacy Signature Sunset” (draft, informational), https://raw.githubusercontent.com/bitcoin/bips/master/bip-0361.mediawiki"
+ },
+ "bip54": {
+  "who": "Poinsot and Corallo (2025)",
+  "what": "The Consensus Cleanup proposal for Bitcoin. It bounds the timestamp of the first block in each difficulty period to within 7,200 seconds of the previous block (closing the timewarp attack, which by the proposal's account could otherwise drive difficulty to its minimum in about 38 days), caps each transaction at 2,500 legacy signature operations (the authors say this cuts worst-case validation time about fortyfold), invalidates 64-byte transactions and makes coinbase transactions unique. Status Complete; no activation parameters.",
+  "src": "BIP 54, “Consensus Cleanup”, assigned 11 Apr 2025, v1.0.0 22 May 2026, https://bips.dev/54"
+ },
+ "bitquery2020": {
+  "who": "Studnev (Bitquery, 2020)",
+  "what": "A blockchain-analytics firm's reconstruction of the majority attack on Ethereum Classic of 31 July to 1 August 2020. It attributes 807,260 ETC (about 5.6 million dollars) of double-spending to an attacker who rented mining power for about 17.5 BTC (about 192,000 dollars). A company analysis, not peer-reviewed.",
+  "src": "“Attacker Stole 807K ETC in Ethereum Classic 51% Attack”, Bitquery blog, Aug 2020, https://bitquery.io/blog/attacker-stole-807k-etc-in-ethereum-classic-51-attack"
+ },
+ "carlsten2016": {
+  "who": "Carlsten, Kalodner, Weinberg and Narayanan (2016)",
+  "what": "A model and simulation of Bitcoin mining when blocks are worth only their fees. Block value then varies over time, and strategies such as forking a high-fee block become profitable for miners. The authors recommend retaining a permanent block reward.",
+  "src": "“On the Instability of Bitcoin Without the Block Reward”, ACM CCS 2016, 154–167, doi:10.1145/2976749.2978408"
+ },
+ "darky2026": {
+  "who": "Darky (bitcoindev mailing list, 2026)",
+  "what": "A post describing a test-network prototype of post-quantum opcodes on the BIP 360 output type. It measures a one-input, one-output payment at 444 weight units with today's Taproot key path, 1,986 with Falcon-512, 4,156 with ML-DSA-44 and 8,307 with SLH-DSA-128s. The author calls it unaudited and unfit for real funds; a second poster rebuilt it but did not re-measure weights.",
+  "src": "bitcoindev mailing list thread, 4 and 9 Dec 2026, https://groups.google.com/g/bitcoindev/c/Zq8d4cpe_-k"
+ },
+ "fips205": {
+  "who": "National Institute of Standards and Technology (2024, hash-based standard)",
+  "what": "The United States standard for the hash-based signature scheme SLH-DSA. At the small 128-bit parameter set a public key is 32 bytes and a signature 7,856 bytes.",
+  "src": "FIPS 205, “Stateless Hash-Based Digital Signature Standard”, NIST, 13 Aug 2024, doi:10.6028/NIST.FIPS.205"
+ },
+ "gervais2016": {
+  "who": "Gervais, Karame, Wüst, Glykantzis, Ritzdorf and Capkun (2016)",
+  "what": "A quantitative framework relating block size and block interval to the security of proof-of-work chains. With efficient block propagation, considerably faster or larger blocks than Bitcoin's cost little security.",
+  "src": "“On the Security and Performance of Proof of Work Blockchains”, ACM CCS 2016, IACR ePrint 2016/555"
+ },
+ "kwon2019": {
+  "who": "Kwon, Kim, Shin and Kim (2019)",
+  "what": "A game-theoretic model of two chains that share one mining algorithm, applied to Bitcoin and Bitcoin Cash. Miners move between the chains as difficulty changes, and in equilibrium the lower-valued chain can be left with only a loyal group of miners.",
+  "src": "“Bitcoin vs. Bitcoin Cash: Coexistence or Downfall of Bitcoin Cash?”, IEEE Symposium on Security and Privacy 2019, arXiv:1902.11064"
+ },
+ "todd2022": {
+  "who": "Todd (bitcoin-dev mailing list, 2022)",
+  "what": "A mailing-list argument that if coins are lost at a constant rate, a fixed perpetual issuance does not inflate supply without limit: supply converges to the level at which yearly losses equal yearly issuance.",
+  "src": "bitcoin-dev mailing list post, 9 Jul 2022, https://gnusha.org/pi/bitcoindev/YsmbKPrsM0wKXAYQ@petertodd.org"
+ },
+ "ts2106": {
+  "who": "Haim and others (bitcoindev mailing list, 2025)",
+  "what": "A mailing-list proposal to widen Bitcoin's 32-bit block timestamp, which overflows in February 2106, to 64 bits by hard fork. The discussion reached no agreement.",
+  "src": "“Year 2106 Timestamp Overflow – Proposal for uint64 Migration”, bitcoindev mailing list, Dec 2025, https://groups.google.com/g/bitcoindev/c/PHZEIRb04RY"
+ },
+ "tsabary2018": {
+  "who": "Tsabary and Eyal (2018)",
+  "what": "A model of miners who stop mining when the fees on offer do not cover their costs. Such gaps appear well before fees are miners' only income and push miners towards large coalitions; keeping a block reward helps avoid them.",
+  "src": "“The Gap Game”, ACM CCS 2018, doi:10.1145/3243734.3243737, arXiv:1805.05288"
+ },
+ "lee2026": {
+  "who": "Lee (2026)",
+  "what": "A preprint defining a threshold at which deviating from honest mining pays once there is no block reward. It reports no large-scale deviation in mining around the 2024 halving, and proposes a base fee, a fee floor and an adaptive block size to raise the threshold. Read as an abstract only; not peer-reviewed.",
+  "src": "“Bitcoin After Block Rewards”, arXiv:2606.05503 (June 2026)"
+ },
+ "monerospec": {
+  "who": "Monero project (technical specifications, read 2026)",
+  "what": "Monero's own specification. Blocks target two minutes; after the main emission each block pays a fixed 0.6 XMR. The page gives two figures for the supply at the start of this tail emission, about 18.132 million and about 18.293 million, without reconciling them. Difficulty is recomputed every block from the last 720 blocks.",
+  "src": "Monero technical specs, https://docs.getmonero.org/technical-specs/"
+ },
+ "delving2640": {
+  "who": "show1225, Wuille and others (Delving Bitcoin forum, 2026)",
+  "what": "A forum thread opened on 23 June 2026 proposing a tail emission of 0.25 BTC per block from block 1,680,000, offset by a fee burn. Pieter Wuille replied that it was a complete non-starter for Bitcoin, said tail inflation might be better but should be tested in a separate currency, and added that adopting it would in effect create a different currency through a contested hard fork.",
+  "src": "“Addressing the Diminishing Block Subsidy”, Delving Bitcoin, from 23 Jun 2026, https://delvingbitcoin.org/t/addressing-the-diminishing-block-subsidy/2640"
+ },
+ "roughgarden2020": {
+  "who": "Roughgarden (2020)",
+  "what": "An economic analysis of Ethereum's EIP-1559 fee rule, written for the Ethereum Foundation. It argues that the protocol's base fee must be burned or otherwise withheld from the block's miner, or miners and users can collude off the chain to undo the rule. Read through a research sub-pass's notes, not directly.",
+  "src": "“Transaction Fee Mechanism Design for the Ethereum Blockchain: An Economic Analysis of EIP-1559”, arXiv:2012.00854 (December 2020)"
+ },
+ "budinsky2023": {
+  "who": "Budinský, Homoliak and Stančíková (2023)",
+  "what": "A preprint proposing that part of each block's fees be paid out to later miners over a window. In simulation, the share of honest-by-default miners needed to keep undercutting unprofitable fell from 66% to 30%. Abstract only; not peer-reviewed.",
+  "src": "“Fee-Redistribution Smart Contracts for Transaction-Fee-Based Regime of Blockchains with the Longest Chain Rule”, arXiv:2302.04910 (2023)"
+ },
+ "blr2024": {
+  "who": "Budish, Lewis-Pye and Roughgarden (2024)",
+  "what": "A theory paper asking which permissionless protocols can make every attack costly to the attacker without hurting honest participants. Longest-chain protocols, of work or of stake, cannot; proof of stake with stake that can be destroyed for cheating can, provided messages arrive within a known delay and the attacker holds under two-thirds of the stake. Peer-reviewed; read through a research sub-pass's notes and a referee's check of the published version.",
+  "src": "“The Economic Limits of Permissionless Consensus”, ACM EC 2024, doi:10.1145/3670865.3673548, arXiv:2405.09173"
+ },
+ "asert2020": {
+  "who": "freetrader, Toomim, Culianu and Lundeberg (2020)",
+  "what": "The specification of ASERT (aserti3-2d), Bitcoin Cash's difficulty rule from 15 November 2020. The target is set from a fixed anchor block and moves by a power of two according to how far the chain is ahead of or behind schedule, with a two-day half-life, in integer arithmetic. The authors chose it because in their simulations it kept block times closest to target and reduced the advantage of switching mining between chains, and because it removed the daily oscillations of the previous rule.",
+  "src": "“ASERT difficulty adjustment algorithm (aserti3-2d)”, v0.6, 12 Aug 2020, https://upgradespecs.bitcoincashnode.org/2020-11-15-asert"
+ },
+ "kudinov2025": {
+  "who": "Kudinov and Nick (Blockstream Research, 2025)",
+  "what": "A proposal of hash-based signature parameters for Bitcoin. Limiting each key to 2^40, 2^30 or 2^20 signatures brings the signature to 4,036, 3,440 or 3,128 bytes, against almost 8 kB for standard SPHINCS+, with a public key of about 32 bytes. Gregory Maxwell objected that signatures some forty times larger than today's make validation cost a concern unless capacity grows. Key derivation (no efficient public derivation from a shared key), multi-signatures and threshold signatures are listed as open problems. Not peer-reviewed.",
+  "src": "“Hash-based Signature Schemes for Bitcoin”, IACR ePrint 2025/2203; bitcoindev mailing list thread from 8 Dec 2025, https://groups.google.com/g/bitcoindev/c/gOfL5ag_bDU"
+ },
+ "shrincs2026": {
+  "who": "conduition for the SHRINCS working group (bitcoindev mailing list, 2026)",
+  "what": "A first draft of SHRINCS, a hash-based signature scheme for Bitcoin with a stateful mode and a built-in stateless fallback: 48-byte public key, at least 548 bytes per stateful signature, 5,777 bytes stateless. The draft claims about 128-bit classical security; a later analysis gives 121 to 123 bits for the proposed parameters, and formal proofs are work in progress. Antoine Riard objected to the cost for Lightning-style protocols.",
+  "src": "“SHRINCS: an efficient hash-based signature scheme for Bitcoin (first draft)”, bitcoindev, from 26 Aug 2026, https://groups.google.com/g/bitcoindev/c/HbVboXIFiG8"
+ },
+ "nevado2025": {
+  "who": "Nevado, Kim and Stopar (Ethereum research forum, 2025)",
+  "what": "Measurements of aggregating Falcon-512 signatures with the LaBRADOR proof system. 10,000 signatures became a 74.07 kB proof in 5.95 s, verified in 2.65 s on one core of an Intel i5-11400H laptop; the authors call implementations immature and verification time the main obstacle.",
+  "src": "“Lattice-based signature aggregation”, ethresear.ch, 7 May 2025, https://ethresear.ch/t/lattice-based-signature-aggregation/22282"
+ },
+ "wuille2026": {
+  "who": "Wuille and others (bitcoindev mailing list, 2026)",
+  "what": "A thread opened on 25 June 2026 proposing that a new output type carry a tripwire: a public key with no known private key is fixed in the rules, and a mined, valid signature for it disables elliptic-curve spending in that output type. The idea is credited to Tadge Dryja. Replies objected that miners colluding with a quantum-computer owner could keep the tripping transaction out (Riard), that miners might trip it early for fees, and that freezing all elliptic-curve paths could confiscate hybrid coins; Wuille declined to cater for self-made hybrid scripts, described the tripwire as covering only the new output type and as an upper bound on a later deliberate rule change, and suggested a delay of days between trip and enforcement.",
+  "src": "“Giving teeth to expected EC disabling: P2XX(-T)(-ML)”, bitcoindev, from 25 Jun 2026, https://groups.google.com/g/bitcoindev/c/aWYtPLVPZ3U"
+ },
+ "devs2026": {
+  "who": "Bitcoin Magazine (press report, December 2026)",
+  "what": "A report of a statement signed on 3 December 2026 by nine Bitcoin developers as individuals (Poinsot, Fields, Sanders, Nick, Corallo, Ford, Murch, Wuille, Ruffing): making post-quantum signatures available in Bitcoin is their top priority. By the article's account they plan to draft proposals by the end of January 2027 for a post-quantum signature scheme, its integration into script and at least one new output type. One signer, Murch, said in a reply that the group is looking at integrating a hash-based scheme.",
+  "src": "Bitcoin Magazine, Dec 2026, https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures"
+ },
+ "lopp2025": {
+  "who": "Lopp (2025)",
+  "what": "A yearly benchmark of Bitcoin node software. Bitcoin Core 30.0 synced and fully validated the chain to block 928,000 in 12 h 7 min on an Intel i7-8700 with 32 GB of memory and an NVMe drive, downloading 690 GB; the chain was 707 GB. Read through a research sub-pass's notes; the blog itself could not be opened from the workspace.",
+  "src": "“2025 Bitcoin Node Performance Tests”, blog.lopp.net, 30 Dec 2025"
+ },
+ "mempoolutxo2025": {
+  "who": "mempool.space Research (2025)",
+  "what": "A report on Bitcoin's set of unspent outputs: 173,190,861 entries at block 892,385 on 14 April 2025, about 11 GB on disk, nearly half of them under 1,000 satoshis. Read through a research sub-pass's notes.",
+  "src": "mempool.space Research, “UTXO Set Report”, 2025"
+ },
+ "utreexo2019": {
+  "who": "Dryja (2019)",
+  "what": "Utreexo, a hash-based accumulator that lets a node hold only a few tree roots in place of the full set of unspent outputs, with spenders supplying inclusion proofs. A 2019 simulation found proofs added about a quarter to the data a syncing node downloads. Preprint, read only through a summary.",
+  "src": "“Utreexo: A dynamic hash-based accumulator optimized for the Bitcoin UTXO set”, IACR ePrint 2019/611"
+ },
+ "assumeutxo": {
+  "who": "Bitcoin Core project (assumeUTXO)",
+  "what": "Bitcoin Core lets a node start from a snapshot of the unspent set and validate the history in the background. The software carries the hash of each permitted snapshot (height 840,000 from release 28.0; later heights in the development branch); the snapshot itself is obtained outside the peer-to-peer network. Read through a research sub-pass's notes.",
+  "src": "Bitcoin Core release notes 28.0 and src/kernel/chainparams.cpp, https://github.com/bitcoin/bitcoin"
+ },
+ "bip352": {
+  "who": "josibake, Somsen and Falbesoner (2024)",
+  "what": "Silent payments: a reusable address from which senders derive a fresh output for each payment, using an elliptic-curve key exchange. The receiver must do one such computation per eligible transaction; light-client support is out of the proposal's scope. Read through a research sub-pass's notes.",
+  "src": "BIP 352, “Silent Payments”, status Complete, https://github.com/bitcoin/bips/blob/master/bip-0352.mediawiki"
+ },
+ "bip448": {
+  "who": "Sanders, Poinsot and Roose (2026)",
+  "what": "A draft bundle for Taproot scripts: OP_TEMPLATEHASH (a commitment to the spending transaction's template), CHECKSIGFROMSTACK (a signature check over arbitrary data) and INTERNALKEY, aimed at simpler Lightning channels (LN-Symmetry), Ark and similar protocols. No activation parameters. Read through a research sub-pass's notes; a direct fetch did not complete.",
+  "src": "BIP 446 and BIP 448 (draft, 2026), https://github.com/bitcoin/bips"
+ },
+ "bip8": {
+  "who": "Fry and Dashjr (2017)",
+  "what": "A height-based signalling procedure for soft forks. It recommends locking in when 1,815 of 2,016 blocks (90%) signal, with a timeout at least a year after the start, and a locked-in period of at least one retarget before activation. An optional setting forces activation by making non-signalling blocks invalid in the last period; the BIP recommends it for changes facing opposition from a non-negligible share of miners, and warns that nodes using it may follow a lower-work chain for a long time.",
+  "src": "BIP 8, “Version bits with lock-in by height”, https://raw.githubusercontent.com/bitcoin/bips/master/bip-0008.mediawiki"
+ },
+ "feichtinger2023": {
+  "who": "Feichtinger, Fritsch, Vonlanthen and Wattenhofer (2023)",
+  "what": "A measurement of token voting in 21 Ethereum-based organisations. In 17 of them, fewer than ten participants controlled a majority of the votes. A preprint; read through a research sub-pass's notes.",
+  "src": "“The Hidden Shortcomings of (D)AOs – An Empirical Study of On-Chain Governance”, arXiv:2302.12125 (2023)"
+ },
+ "rootstock2026": {
+  "who": "Rootstock (project report, 2026)",
+  "what": "The project's own quarterly report: its ratio of Rootstock to Bitcoin hashrate was about 83.96% in the second quarter of 2026, with Foundry USA at 32.35% and AntPool at 21.41% of Rootstock's securing hashrate. The averaging basis is not stated.",
+  "src": "“Rootstock x Bitcoin Merged Mining Insights Report Q2 2026”, 27 Aug 2026, https://rootstock.io/blog/rootstock-x-bitcoin-merged-mining-insights-report-q2-2026/"
+ },
+ "judmayer2017": {
+  "who": "Judmayer, Zamyatin, Stifter, Voyiatzis and Weippl (2017)",
+  "what": "A measurement of merge-mined cryptocurrencies. For long periods, single pools held shares of their mining power at or beyond the bounds within which Nakamoto consensus is considered safe: merged mining imports the parent chain's pool concentration.",
+  "src": "“Merged Mining: Curse or Cure?”, Cryptocurrencies and Blockchain Technology (CBT) 2017, IACR ePrint 2017/791"
+ },
+ "devries2023": {
+  "who": "de Vries (2023)",
+  "what": "A peer-reviewed estimate of Ethereum's power demand before and after its September 2022 switch to proof of stake. Demand fell from about 2.44 GW (range 0.42 to 8.88 GW) to between 36 and 675 kW; across those ranges the reduction is 99.84% to 99.9996%.",
+  "src": "“Cryptocurrencies on the road to sustainability: Ethereum paving the way for Bitcoin”, Patterns 4(1), 100633 (2023), doi:10.1016/j.patter.2022.100633"
+ },
+ "chaincode2025": {
+  "who": "Milton and Shikhelman (Chaincode Labs, 2025)",
+  "what": "A review of Bitcoin's exposure to quantum computers. It relays a 2023 count of about 1.72 million BTC in pay-to-public-key outputs and a security company's estimate of 6.26 million BTC with exposed keys, and tabulates signature sizes including Falcon-512 (897-byte key, 666-byte signature). A developer organisation's report, not peer-reviewed.",
+  "src": "“Bitcoin and Quantum Computing: Current Status and Future Directions”, Chaincode Labs, May 2025, https://chaincode.com/bitcoin-post-quantum.pdf"
+ },
+ "zcash2019": {
+  "who": "Electric Coin Company (2019)",
+  "what": "The Zcash developers' disclosure of a counterfeiting vulnerability in the original shielded pool, found by a staff cryptographer on 1 March 2018 and removed by the Sapling upgrade of 28 October 2018. The company states it believes the flaw was not exploited.",
+  "src": "“Zcash Counterfeiting Vulnerability Successfully Remediated”, Electric Coin Co., 5 Feb 2019, https://zodl.com/zcash-counterfeiting-vulnerability-successfully-remediated"
+ },
+ "burkett2026": {
+  "who": "Burkett (Litecoin project, 2026)",
+  "what": "The lead developer's postmortem of two incidents in Litecoin's optional privacy layer. In March 2026 a validation gap was used to withdraw 85,034.47 LTC that had no backing; the actor returned the coins less an 850 LTC bounty. In April 2026 a second fault produced a 13-block invalid chain that was reorganised away.",
+  "src": "“Litecoin MWEB Security Incident Postmortem”, litecoin.com, 28 Apr 2026, https://litecoin.com/news/litecoin-mweb-security-incident-postmortem"
+ },
+ "overflow2010": {
+  "who": "Bitcoin Wiki (value overflow incident of 2010)",
+  "what": "The community record of 15 August 2010, when block 74,638 contained a transaction creating about 184.467 billion bitcoin through an arithmetic overflow. A patched client was released within hours and the corrected chain overtook the bad one. Catalogued as CVE-2010-5139.",
+  "src": "“Value overflow incident”, Bitcoin Wiki, https://en.bitcoin.it/wiki/Value_overflow_incident"
+ },
+ "bip148": {
+  "who": "Shaolin Fry (2017)",
+  "what": "The user-activated soft fork proposal of 2017. Nodes running it would, from 1 August 2017, reject any block that did not signal for Segregated Witness. Segregated Witness locked in and activated that month and the mandatory rule lapsed.",
+  "src": "BIP 148, “Mandatory activation of segwit deployment”, 2017, https://bips.dev/148/"
+ },
+ "atack2026": {
+  "who": "Atack, Murch, Towns, Provoost, Tonoski and others (bitcoindev mailing list, 2026)",
+  "what": "The thread in which Bitcoin's proposal editors discussed closing BIP 110. One editor (Murch) reports that just under 2.5% of blocks signalled for it, that its chain found two blocks while the main chain grew by 134 after the split of 8 August 2026, and that the only miner on it had stopped. One participant objected to closing and another asked to wait several weeks.",
+  "src": "“BIP 110: update status to closed”, bitcoindev mailing list, 9–10 Aug 2026, https://groups.google.com/g/bitcoindev/c/b_aV3JUtUqg"
+ },
+ "bitwise2026": {
+  "who": "Crypto Briefing (press report, August 2026)",
+  "what": "A press article relaying a statement attributed to the fund manager Bitwise that Coinbase is custodian for nine of the eleven United States spot bitcoin exchange-traded funds, holding roughly four-fifths of their assets. The original statement was not located.",
+  "src": "Crypto Briefing article on spot ETF custody, 4 Aug 2026, https://cryptobriefing.com/coinbase-dominates-spot-etf-custody/"
+ },
+ "bip341": {
+  "who": "Wuille, Nick and Towns (2020)",
+  "what": "The Taproot specification. Its deployment section sets a 90% signalling threshold and a minimum activation height of block 709,632, which the chain reached on 14 November 2021. It is the most recent consensus change to activate on Bitcoin.",
+  "src": "BIP 341, “Taproot: SegWit version 1 spending rules”, 2020, https://bips.dev/341/"
+ },
+ "ccaf2026": {
+  "who": "Wu, Neumueller and Wang (Cambridge Centre for Alternative Finance, 2026)",
+  "what": "An institute report on how Bitcoin's security is paid for as the subsidy fades. Among the alternatives it surveys, it notes that Dogecoin pays a perpetual subsidy of 10,000 DOGE per block, and it rates tail emission for Bitcoin as technically feasible but unlikely to be adopted. Not journal-reviewed; read in part.",
+  "src": "“Funding Bitcoin’s Future: Paying for Security as the Block Subsidy Fades”, CCAF and Fii, Oct 2026, https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf"
+ },
+ "gong2020": {
+  "who": "Gong, Minaei, Sun and Kate (2020)",
+  "what": "A model of undercutting attacks when blocks have a size limit and a backlog of transactions is waiting. Transactions left out of a forked block may not fit into the next block without squeezing others out, which limits the gain from undercutting; using real Bitcoin and Monero data, the authors propose a transaction-selection rule that is an equilibrium. A preprint (later listed at Financial Cryptography 2022, not checked); read through notes.",
+  "src": "“Towards Overcoming the Undercutting Problem”, arXiv:2007.11480"
+ },
+ "utreexo2026": {
+  "who": "Dryja (Delving Bitcoin forum, 2026)",
+  "what": "A post announcing utreexod v0.5 and Floresta 0.9. It reports that the worst-case extra data for a node syncing with Utreexo, without caching, fell from about 1.4 TB to about 200 GB using SwiftSync, and advises against keeping all funds in these wallets yet. The project's own figures; read through notes.",
+  "src": "“New Utreexo releases”, Delving Bitcoin, 3 Apr 2026"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Chapter 2 of Dossier BTC-001, on its own page. It is a living page: it stays open, is amended as the work goes on, and carries no DOI. Its arithmetic is recomputed by the verification console on <a href="index.html#verify">the front page</a>, which is also Chapter 1; the checks for this chapter are prefixed “Ch2”. Every claim is in the ledger, every referee finding and correction is on the <a href="dossier.html">audit trail</a>, and all chapters are listed <a href="lineage.html">here</a>. Nothing here is investment advice.
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) on 12 and 13 December 2026; not yet reviewed by the author. The 2026 design is this dossier’s own proposal from public sources; it has not been built, simulated or reviewed by anyone.</span>
+</footer>
+<script src="figures/figures.js"></script>
+<script src="figures/qcwall.js"></script>
+
+<!--/slot:foot-->

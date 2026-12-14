@@ -1,15 +1,705 @@
 {
-  "avenues": [
-    {"name": "PLACEHOLDER avenue A", "thesis": "One-line thesis — what this avenue is and why it's in play.", "status": "ESTABLISHED",     "forecast": null, "signpost": null,   "cites": ["REF1", "REF2"]},
-    {"name": "PLACEHOLDER avenue B", "thesis": "One-line thesis for an avenue with a central open question.",   "status": "OPEN-UNVERIFIED", "forecast": null, "signpost": null,   "cites": ["REF3"]},
-    {"name": "PLACEHOLDER avenue C", "thesis": "One-line thesis for an avenue you're making a forward bet on.",  "status": "FORECAST",        "forecast": 35,   "signpost": "2030", "cites": ["REF4"]},
-    {"name": "PLACEHOLDER avenue D", "thesis": "One-line thesis sourced only to an interested party / roadmap.", "status": "REPORTED",        "forecast": null, "signpost": null,   "cites": ["REF5"]}
-  ],
-  "checks": {
-    "_comment": "Single source of truth for the consistency-check RULES. Both index.html's console and verification/verify_numbers.py read these, so a threshold can never drift between the page and the verifier. Change a rule HERE and both sides enforce it on next run. (The check LOGIC is still written in each language — see AUTHORING.md — but the rules it enforces live only here.)",
-    "min_avenues": 1,
-    "forecast_signpost_required": true,
-    "forecast_pct_min": 0,
-    "forecast_pct_max": 100
+ "avenues": [
+  {
+   "name": "A fee-only chain is unstable in peer-reviewed models",
+   "thesis": "When blocks are worth only their fees, forking a rich block can pay better than building on it (Carlsten et al. 2016, for zero subsidy and no backlog), and because miners earn a flow while an attacker wins a one-off prize, the cost of security must scale with the value at risk (Budish 2025, with an exception for hardware that loses value in an attack). Independent, peer-reviewed theory. These are models; Bitcoin has not yet run without a subsidy.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "carlsten2016",
+    "budish2025"
+   ]
+  },
+  {
+   "name": "Capacity had room, and the limit is a narrow one",
+   "thesis": "The 2015 network could have carried blocks of about 4 MB (Croman et al. 2016), and faster or larger blocks cost little security if blocks propagate quickly (Gervais et al. 2016). Peer-reviewed. The general three-way trade-off often quoted is not established here.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "croman2016",
+    "gervais2016"
+   ]
+  },
+  {
+   "name": "Proof of stake cut Ethereum’s power demand by at least 99.84%",
+   "thesis": "A peer-reviewed estimate of the September 2022 switch (de Vries 2023). A peer-reviewed measurement afterwards found sanctioned transactions waiting 29.3 seconds against 8.7 for others (Wahrstätter et al. 2024): delayed, not excluded, and tied by the authors to the block-building market, not to staking itself.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "devries2023",
+    "wahrstatter2024"
+   ]
+  },
+  {
+   "name": "The public ledger can be traced, and tracing has improved",
+   "thesis": "Addresses can be grouped by owner and the groups named (Meiklejohn et al. 2013); a later method reports a false-discovery rate of 0.02% against 12.7% for the best earlier heuristic and 51.64% for the 2013 one (Kappos et al. 2022). Peer-reviewed; the 2022 test set was 120 clusters supplied by a tracing company.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "meiklejohn2013",
+    "kappos2022"
+   ]
+  },
+  {
+   "name": "Qubic’s 2025 campaign on Monero: brief majorities, none sustained, no profit",
+   "thesis": "A peer-reviewed reconstruction: the pool’s share approached or briefly passed half in six-hour windows, never over a day or a week, and it earned no more than honest mining, while discarded blocks and multi-block reorganisations became more frequent (Lee and Kim, AFT 2026). The paper does not discuss Monero’s permanent subsidy; that it failed to prevent the episode is a Cambridge report’s remark and is REPORTED in the text.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "leekim2026"
+   ]
+  },
+  {
+   "name": "Standardised quantum-safe signatures are 39 to 82 times larger at their smallest",
+   "thesis": "At their smallest parameter sets ML-DSA-44 takes 3,732 bytes for key plus signature and SLH-DSA-128s 7,888, against 96 for Bitcoin’s Schnorr. Sizes are defined by the published NIST standards; the ratios are arithmetic this page recomputes. (Falcon-512, about 16 times, has no published standard yet.)",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "fips204",
+    "fips205"
+   ]
+  },
+  {
+   "name": "Fees are under 1% of what miners earn",
+   "thesis": "0.82% over the last 4,320 blocks to 11 December 2026 (mempool.space public data) and 0.67% over the 90 days to 4 October 2026 (Cambridge Centre for Alternative Finance). An institute report and a public data site, not peer-reviewed; a different window gives a different share, and after the April 2024 halving fees briefly exceeded the subsidy.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "mempool2026",
+    "ccaf2026"
+   ]
+  },
+  {
+   "name": "Three pools find 62% of blocks; one firm made 82% of the machines",
+   "thesis": "Block counts for the month to 11 December 2026 from mempool.space; hardware share from Cambridge’s 2024 survey of firms covering about half the network. Pool shares move by ten points within a year, a pool is not a single miner, and the survey may not represent the firms that did not answer.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "mempool2026",
+    "ccafmining2025"
+   ]
+  },
+  {
+   "name": "A bridge lost its backing for two months in 2026",
+   "thesis": "Blockstream’s own incident report: a verification bug let about 4,000 unbacked tokens be created on the Liquid sidechain and about 4,000 BTC withdrawn; 3,400 were returned the next day. By a press account the attacker kept about 600, Blockstream replaced them, and full backing was announced on 3 November 2026. The operator’s and the press’s accounts, not independently audited. The ordinary reading is a software bug, made good, in a system that never claimed to be trustless.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "liquid2026",
+    "theblock2026",
+    "bitvm2"
+   ]
+  },
+  {
+   "name": "At least five hidden-inflation flaws in systems that hide amounts",
+   "thesis": "Monero (disclosed 2017), Zcash’s first shielded pool (2019), Zcash’s Orchard pool (2026, present about four years), Litecoin’s optional privacy layer (2026, 85,034 coins created and returned) and the Liquid sidechain (2026). Four of the five are optional pools or side systems. From the projects’ own disclosures and one firm’s research note; the list is what this pass found, not a census. These are disclosed, fixed bugs; Zcash bounds the damage with a turnstile; Bitcoin has had two inflation bugs of its own, which were checkable by counting.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "monero2017",
+    "zcash2019",
+    "galaxy2026",
+    "burkett2026",
+    "liquid2026"
+   ]
+  },
+  {
+   "name": "The estimated quantum attack fell from millions of qubits to under half a million",
+   "thesis": "From about 13 million physical qubits for a one-day break and 317 million for one hour (Webber et al. 2022, peer-reviewed) to under half a million in minutes (Babbush et al. 2026, a preprint with Google authors and withheld circuits; a second preprint gives open circuits with similar logical counts). Paper estimates at the same assumed error rate but with different circuits and target times. A peer-reviewed 2024 demonstration holds one logical qubit on 101 physical ones.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "webber2022",
+    "babbush2026",
+    "schrottenloher2026",
+    "willow2024"
+   ]
+  },
+  {
+   "name": "No consensus change since November 2021; a forced fork in 2026 drew about 2.5%",
+   "thesis": "Taproot is the last consensus change to activate; the gap, 1,853 days, is about a fifth longer than the one before it. BIP 110 would have locked in at 55% of blocks, drew just under 2.5%, split off when its mandatory signalling began on 8 August 2026 and was closed. The cleanup fixes are marked Complete with no activation parameters. From the proposal texts and the developers’ mailing list; the rival reading is that this is the system working as intended.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "bip341",
+    "atack2026",
+    "bip110",
+    "bip54"
+   ]
+  },
+  {
+   "name": "Custody is concentrated",
+   "thesis": "A press report has Coinbase as custodian for nine of the eleven United States spot bitcoin funds; an aggregator lists about 4.05 million coins, 19.3% of the cap, in disclosed institutional holdings, mixing coins held for others with coins held on own account. Self-reported and unaudited. Custodians have not so far used holdings to steer the protocol.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "bitwise2026",
+    "treasuries2026"
+   ]
+  },
+  {
+   "name": "The retrofit conjecture",
+   "thesis": "This dossier’s central conjecture, in two parts. A judgement: what a better Bitcoin most needs is three decisions settled at the start (how security is paid for after issuance, how signatures are replaced and what becomes of coins that never move, and how rules change). A prediction: Bitcoin will have settled none of the three by 31 December 2035. It rests on reported figures and has a rival of at least equal standing that fits the same facts: that the inability to change is what makes Bitcoin credible. Ledger claim T1.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "ccaf2026",
+    "bip360",
+    "bip54"
+   ]
+  },
+  {
+   "name": "F1 (proposed) — a new consensus rule is enforced by the end of 2028",
+   "thesis": "On 2028-12-31, the then-current Bitcoin Core release, with default settings, enforces on mainnet at least one consensus rule it did not enforce on 2026-12-11. Resolves from the software and the chain; false if there is none. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 30,
+   "signpost": "2028-12-31",
+   "cites": [
+    "bip54",
+    "ctv2026"
+   ]
+  },
+  {
+   "name": "F2 (proposed) — a quantum-safe signature is valid on mainnet by the end of 2030",
+   "thesis": "On 2030-12-31, a transaction authorised only by an ML-DSA, SLH-DSA or Falcon signature, or another hash-based or lattice-based scheme defined in an activated proposal, is valid under Bitcoin Core’s default mainnet consensus rules. An output type that only hides the key does not count. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 15,
+   "signpost": "2030-12-31",
+   "cites": [
+    "bip360",
+    "nist8547"
+   ]
+  },
+  {
+   "name": "F3 (proposed) — fees reach 5% of miner revenue over 2029",
+   "thesis": "Over blocks timestamped in calendar year 2029, fees are 5% or more of all miner revenue (total fees divided by total subsidy plus fees), as any full node can compute. Resolves in January 2030; false if below 5%. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 20,
+   "signpost": "2029-12-31",
+   "cites": [
+    "ccaf2026"
+   ]
   }
+ ],
+ "checks": {
+  "_comment": "Single source of truth for the consistency-check RULES and, in this dossier, for the NUMERIC CLAIMS too. Both index.html's console and verification/verify_numbers.py read this block. The 'numeric' list is declarative: each entry is the claim as it reads on the page, an arithmetic expression, and the interval the manuscript states. Both sides evaluate the same expression string with the same small vocabulary (numbers, + - * / **, parentheses, and sqrt, exp, sin_deg, asin_deg, pi). The script checks the sums, not the inputs. Fail = fix the paper, never the interval.",
+  "min_avenues": 1,
+  "forecast_signpost_required": true,
+  "forecast_pct_min": 0,
+  "forecast_pct_max": 100,
+  "numeric": [
+   {
+    "label": "Fork: the 55% threshold is 1,109 of 2,016 blocks",
+    "expr": "1109 / 2016 * 100",
+    "lo": 55.0,
+    "hi": 55.1
+   },
+   {
+    "label": "Fork: 14 November 2021 to 11 December 2026 is 1,853 days, a little over five years",
+    "expr": "1853 / 365.25",
+    "lo": 5.0,
+    "hi": 5.1
+   },
+   {
+    "label": "Fork: 1,853 days is about a fifth longer than 1,543",
+    "expr": "1853 / 1543",
+    "lo": 1.18,
+    "hi": 1.22
+   },
+   {
+    "label": "Supply: about 20.12 million coins issued at block 979,653",
+    "expr": "(210000 * (50 + 25 + 12.5 + 6.25) + (979653 - 840000) * 3.125) / 1e6",
+    "lo": 20.12,
+    "hi": 20.13
+   },
+   {
+    "label": "Supply: that is 95.8% of the 21 million cap",
+    "expr": "(210000 * (50 + 25 + 12.5 + 6.25) + (979653 - 840000) * 3.125) / 21e6 * 100",
+    "lo": 95.75,
+    "hi": 95.85
+   },
+   {
+    "label": "Halving: block 1,050,000 is about 489 days away at ten minutes a block",
+    "expr": "(1050000 - 979653) * 10 / 1440",
+    "lo": 488,
+    "hi": 489.5
+   },
+   {
+    "label": "Fees: 111 of 13,611 coins is 0.82%",
+    "expr": "111.42862806 / 13611.42862806 * 100",
+    "lo": 0.815,
+    "hi": 0.825
+   },
+   {
+    "label": "Fees: 4,320 blocks at 3.125 BTC is 13,500 BTC of subsidy",
+    "expr": "4320 * 3.125",
+    "lo": 13500,
+    "hi": 13500
+   },
+   {
+    "label": "Fees: 13,500 BTC is the total less the fees",
+    "expr": "13611.42862806 - 111.42862806",
+    "lo": 13499.99,
+    "hi": 13500.01
+   },
+   {
+    "label": "Fees: 99.2 of every 100 coins paid to miners were newly issued",
+    "expr": "13500 / 13611.42862806 * 100",
+    "lo": 99.15,
+    "hi": 99.25
+   },
+   {
+    "label": "Fees: at constant fees the 2028 halving lifts the share only to about 1.6%",
+    "expr": "111.42862806 / (4320 * 1.5625 + 111.42862806) * 100",
+    "lo": 1.6,
+    "hi": 1.65
+   },
+   {
+    "label": "Price: doubling every four years is about 19% a year",
+    "expr": "(2 ** 0.25 - 1) * 100",
+    "lo": 18.5,
+    "hi": 19.5
+   },
+   {
+    "label": "Monero: 0.6 coins on every two-minute block is 157,680 a year",
+    "expr": "0.6 * 30 * 24 * 365",
+    "lo": 157680,
+    "hi": 157680
+   },
+   {
+    "label": "Capacity: 250-byte payments in a four-million-weight block every ten minutes is under seven a second",
+    "expr": "4000000 / 4 / 250 / 600",
+    "lo": 6.6,
+    "hi": 7.0
+   },
+   {
+    "label": "Capacity: the smallest modern payments, at 444 weight units, are about fifteen a second",
+    "expr": "4000000 / 444 / 600",
+    "lo": 14.5,
+    "hi": 15.5
+   },
+   {
+    "label": "Lightning: 3,754 is 36% below 5,851",
+    "expr": "(1 - 3754 / 5851.5) * 100",
+    "lo": 35.5,
+    "hi": 36.5
+   },
+   {
+    "label": "Lightning: 3,754 coins is about 0.019% of all coins issued",
+    "expr": "3754 / (210000 * (50 + 25 + 12.5 + 6.25) + (979653 - 840000) * 3.125) * 100",
+    "lo": 0.0185,
+    "hi": 0.0195
+   },
+   {
+    "label": "Energy: 105 W for each of 8,522 nodes is about 7.8 GWh a year",
+    "expr": "105 * 8522 * 8760 / 1e9",
+    "lo": 7.8,
+    "hi": 7.9
+   },
+   {
+    "label": "Energy: 138 TWh is about 17,500 times 7.87 GWh",
+    "expr": "138000 / 7.87",
+    "lo": 17000,
+    "hi": 18000
+   },
+   {
+    "label": "Sanctions: 29.3 seconds is about 3.4 times 8.7 seconds",
+    "expr": "29.3 / 8.7",
+    "lo": 3.3,
+    "hi": 3.45
+   },
+   {
+    "label": "Pools: three pools found 62.2% of 4,243 blocks",
+    "expr": "(1024 + 910 + 705) / 4243 * 100",
+    "lo": 62.15,
+    "hi": 62.25
+   },
+   {
+    "label": "Pools: the largest found 24.1%",
+    "expr": "1024 / 4243 * 100",
+    "lo": 24.05,
+    "hi": 24.2
+   },
+   {
+    "label": "Attack: 5.6 million dollars for 192,000 is roughly 29 to one",
+    "expr": "5600000 / 192000",
+    "lo": 28.5,
+    "hi": 29.5
+   },
+   {
+    "label": "Overflow: 2^64 base units is about 184.467 billion coins",
+    "expr": "2 ** 64 / 1e8 / 1e9",
+    "lo": 184.46,
+    "hi": 184.47
+   },
+   {
+    "label": "Privacy: an 850-coin bounty is 1% of 85,034 coins",
+    "expr": "850 / 85034.47285734 * 100",
+    "lo": 0.99,
+    "hi": 1.01
+   },
+   {
+    "label": "Quantum: 317 million is more than six hundred times half a million",
+    "expr": "317e6 / 5e5",
+    "lo": 630,
+    "hi": 640
+   },
+   {
+    "label": "Quantum: 13 million is about 26 times half a million",
+    "expr": "13e6 / 5e5",
+    "lo": 25.5,
+    "hi": 26.5
+   },
+   {
+    "label": "Quantum: 1,200 logical qubits is about half of 2,330",
+    "expr": "1200 / 2330",
+    "lo": 0.5,
+    "hi": 0.53
+   },
+   {
+    "label": "Quantum: half a million is about five thousand times 101",
+    "expr": "500000 / 101",
+    "lo": 4900,
+    "hi": 5000
+   },
+   {
+    "label": "Quantum: 90 million operations at 0.143% is something like 130,000 expected faults",
+    "expr": "90e6 * 0.00143",
+    "lo": 125000,
+    "hi": 135000
+   },
+   {
+    "label": "Quantum: 5 in a million is some 300 times better than 0.143%",
+    "expr": "0.00143 / 5e-6",
+    "lo": 270,
+    "hi": 300
+   },
+   {
+    "label": "Quantum: 90 million operations at 5 in a million is about 450 expected faults",
+    "expr": "90e6 * 5e-6",
+    "lo": 449,
+    "hi": 451
+   },
+   {
+    "label": "Signatures: a 32-byte key and a 64-byte signature is 96 bytes",
+    "expr": "32 + 64",
+    "lo": 96,
+    "hi": 96
+   },
+   {
+    "label": "Signatures: ML-DSA-44 key plus signature is 3,732 bytes",
+    "expr": "1312 + 2420",
+    "lo": 3732,
+    "hi": 3732
+   },
+   {
+    "label": "Signatures: 3,732 bytes is about 39 times 96",
+    "expr": "3732 / 96",
+    "lo": 38.5,
+    "hi": 39.5
+   },
+   {
+    "label": "Signatures: SLH-DSA-128s key plus signature is 7,888 bytes",
+    "expr": "32 + 7856",
+    "lo": 7888,
+    "hi": 7888
+   },
+   {
+    "label": "Signatures: 7,888 bytes is about 82 times 96",
+    "expr": "7888 / 96",
+    "lo": 81.5,
+    "hi": 82.5
+   },
+   {
+    "label": "Signatures: Falcon-512 key plus signature is 1,563 bytes",
+    "expr": "897 + 666",
+    "lo": 1563,
+    "hi": 1563
+   },
+   {
+    "label": "Signatures: 1,563 bytes is about 16 times 96",
+    "expr": "1563 / 96",
+    "lo": 16.0,
+    "hi": 16.5
+   },
+   {
+    "label": "Blocks: about 9,000 simple payments of 444 weight units fit in a block",
+    "expr": "4000000 / 444",
+    "lo": 8900,
+    "hi": 9100
+   },
+   {
+    "label": "Blocks: about 2,000 at 1,986 weight units",
+    "expr": "4000000 / 1986",
+    "lo": 1950,
+    "hi": 2050
+   },
+   {
+    "label": "Blocks: about 960 at 4,156 weight units",
+    "expr": "4000000 / 4156",
+    "lo": 950,
+    "hi": 970
+   },
+   {
+    "label": "Blocks: about 480 at 8,307 weight units",
+    "expr": "4000000 / 8307",
+    "lo": 475,
+    "hi": 485
+   },
+   {
+    "label": "Time: 2^32 seconds is about 136 years",
+    "expr": "2 ** 32 / (365.25 * 86400)",
+    "lo": 135.5,
+    "hi": 136.5
+   },
+   {
+    "label": "Time: 1970 plus that is 2106",
+    "expr": "1970 + 2 ** 32 / (365.25 * 86400)",
+    "lo": 2106.0,
+    "hi": 2106.2
+   },
+   {
+    "label": "Ethereum: about twenty upgrades from 30 July 2015 to 3 December 2025 is roughly two a year",
+    "expr": "20 / (((2025 - 2015) * 12 + (12 - 7) + (3 - 30) / 30) / 12)",
+    "lo": 1.8,
+    "hi": 2.2
+   },
+   {
+    "label": "Custody: the five listed categories sum to about 4.05 million coins",
+    "expr": "(1239004 + 201884 + 645654 + 1589940 + 373158) / 1e6",
+    "lo": 4.04,
+    "hi": 4.06
+   },
+   {
+    "label": "Custody: that is 19.3% of 21 million",
+    "expr": "(1239004 + 201884 + 645654 + 1589940 + 373158) / 21e6 * 100",
+    "lo": 19.25,
+    "hi": 19.35
+   },
+   {
+    "label": "Custody: 853,000 coins is 4.1% of 21 million",
+    "expr": "853000 / 21e6 * 100",
+    "lo": 4.05,
+    "hi": 4.15
+   },
+   {
+    "label": "Ch2 · Floor: 0.78125 coins a block is about 41,090 a year",
+    "expr": "0.78125 * 144 * 365.25",
+    "lo": 41000,
+    "hi": 41200
+   },
+   {
+    "label": "Ch2 · Floor: issued by block 1,260,000 is 20.67 million coins",
+    "expr": "210000 * (50 + 25 + 12.5 + 6.25 + 3.125 + 1.5625) / 1e6",
+    "lo": 20.67,
+    "hi": 20.68
+   },
+   {
+    "label": "Ch2 · Floor: 41,090 a year is about 0.2% of that supply",
+    "expr": "0.78125 * 144 * 365.25 / (210000 * (50 + 25 + 12.5 + 6.25 + 3.125 + 1.5625)) * 100",
+    "lo": 0.19,
+    "hi": 0.21
+   },
+   {
+    "label": "Ch2 · Floor: block 1,260,000 comes around 2032 at ten minutes a block",
+    "expr": "2026.94 + (1260000 - 979653) / (144 * 365.25)",
+    "lo": 2032.0,
+    "hi": 2032.6
+   },
+   {
+    "label": "Ch2 · Floor: Monero’s 0.6 coins per two-minute block is about 157,800 a year",
+    "expr": "0.6 * 720 * 365.25",
+    "lo": 157700,
+    "hi": 157900
+   },
+   {
+    "label": "Ch2 · Floor: that is a little under 1% a year on either of Monero’s supply figures",
+    "expr": "0.6 * 720 * 365.25 / (18.132e6 + 4.5 * 0.6 * 720 * 365.25) * 100",
+    "lo": 0.8,
+    "hi": 0.99
+   },
+   {
+    "label": "Ch2 · Floor: about 0.2% is about a quarter of Monero’s rate",
+    "expr": "0.199 / 0.837",
+    "lo": 0.2,
+    "hi": 0.3
+   },
+   {
+    "label": "Ch2 · Floor: 0.78125 is about three times the 0.25 proposed for Bitcoin",
+    "expr": "0.78125 / 0.25",
+    "lo": 3.0,
+    "hi": 3.2
+   },
+   {
+    "label": "Ch2 · Floor: at one coin in a thousand lost a year, supply levels off near 41 million",
+    "expr": "0.78125 * 144 * 365.25 / 0.001 / 1e6",
+    "lo": 41.0,
+    "hi": 41.2
+   },
+   {
+    "label": "Ch2 · Floor: at two in a thousand, near 20.5 million",
+    "expr": "0.78125 * 144 * 365.25 / 0.002 / 1e6",
+    "lo": 20.4,
+    "hi": 20.6
+   },
+   {
+    "label": "Ch2 · Engine: a two-day half-life is 288 ten-minute blocks",
+    "expr": "172800 / 600",
+    "lo": 288,
+    "hi": 288
+   },
+   {
+    "label": "Ch2 · Engine: a block stamped two hours ahead makes the next about 2.9% easier under ASERT",
+    "expr": "(2 ** (7200 / 172800) - 1) * 100",
+    "lo": 2.85,
+    "hi": 2.95
+   },
+   {
+    "label": "Ch2 · New coin: block 1,260,000 comes about 24 years after a launch",
+    "expr": "1260000 * 10 / (1440 * 365.25)",
+    "lo": 23.5,
+    "hi": 24.5
+   },
+   {
+    "label": "Ch2 · Rules: lock-in plus one more period is about four weeks",
+    "expr": "2 * 2016 * 10 / 1440",
+    "lo": 27,
+    "hi": 29
+   },
+   {
+    "label": "Ch2 · Keys: a one-level tree adds 69 bytes of witness to a key-path spend",
+    "expr": "135 - 66",
+    "lo": 69,
+    "hi": 69
+   },
+   {
+    "label": "Ch2 · Keys: 444 plus 69 is about 513 weight units",
+    "expr": "444 + 69",
+    "lo": 513,
+    "hi": 513
+   },
+   {
+    "label": "Ch2 · Keys: about 7,800 such payments fit in a block",
+    "expr": "4000000 / 513",
+    "lo": 7750,
+    "hi": 7850
+   },
+   {
+    "label": "Ch2 · Keys: about 9,000 Taproot payments fit in a block",
+    "expr": "4000000 / 444",
+    "lo": 8950,
+    "hi": 9050
+   },
+   {
+    "label": "Ch2 · Keys: the before-switch cost is about 13% of capacity",
+    "expr": "(4000000 / 444 - 4000000 / 513) / (4000000 / 444) * 100",
+    "lo": 13,
+    "hi": 14
+   },
+   {
+    "label": "Ch2 · Keys: a 4,036-byte signature payment is roughly 4,500 weight units",
+    "expr": "376 + 4036 + 32 + 43",
+    "lo": 4450,
+    "hi": 4550
+   },
+   {
+    "label": "Ch2 · Keys: about 890 of those fit in a block",
+    "expr": "4000000 / 4487",
+    "lo": 880,
+    "hi": 900
+   },
+   {
+    "label": "Ch2 · Keys: Falcon fits about twice as many as the design after the switch",
+    "expr": "(4000000 / 1986) / (4000000 / 4487)",
+    "lo": 2.0,
+    "hi": 2.4
+   },
+   {
+    "label": "Ch2 · Keys: ML-DSA-44 fits slightly more than the design",
+    "expr": "(4000000 / 4156) / (4000000 / 4487)",
+    "lo": 1.05,
+    "hi": 1.1
+   },
+   {
+    "label": "Ch2 · Keys: that is about one and a half payments a second",
+    "expr": "4000000 / 4487 / 600",
+    "lo": 1.4,
+    "hi": 1.6
+   },
+   {
+    "label": "Ch2 · Keys: against about fifteen a second for the smallest payments today",
+    "expr": "4000000 / 444 / 600",
+    "lo": 14.5,
+    "hi": 15.5
+   },
+   {
+    "label": "Ch2 · Keys: the switch costs about tenfold in capacity",
+    "expr": "(4000000 / 444) / (4000000 / 4487)",
+    "lo": 9.5,
+    "hi": 10.5
+   },
+   {
+    "label": "Ch2 · Keys: about 2,014 Falcon payments fit in a block",
+    "expr": "4000000 / 1986",
+    "lo": 2000,
+    "hi": 2030
+   },
+   {
+    "label": "Ch2 · Keys: standard SLH-DSA is almost twice the 4,036-byte signature",
+    "expr": "7856 / 4036",
+    "lo": 1.9,
+    "hi": 2.0
+   },
+   {
+    "label": "Ch2 · Keys: aggregation verified several times slower than one by one at about 35 µs each",
+    "expr": "2.65 / (10000 * 35e-6)",
+    "lo": 5,
+    "hi": 10
+   },
+   {
+    "label": "Ch2 · Keys: 1,008 blocks is about a week",
+    "expr": "1008 * 10 / 1440",
+    "lo": 7,
+    "hi": 7
+   },
+   {
+    "label": "Ch2 · Node: up to 32 tree roots of 32 bytes is about a kilobyte",
+    "expr": "32 * 32",
+    "lo": 1024,
+    "hi": 1024
+   },
+   {
+    "label": "Ch2 · Rules: 90% of 2,016 blocks is 1,815",
+    "expr": "1815 / 2016 * 100",
+    "lo": 90.0,
+    "hi": 90.1
+   },
+   {
+    "label": "Ch2 · Rules: more than a tenth of mining power can block it",
+    "expr": "(2016 - 1815) / 2016 * 100",
+    "lo": 9.9,
+    "hi": 10.0
+   },
+   {
+    "label": "Ch2 · Bitcoin: the 2106 timestamp limit is about eighty years away",
+    "expr": "2106 - 2026",
+    "lo": 80,
+    "hi": 80
+   }
+  ]
+ }
 }

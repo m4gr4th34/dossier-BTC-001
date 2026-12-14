@@ -1,11 +1,28 @@
 {
-  "title": "DOSSIER NNN — @@TITLE@@",
-  "creators": [{"name": "@@NAME@@", "affiliation": "@@AFFILIATION@@"}],
-  "description": "@@ABSTRACT@@. An Open Dossier publication: executable claims under CI, published adversarial review, auto-DOI and auto-timestamped releases.",
+  "title": "Dossier BTC-001 — A Better Bitcoin: What Hindsight Would Change, and What It Costs",
+  "creators": [
+    {
+      "name": "Ali-Khan, Irfan",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0008-9685-8197"
+    }
+  ],
+  "description": "With hindsight, what would a better Bitcoin change, and which changes hold up? A survey of the evidence from Bitcoin's own record and from the chains that tried the alternatives (larger blocks, other mining algorithms, proof of stake, default privacy, perpetual issuance, formal governance), and a conjecture that the changes which survive are few and mostly had to be made at the start. Working draft. An Open Dossier publication: executable claims under CI, published adversarial review, auto-DOI and auto-timestamped releases.",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
   "license": "cc-by-4.0",
-  "keywords": ["open dossier", "verified open research", "@@FIELD@@"],
-  "communities": [{"identifier": "open-dossier"}]
+  "keywords": [
+    "open dossier",
+    "verified open research",
+    "Bitcoin",
+    "cryptocurrency protocol design",
+    "security budget",
+    "post-quantum cryptography"
+  ],
+  "communities": [
+    {
+      "identifier": "open-dossier"
+    }
+  ]
 }

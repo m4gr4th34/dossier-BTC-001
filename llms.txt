@@ -1,6 +1,6 @@
-# @@TITLE@@
+# A Better Bitcoin: What Hindsight Would Change, and What It Costs
 
-> @@ABSTRACT@@.
+> Chapter 1 — what hindsight would change.
 
 ## Working draft
 

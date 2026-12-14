@@ -127,16 +127,92 @@ labeled one is not.**
   resolves it true or refuted.
 
 ## What this project is
-The strategy room for **Dossier [NNN / short-name]: [ONE-LINE TOPIC]**.
+The strategy room for **Dossier BTC-001 — A Better Bitcoin: with hindsight, what
+would a redesign of Bitcoin change, which changes hold up against the record of
+Bitcoin and of the chains that tried the alternatives, and what each costs.**
 Connected repo: this synced repository. The dossier's two reading
 surfaces (the self-explaining front door and the audit trail), its manuscript, its
 verification script, and its claim ledger all live here.
 
 ## Standing context (edit per dossier)
-- [List this dossier's open claims by ledger id.]
-- [List current open red-team findings.]
-- [Note anything a fresh session must know: the topic's sensitivities, the
-  key prior work, the boldest claims and exactly how they're labeled.]
+- Shape: survey with one central conjecture. Chapter 1 is a WORKING DRAFT produced by
+  an AI system in one session on 2026-12-11. **The author has not reviewed it.** No
+  release, no DOI, nothing frozen. The author asked for "a better bitcoin, just for
+  fun"; the framing (hindsight, natural experiments, costs) is the AI system's reading
+  and is not yet confirmed by him.
+- Open claims by ledger id: `T1` (the retrofit conjecture, the dossier's central
+  claim, OPEN-UNVERIFIED, in two parts: a JUDGEMENT that what a better Bitcoin most
+  needs is three decisions settled at the start — funding security after issuance,
+  signature succession including dormant coins, and an amendment rule — which is an
+  opinion no observation can refute; and a PREDICTION that Bitcoin will have settled
+  none of the three by 2035-12-31, with stated failure conditions. Its rival, the
+  rigidity view, is of at least equal standing and fits the same facts; say so
+  wherever T1 is stated. Never word T1 as fact, including in pull-quotes); `T2` (each
+  surveyed redesign carried a cost; whether cost outweighed gain is a judgement with
+  no common unit, OPEN-UNVERIFIED); `C7` and `P8` (inferences from reported inputs,
+  OPEN-UNVERIFIED). OPEN-CAVEATED: `S4`, `S7`, `C2`, `C5`, `C11`, `E5`, `Q8`
+  (arithmetic or a search under a stated scope) and `S10`, `C4`, `C6`, `C10`, `P1`,
+  `Q2`, `Q6`, `Q9`, `G11` (peer-reviewed sources read only as an abstract, a draft or
+  a secondary copy; reading the full text closes each). `X1` is
+  EXPLORATORY-CONJECTURE (lapsing dormant coins to fund security) and lives only in
+  section 09; nothing may depend on it. `F1`–`F3` are FORECASTS drafted by AI, NOT
+  adopted by the author; do not present them as his. They resolve from chain data and
+  the software, not from announcements.
+- Chapters are LIVING PAGES with no DOI (author's direction, 2026-12-12: "no doi.
+  start a new chapter"), as in dossier-EUV-001. Chapter 1 is `index.html`
+  (`editions/index.source.html`); Chapter 2, "A better Bitcoin for today", is
+  `chapter-2.html` (`editions/chapter-2.source.html`, sections 11–20), added to the
+  render manifest in `render_edition.js` (DOSSIER-LOCAL block). `lineage.html` lists
+  both statically. Chapter 2's arithmetic lives in `avenues.json` as checks prefixed
+  "Ch2 ·" and runs in the front-page console. Chapter 2 restates its own citation
+  cards in full. Its claims: `D1`–`D9` are DESIGN CHOICES (proposals, OPEN-UNVERIFIED:
+  never word their effects as fact); `T3` (two of the three genesis decisions can be
+  coded, the third only promised; OPEN-UNVERIFIED); `T4` (which parts Bitcoin could
+  adopt as soft forks; OPEN-CAVEATED, scope: technical classification only); `H1`–`H22`
+  sources; `U1`, `U2` estimates. The design was the AI system's reading of "a better
+  bitcoin for today"; the author has not confirmed it.
+- REPORTED is used widely here: project teams, companies, institute reports that are
+  not journal-reviewed (Cambridge CCAF), public data sites (mempool.space,
+  BitcoinTreasuries), proposal texts, mailing-list posts, exchange notices and press.
+  Attribute in place. Never promote one to ESTABLISHED because its wording was
+  confirmed.
+- Open doctrine questions for the author (audit findings O1, O2): the constitution
+  walls REPORTED out of the abstract and forbids it as a premise, which cannot hold
+  literally when the subject is the record of live networks; and whether recomputable
+  public chain data deserves its own label. Until he rules: attribute in place, keep
+  derived claims conditional.
+- Known source conflicts, stated in the text and not resolved: Bitcoin's electricity
+  use (`E1` vs `E2`, and an unused press figure of about 190 TWh); BIP 110's
+  signalling share (`G2`); the exposed-key share (`Q1`); the count of entries on
+  Ethereum's fork timeline (`G8`). There is NO conflict between Lee and Kim and CCAF
+  on Qubic (`S13`, `S14`): an earlier draft invented one by reading only an abstract.
+- Verification debt (audit finding O3): sources read only as abstracts, drafts,
+  stored copies or press relays. mempool.space could not be reached directly from the
+  cloud workspace (finding O4).
+- Red-team state: one hostile-referee pass (fresh AI session, 2026-12-11) returned
+  6 critical, 14 major and 10 minor findings; all are published in the Findings
+  section of `editions/dossier.source.html` as R1–R31, with the unfixed remainders
+  listed separately (R6b, R8, R10b, R11b, R15b, R16b, R20b, R30, R31). The revised
+  chapter has NOT had a second referee pass. Chapter 2 had its own referee pass
+  (2026-12-13): 7 critical, 13 major, 10 minor, published as C1–C20; the revised
+  Chapter 2 has NOT been re-refereed. Its unsolved weakness (C20): a quiet quantum
+  attacker who never trips the wire faces only the D9 procedure, which just over a
+  tenth of mining power can block. The status chips carry the real counts.
+  Lessons from that pass to keep: never label a card ESTABLISHED on a source that
+  does not make the card's claim; give a base rate before calling a gap unusual;
+  hedge pull-quotes to the ledger status; forecasts resolve on data, not on
+  announcements.
+- Sensitivities: this is a design study, not investment advice; say so. The privacy
+  section evaluates designs and must not become guidance on evading tracing. Named
+  people appear only through their own published statements.
+- Differs from the template: `verification/verify_numbers.py`, the `evalClaim` block in
+  `skin/edition.html` and `figures/qcwall.js` are vendored from dossier-EUV-001 (the
+  declarative numeric scheme). `figures/qcwall.js` has two local fixes (superscripts for
+  10⁷–10⁹ in `fmtPow`; an `xaxis.fmt: "plain"` option so year ticks print without a
+  thousands separator). `editions/index.source.html` and `editions/chapter-2.source.html` carry a `head_extra` slot that
+  lets figures scroll sideways on phones instead of letting labels collide. The
+  template showroom pages were removed at spawn. `template-sync.json` records the
+  template commit.
 
 ## Geography (three layers)
 1. **GitHub = the truth.** The synced repo is the canonical state.

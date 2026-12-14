@@ -1,5 +1,5 @@
 <!--edition
-eyebrow: An Open Dossier · <b>NNN</b>
+eyebrow: An Open Dossier · <b>BTC-001</b>
 title: The lineage
 byline: Every chapter of this dossier — each a sealed, DOI'd release, readable in full. The work as it grew.
 active: lineage.html
@@ -48,7 +48,19 @@ chrome: index
 <!--/slot:head_extra-->
 <!--slot:body-->
 <main>
-  <p class="intro">The timeline reads oldest to newest — Chapter 1 first, each a sealed, DOI-bearing release. The working draft is the living frontier at the foot of the list: the current editions, which become the next chapter when sealed.</p>
+  <p class="intro">This dossier is written one chapter at a time, and each chapter is its own page. By the author's direction (12 December 2026) the chapters are living pages: none is sealed and none carries a DOI, so that what a later chapter learns can correct an earlier one. Both are working drafts produced by an AI system and not yet reviewed by the author. Every change is in the repository's history.</p>
+  <ol class="lineage" id="living">
+    <li>
+      <div class="ch-title">A better Bitcoin: what hindsight would change, and what it costs<span class="ch-draft-badge">living page · no DOI</span></div>
+      <p class="ch-summary">The survey. The usual redesigns of Bitcoin, each set against what happened when some chain tried it, and one conjecture: that the changes which survive are few, and for Bitcoin had to be made at the start. Carries the claim landscape and the console that recomputes the arithmetic of every chapter.</p>
+      <div class="ch-meta"><a class="ch-read" href="index.html">Read Chapter 1 →</a></div>
+    </li>
+    <li>
+      <div class="ch-title">A better Bitcoin for today<span class="ch-draft-badge">living page · no DOI · open</span></div>
+      <p class="ch-summary">The design. A Bitcoin specified with what is known in 2026, parameter by parameter, each choice set against its evidence and its cost, and a table of which parts Bitcoin itself could still adopt.</p>
+      <div class="ch-meta"><a class="ch-read" href="chapter-2.html">Read Chapter 2 →</a></div>
+    </li>
+  </ol>
   <ol class="lineage" id="lineage"></ol>
 </main>
 <!--/slot:body-->
@@ -183,7 +195,7 @@ chrome: index
     p.className = 'lineage-loaderr';
     p.appendChild(document.createTextNode('Sealed chapters couldn’t be loaded here — '));
     var a = document.createElement('a');
-    a.href = 'https://github.com/YOURUSER/YOURREPO/releases';
+    a.href = 'https://github.com/m4gr4th34/dossier-BTC-001/releases';
     a.target = '_blank'; a.rel = 'noopener';
     a.textContent = 'view releases on the repository →';
     p.appendChild(a);
@@ -192,7 +204,8 @@ chrome: index
 
   function render(chs){
     chs.forEach(function(c){ ol.appendChild(sealed(c)); });  // sealed chapters oldest-first: Ch1..ChN, counter 1..N top-down
-    ol.appendChild(draftHead());                             // the living frontier — ALWAYS at the foot, no number
+    // DOSSIER-LOCAL (BTC-001, following EUV-001): the chapters are living pages listed statically above, so no synthetic
+    // working-draft entry is appended here. This list stays for sealed releases, should the author ever make one.
   }
 
   fetch('lineage.json').then(function(r){ return r.json(); }).then(function(d){

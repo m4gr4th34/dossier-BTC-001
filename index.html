@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOSSIER NNN — @@TITLE@@ (Open Dossier)</title>
-<meta name="description" content="@@DESCRIPTION@@. A survey that explains itself.">
+<title>Dossier BTC-001 — A Better Bitcoin: What Hindsight Would Change, and What It Costs (Open Dossier)</title>
+<meta name="description" content="With hindsight, what would a better Bitcoin change? The evidence from Bitcoin’s own record and from the chains that tried the alternatives, and one conjecture: the changes that survive are few, and most could only have been made at the start. A survey that explains itself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -328,6 +328,13 @@
   .row .nums{flex:0 0 auto;color:var(--ink2)}
   .tally{margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);font-weight:600}
   @media(max-width:560px){.row{flex-wrap:wrap}.row .nums{width:100%;padding-left:46px}}
+  /* DOSSIER-LOCAL (BTC-001): on a phone the figure runtime keeps label text at a fixed size while the
+     drawing shrinks, so labels collide below about 640 px. Keep the drawing at 640 px and let the
+     figure scroll sideways inside its own box instead. */
+  @media(max-width:700px){
+    figure.living-figure{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    figure.living-figure svg.lf-svg{min-width:640px}
+  }
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -337,26 +344,26 @@
 <body data-chrome="reading">
 <header>
   <div class="chrome">
-    <div class="eyebrow">An Open Dossier · <b>NNN</b></div>
+    <div class="eyebrow">An Open Dossier · <b>BTC-001</b></div>
     <div class="cta">
       <a class="btn primary" href="index.html">The paper</a>
       <a class="btn" href="dossier.html">Audit trail</a>
       <a class="btn" href="lineage.html">Chapters</a>
-      <a class="btn" href="https://github.com/YOURUSER/YOURREPO/issues" target="_blank" rel="noopener">Contribute ↗</a>
+      <a class="btn" href="https://github.com/m4gr4th34/dossier-BTC-001/issues" target="_blank" rel="noopener">Contribute ↗</a>
     </div>
     <div class="provenance" role="contentinfo" aria-label="Provenance and verification">
       <span class="pv-item"><span class="pv-k">Reading</span><span class="pv-v" id="pv-state">live tip</span></span>
       <a class="pv-item" id="pv-doi" href="#" target="_blank" rel="noopener"><span class="pv-k">Archived DOI</span><span class="pv-v" id="pv-doi-v">loading… ↗</span></a>
       <a class="pv-item" href="verify.html" target="_blank" rel="noopener"><span class="pv-k">Bitcoin timestamp</span><span class="pv-v">verify proof ↗</span></a>
-      <a class="pv-item" href="https://github.com/YOURUSER/YOURREPO" target="_blank" rel="noopener"><span class="pv-k">Source</span><span class="pv-v">full history ↗</span></a>
+      <a class="pv-item" href="https://github.com/m4gr4th34/dossier-BTC-001" target="_blank" rel="noopener"><span class="pv-k">Source</span><span class="pv-v">full history ↗</span></a>
     </div>
     <div class="lineage-strip" id="lineageStrip" aria-label="Lineage"></div>
-    <h1>@@TITLE@@</h1>
-    <div class="byline" id="byline">@@NAME@@ — @@AFFILIATION@@</div>
+    <h1>A Better Bitcoin: What Hindsight Would Change, and What It Costs</h1>
+    <div class="byline" id="byline">Irfan Ali-Khan — Independent Researcher</div>
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract">@@ABSTRACT@@. This dossier surveys @@FIELD@@: the live avenues, what each rests on, and where the open questions and forward bets sit. Every card in the landscape below carries an honest status label — established findings asserted, open questions and forecasts labeled as such. End it with: <b>Don't trust this paper — run it.</b></p>
+  <p class="abstract"><b>Chapter 1 — what hindsight would change. Working draft, produced by an AI system and not yet reviewed by the author.</b> Suppose Bitcoin could be designed again, knowing what its own record and a dozen rival chains have since shown. What would a better one change? This dossier takes the usual candidates in turn: how miners are paid, how big and fast the chain is, what secures it, how private it is, how it would survive a quantum computer, and who decides its rules. For each it asks what happened when someone tried the alternative, and what that cost. Results from independent, peer-reviewed work are asserted plainly; several of those papers were read only as abstracts, and the ledger says which. Figures that come from project teams, companies, institute reports, public data sites or the press are attributed where they appear and marked REPORTED. The dossier's own answer is a conjecture, marked OPEN-UNVERIFIED: that the changes which survive the evidence are few, and that for Bitcoin the important ones could only have been made at the start. Nothing here is investment advice. A second chapter, on its own page, designs a better Bitcoin for today and asks how much of it Bitcoin could still adopt. The arithmetic of both chapters is declared once and recomputed by a script each time the pages change; the script checks the sums, not the inputs. <b>Don't trust this paper — run it.</b></p>
 
   <div class="howto">
     <b>How to read this:</b> the whole survey is on this one page, written to explain itself.
@@ -364,21 +371,11 @@
     for a plain-language explanation. Tap any <button class="cite" data-c="demo">ref</button> to see what that source actually showed, in two sentences. Each avenue carries an honest label — <span class="mono">established, open, forecast, or reported</span> — colored to match the <a href="#landscape">landscape</a>. <span class="mono">No rabbit holes. No prerequisites.</span>
   </div>
 
-<!-- ============================================================
-     SURVEY LANDSCAPE — the survey-shaped scaffold's centrepiece.
-     One card per avenue/option in the field. Drive it from the
-     AVENUES array in the script below (single source -> cards).
-     Each card: name + one-line thesis, an honest status label,
-     an optional dated forecast, and its sources. The card's top
-     border is colored by status for at-a-glance scanning.
-     STATUS values: ESTABLISHED / OPEN-UNVERIFIED / FORECAST /
-     REPORTED (others fall back to a neutral chip + border).
-     ============================================================ -->
 <section id="landscape">
-  <div class="kicker teal">THE LANDSCAPE · SURVEY</div>
+  <div class="kicker teal">THE LANDSCAPE · WHAT IS ESTABLISHED, REPORTED, OPEN AND FORECAST</div>
   <h2>Avenues at a glance</h2>
-  <p class="lede">Every avenue in this survey, each with its honest status label and — where the avenue is a forward bet — a dated forecast. <span class="mono">The labels are the verification here: each is exactly as strong as its evidence.</span></p>
-  <div class="av-grid" id="av-grid" data-baked="1"><div class="av-card t-est"><div class="av-top"><span class="av-name">PLACEHOLDER avenue A</span><span class="s-chip s-est">ESTABLISHED</span></div><p class="av-thesis">One-line thesis — what this avenue is and why it's in play.</p><div class="av-meta"><span class="srcs"><span class="ref">REF1</span><span class="ref">REF2</span></span></div></div><div class="av-card t-open"><div class="av-top"><span class="av-name">PLACEHOLDER avenue B</span><span class="s-chip s-open">OPEN-UNVERIFIED</span></div><p class="av-thesis">One-line thesis for an avenue with a central open question.</p><div class="av-meta"><span class="srcs"><span class="ref">REF3</span></span></div></div><div class="av-card t-forecast"><div class="av-top"><span class="av-name">PLACEHOLDER avenue C</span><span class="s-chip s-forecast">FORECAST</span></div><p class="av-thesis">One-line thesis for an avenue you're making a forward bet on.</p><div class="av-meta"><span class="fc"><span class="pct">~35%</span> <span class="by">by 2030</span></span><span class="srcs"><span class="ref">REF4</span></span></div></div><div class="av-card t-reported"><div class="av-top"><span class="av-name">PLACEHOLDER avenue D</span><span class="s-chip s-reported">REPORTED</span></div><p class="av-thesis">One-line thesis sourced only to an interested party / roadmap.</p><div class="av-meta"><span class="srcs"><span class="ref">REF5</span></span></div></div></div>
+  <p class="lede">Seventeen claims about what a redesign of Bitcoin would change, each wearing the strongest label its evidence allows. The six established cards rest on independent, peer-reviewed work, on published standards, or on arithmetic this page recomputes; several of the papers were read only as abstracts, and the audit trail says which. The seven reported cards rest on project teams, companies, institute reports, public data sites or the press. The open card is this dossier’s own conjecture. The three forecasts are proposals drafted by an AI, each with a date on which it can be marked wrong.</p>
+  <div class="av-grid" id="av-grid" data-baked="1"><div class="av-card t-est"><div class="av-top"><span class="av-name">A fee-only chain is unstable in peer-reviewed models</span><span class="s-chip s-est">ESTABLISHED</span></div><p class="av-thesis">When blocks are worth only their fees, forking a rich block can pay better than building on it (Carlsten et al. 2016, for zero subsidy and no backlog), and because miners earn a flow while an attacker wins a one-off prize, the cost of security must scale with the value at risk (Budish 2025, with an exception for hardware that loses value in an attack). Independent, peer-reviewed theory. These are models; Bitcoin has not yet run without a subsidy.</p><div class="av-meta"><span class="srcs"><span class="ref">carlsten2016</span><span class="ref">budish2025</span></span></div></div><div class="av-card t-est"><div class="av-top"><span class="av-name">Capacity had room, and the limit is a narrow one</span><span class="s-chip s-est">ESTABLISHED</span></div><p class="av-thesis">The 2015 network could have carried blocks of about 4 MB (Croman et al. 2016), and faster or larger blocks cost little security if blocks propagate quickly (Gervais et al. 2016). Peer-reviewed. The general three-way trade-off often quoted is not established here.</p><div class="av-meta"><span class="srcs"><span class="ref">croman2016</span><span class="ref">gervais2016</span></span></div></div><div class="av-card t-est"><div class="av-top"><span class="av-name">Proof of stake cut Ethereum’s power demand by at least 99.84%</span><span class="s-chip s-est">ESTABLISHED</span></div><p class="av-thesis">A peer-reviewed estimate of the September 2022 switch (de Vries 2023). A peer-reviewed measurement afterwards found sanctioned transactions waiting 29.3 seconds against 8.7 for others (Wahrstätter et al. 2024): delayed, not excluded, and tied by the authors to the block-building market, not to staking itself.</p><div class="av-meta"><span class="srcs"><span class="ref">devries2023</span><span class="ref">wahrstatter2024</span></span></div></div><div class="av-card t-est"><div class="av-top"><span class="av-name">The public ledger can be traced, and tracing has improved</span><span class="s-chip s-est">ESTABLISHED</span></div><p class="av-thesis">Addresses can be grouped by owner and the groups named (Meiklejohn et al. 2013); a later method reports a false-discovery rate of 0.02% against 12.7% for the best earlier heuristic and 51.64% for the 2013 one (Kappos et al. 2022). Peer-reviewed; the 2022 test set was 120 clusters supplied by a tracing company.</p><div class="av-meta"><span class="srcs"><span class="ref">meiklejohn2013</span><span class="ref">kappos2022</span></span></div></div><div class="av-card t-est"><div class="av-top"><span class="av-name">Qubic’s 2025 campaign on Monero: brief majorities, none sustained, no profit</span><span class="s-chip s-est">ESTABLISHED</span></div><p class="av-thesis">A peer-reviewed reconstruction: the pool’s share approached or briefly passed half in six-hour windows, never over a day or a week, and it earned no more than honest mining, while discarded blocks and multi-block reorganisations became more frequent (Lee and Kim, AFT 2026). The paper does not discuss Monero’s permanent subsidy; that it failed to prevent the episode is a Cambridge report’s remark and is REPORTED in the text.</p><div class="av-meta"><span class="srcs"><span class="ref">leekim2026</span></span></div></div><div class="av-card t-est"><div class="av-top"><span class="av-name">Standardised quantum-safe signatures are 39 to 82 times larger at their smallest</span><span class="s-chip s-est">ESTABLISHED</span></div><p class="av-thesis">At their smallest parameter sets ML-DSA-44 takes 3,732 bytes for key plus signature and SLH-DSA-128s 7,888, against 96 for Bitcoin’s Schnorr. Sizes are defined by the published NIST standards; the ratios are arithmetic this page recomputes. (Falcon-512, about 16 times, has no published standard yet.)</p><div class="av-meta"><span class="srcs"><span class="ref">fips204</span><span class="ref">fips205</span></span></div></div><div class="av-card t-reported"><div class="av-top"><span class="av-name">Fees are under 1% of what miners earn</span><span class="s-chip s-reported">REPORTED</span></div><p class="av-thesis">0.82% over the last 4,320 blocks to 11 December 2026 (mempool.space public data) and 0.67% over the 90 days to 4 October 2026 (Cambridge Centre for Alternative Finance). An institute report and a public data site, not peer-reviewed; a different window gives a different share, and after the April 2024 halving fees briefly exceeded the subsidy.</p><div class="av-meta"><span class="srcs"><span class="ref">mempool2026</span><span class="ref">ccaf2026</span></span></div></div><div class="av-card t-reported"><div class="av-top"><span class="av-name">Three pools find 62% of blocks; one firm made 82% of the machines</span><span class="s-chip s-reported">REPORTED</span></div><p class="av-thesis">Block counts for the month to 11 December 2026 from mempool.space; hardware share from Cambridge’s 2024 survey of firms covering about half the network. Pool shares move by ten points within a year, a pool is not a single miner, and the survey may not represent the firms that did not answer.</p><div class="av-meta"><span class="srcs"><span class="ref">mempool2026</span><span class="ref">ccafmining2025</span></span></div></div><div class="av-card t-reported"><div class="av-top"><span class="av-name">A bridge lost its backing for two months in 2026</span><span class="s-chip s-reported">REPORTED</span></div><p class="av-thesis">Blockstream’s own incident report: a verification bug let about 4,000 unbacked tokens be created on the Liquid sidechain and about 4,000 BTC withdrawn; 3,400 were returned the next day. By a press account the attacker kept about 600, Blockstream replaced them, and full backing was announced on 3 November 2026. The operator’s and the press’s accounts, not independently audited. The ordinary reading is a software bug, made good, in a system that never claimed to be trustless.</p><div class="av-meta"><span class="srcs"><span class="ref">liquid2026</span><span class="ref">theblock2026</span><span class="ref">bitvm2</span></span></div></div><div class="av-card t-reported"><div class="av-top"><span class="av-name">At least five hidden-inflation flaws in systems that hide amounts</span><span class="s-chip s-reported">REPORTED</span></div><p class="av-thesis">Monero (disclosed 2017), Zcash’s first shielded pool (2019), Zcash’s Orchard pool (2026, present about four years), Litecoin’s optional privacy layer (2026, 85,034 coins created and returned) and the Liquid sidechain (2026). Four of the five are optional pools or side systems. From the projects’ own disclosures and one firm’s research note; the list is what this pass found, not a census. These are disclosed, fixed bugs; Zcash bounds the damage with a turnstile; Bitcoin has had two inflation bugs of its own, which were checkable by counting.</p><div class="av-meta"><span class="srcs"><span class="ref">monero2017</span><span class="ref">zcash2019</span><span class="ref">galaxy2026</span><span class="ref">burkett2026</span><span class="ref">liquid2026</span></span></div></div><div class="av-card t-reported"><div class="av-top"><span class="av-name">The estimated quantum attack fell from millions of qubits to under half a million</span><span class="s-chip s-reported">REPORTED</span></div><p class="av-thesis">From about 13 million physical qubits for a one-day break and 317 million for one hour (Webber et al. 2022, peer-reviewed) to under half a million in minutes (Babbush et al. 2026, a preprint with Google authors and withheld circuits; a second preprint gives open circuits with similar logical counts). Paper estimates at the same assumed error rate but with different circuits and target times. A peer-reviewed 2024 demonstration holds one logical qubit on 101 physical ones.</p><div class="av-meta"><span class="srcs"><span class="ref">webber2022</span><span class="ref">babbush2026</span><span class="ref">schrottenloher2026</span><span class="ref">willow2024</span></span></div></div><div class="av-card t-reported"><div class="av-top"><span class="av-name">No consensus change since November 2021; a forced fork in 2026 drew about 2.5%</span><span class="s-chip s-reported">REPORTED</span></div><p class="av-thesis">Taproot is the last consensus change to activate; the gap, 1,853 days, is about a fifth longer than the one before it. BIP 110 would have locked in at 55% of blocks, drew just under 2.5%, split off when its mandatory signalling began on 8 August 2026 and was closed. The cleanup fixes are marked Complete with no activation parameters. From the proposal texts and the developers’ mailing list; the rival reading is that this is the system working as intended.</p><div class="av-meta"><span class="srcs"><span class="ref">bip341</span><span class="ref">atack2026</span><span class="ref">bip110</span><span class="ref">bip54</span></span></div></div><div class="av-card t-reported"><div class="av-top"><span class="av-name">Custody is concentrated</span><span class="s-chip s-reported">REPORTED</span></div><p class="av-thesis">A press report has Coinbase as custodian for nine of the eleven United States spot bitcoin funds; an aggregator lists about 4.05 million coins, 19.3% of the cap, in disclosed institutional holdings, mixing coins held for others with coins held on own account. Self-reported and unaudited. Custodians have not so far used holdings to steer the protocol.</p><div class="av-meta"><span class="srcs"><span class="ref">bitwise2026</span><span class="ref">treasuries2026</span></span></div></div><div class="av-card t-open"><div class="av-top"><span class="av-name">The retrofit conjecture</span><span class="s-chip s-open">OPEN-UNVERIFIED</span></div><p class="av-thesis">This dossier’s central conjecture, in two parts. A judgement: what a better Bitcoin most needs is three decisions settled at the start (how security is paid for after issuance, how signatures are replaced and what becomes of coins that never move, and how rules change). A prediction: Bitcoin will have settled none of the three by 31 December 2035. It rests on reported figures and has a rival of at least equal standing that fits the same facts: that the inability to change is what makes Bitcoin credible. Ledger claim T1.</p><div class="av-meta"><span class="srcs"><span class="ref">ccaf2026</span><span class="ref">bip360</span><span class="ref">bip54</span></span></div></div><div class="av-card t-forecast"><div class="av-top"><span class="av-name">F1 (proposed) — a new consensus rule is enforced by the end of 2028</span><span class="s-chip s-forecast">FORECAST</span></div><p class="av-thesis">On 2028-12-31, the then-current Bitcoin Core release, with default settings, enforces on mainnet at least one consensus rule it did not enforce on 2026-12-11. Resolves from the software and the chain; false if there is none. Drafted by AI; not yet adopted by the author.</p><div class="av-meta"><span class="fc"><span class="pct">~30%</span> <span class="by">by 2028-12-31</span></span><span class="srcs"><span class="ref">bip54</span><span class="ref">ctv2026</span></span></div></div><div class="av-card t-forecast"><div class="av-top"><span class="av-name">F2 (proposed) — a quantum-safe signature is valid on mainnet by the end of 2030</span><span class="s-chip s-forecast">FORECAST</span></div><p class="av-thesis">On 2030-12-31, a transaction authorised only by an ML-DSA, SLH-DSA or Falcon signature, or another hash-based or lattice-based scheme defined in an activated proposal, is valid under Bitcoin Core’s default mainnet consensus rules. An output type that only hides the key does not count. Drafted by AI; not yet adopted by the author.</p><div class="av-meta"><span class="fc"><span class="pct">~15%</span> <span class="by">by 2030-12-31</span></span><span class="srcs"><span class="ref">bip360</span><span class="ref">nist8547</span></span></div></div><div class="av-card t-forecast"><div class="av-top"><span class="av-name">F3 (proposed) — fees reach 5% of miner revenue over 2029</span><span class="s-chip s-forecast">FORECAST</span></div><p class="av-thesis">Over blocks timestamped in calendar year 2029, fees are 5% or more of all miner revenue (total fees divided by total subsidy plus fees), as any full node can compute. Resolves in January 2030; false if below 5%. Drafted by AI; not yet adopted by the author.</p><div class="av-meta"><span class="fc"><span class="pct">~20%</span> <span class="by">by 2029-12-31</span></span><span class="srcs"><span class="ref">ccaf2026</span></span></div></div></div>
   <div class="legend">
     <span class="item"><span class="s-chip s-est">ESTABLISHED</span> documented, cited</span>
     <span class="item"><span class="s-chip s-open">OPEN-UNVERIFIED</span> the author's open claim</span>
@@ -393,109 +390,285 @@
   <p class="lede">A survey's verification weight sits mostly in the <a href="dossier.html">citation audit</a>; the console here runs the <em>consistency</em> checks — cross-avenue totals, internal arithmetic, and the rule that every forecast carries a dated signpost. Same arithmetic as <span class="mono">verification/verify_numbers.py</span>, which CI reruns on every commit.</p>
   <div class="console">
     <div class="console-head">
-      <span class="label">consistency console · <span id="ncheck">3</span> checks</span>
+      <span class="label">consistency console · <span id="ncheck">86</span> checks</span>
       <button id="run">Run all checks</button>
     </div>
     <div id="log" aria-live="polite" data-baked="1">
       <div class="row"><span class="badge p">PASS</span><span class="what">01 · Consistency: at least one avenue in the landscape</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">02 · Consistency: every FORECAST has a dated signpost</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">03 · Consistency: all forecast probabilities lie in [0,100]</span></div>
-      <div class="tally">TOTAL: 3 checks · 3 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">04 · Fork: the 55% threshold is 1,109 of 2,016 blocks</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">05 · Fork: 14 November 2021 to 11 December 2026 is 1,853 days, a little over five years</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">06 · Fork: 1,853 days is about a fifth longer than 1,543</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">07 · Supply: about 20.12 million coins issued at block 979,653</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">08 · Supply: that is 95.8% of the 21 million cap</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">09 · Halving: block 1,050,000 is about 489 days away at ten minutes a block</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">10 · Fees: 111 of 13,611 coins is 0.82%</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">11 · Fees: 4,320 blocks at 3.125 BTC is 13,500 BTC of subsidy</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">12 · Fees: 13,500 BTC is the total less the fees</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">13 · Fees: 99.2 of every 100 coins paid to miners were newly issued</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">14 · Fees: at constant fees the 2028 halving lifts the share only to about 1.6%</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">15 · Price: doubling every four years is about 19% a year</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">16 · Monero: 0.6 coins on every two-minute block is 157,680 a year</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">17 · Capacity: 250-byte payments in a four-million-weight block every ten minutes is under seven a second</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">18 · Capacity: the smallest modern payments, at 444 weight units, are about fifteen a second</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">19 · Lightning: 3,754 is 36% below 5,851</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">20 · Lightning: 3,754 coins is about 0.019% of all coins issued</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">21 · Energy: 105 W for each of 8,522 nodes is about 7.8 GWh a year</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">22 · Energy: 138 TWh is about 17,500 times 7.87 GWh</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">23 · Sanctions: 29.3 seconds is about 3.4 times 8.7 seconds</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">24 · Pools: three pools found 62.2% of 4,243 blocks</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">25 · Pools: the largest found 24.1%</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">26 · Attack: 5.6 million dollars for 192,000 is roughly 29 to one</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">27 · Overflow: 2^64 base units is about 184.467 billion coins</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">28 · Privacy: an 850-coin bounty is 1% of 85,034 coins</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">29 · Quantum: 317 million is more than six hundred times half a million</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">30 · Quantum: 13 million is about 26 times half a million</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">31 · Quantum: 1,200 logical qubits is about half of 2,330</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">32 · Quantum: half a million is about five thousand times 101</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">33 · Quantum: 90 million operations at 0.143% is something like 130,000 expected faults</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">34 · Quantum: 5 in a million is some 300 times better than 0.143%</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">35 · Quantum: 90 million operations at 5 in a million is about 450 expected faults</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">36 · Signatures: a 32-byte key and a 64-byte signature is 96 bytes</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">37 · Signatures: ML-DSA-44 key plus signature is 3,732 bytes</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">38 · Signatures: 3,732 bytes is about 39 times 96</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">39 · Signatures: SLH-DSA-128s key plus signature is 7,888 bytes</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">40 · Signatures: 7,888 bytes is about 82 times 96</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">41 · Signatures: Falcon-512 key plus signature is 1,563 bytes</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">42 · Signatures: 1,563 bytes is about 16 times 96</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">43 · Blocks: about 9,000 simple payments of 444 weight units fit in a block</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">44 · Blocks: about 2,000 at 1,986 weight units</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">45 · Blocks: about 960 at 4,156 weight units</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">46 · Blocks: about 480 at 8,307 weight units</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">47 · Time: 2^32 seconds is about 136 years</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">48 · Time: 1970 plus that is 2106</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">49 · Ethereum: about twenty upgrades from 30 July 2015 to 3 December 2025 is roughly two a year</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">50 · Custody: the five listed categories sum to about 4.05 million coins</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">51 · Custody: that is 19.3% of 21 million</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">52 · Custody: 853,000 coins is 4.1% of 21 million</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">53 · Ch2 · Floor: 0.78125 coins a block is about 41,090 a year</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">54 · Ch2 · Floor: issued by block 1,260,000 is 20.67 million coins</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">55 · Ch2 · Floor: 41,090 a year is about 0.2% of that supply</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">56 · Ch2 · Floor: block 1,260,000 comes around 2032 at ten minutes a block</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">57 · Ch2 · Floor: Monero’s 0.6 coins per two-minute block is about 157,800 a year</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">58 · Ch2 · Floor: that is a little under 1% a year on either of Monero’s supply figures</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">59 · Ch2 · Floor: about 0.2% is about a quarter of Monero’s rate</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">60 · Ch2 · Floor: 0.78125 is about three times the 0.25 proposed for Bitcoin</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">61 · Ch2 · Floor: at one coin in a thousand lost a year, supply levels off near 41 million</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">62 · Ch2 · Floor: at two in a thousand, near 20.5 million</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">63 · Ch2 · Engine: a two-day half-life is 288 ten-minute blocks</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">64 · Ch2 · Engine: a block stamped two hours ahead makes the next about 2.9% easier under ASERT</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">65 · Ch2 · New coin: block 1,260,000 comes about 24 years after a launch</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">66 · Ch2 · Rules: lock-in plus one more period is about four weeks</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">67 · Ch2 · Keys: a one-level tree adds 69 bytes of witness to a key-path spend</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">68 · Ch2 · Keys: 444 plus 69 is about 513 weight units</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">69 · Ch2 · Keys: about 7,800 such payments fit in a block</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">70 · Ch2 · Keys: about 9,000 Taproot payments fit in a block</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">71 · Ch2 · Keys: the before-switch cost is about 13% of capacity</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">72 · Ch2 · Keys: a 4,036-byte signature payment is roughly 4,500 weight units</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">73 · Ch2 · Keys: about 890 of those fit in a block</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">74 · Ch2 · Keys: Falcon fits about twice as many as the design after the switch</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">75 · Ch2 · Keys: ML-DSA-44 fits slightly more than the design</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">76 · Ch2 · Keys: that is about one and a half payments a second</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">77 · Ch2 · Keys: against about fifteen a second for the smallest payments today</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">78 · Ch2 · Keys: the switch costs about tenfold in capacity</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">79 · Ch2 · Keys: about 2,014 Falcon payments fit in a block</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">80 · Ch2 · Keys: standard SLH-DSA is almost twice the 4,036-byte signature</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">81 · Ch2 · Keys: aggregation verified several times slower than one by one at about 35 µs each</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">82 · Ch2 · Keys: 1,008 blocks is about a week</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">83 · Ch2 · Node: up to 32 tree roots of 32 bytes is about a kilobyte</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">84 · Ch2 · Rules: 90% of 2,016 blocks is 1,815</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">85 · Ch2 · Rules: more than a tenth of mining power can block it</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">86 · Ch2 · Bitcoin: the 2106 timestamp limit is about eighty years away</span></div>
+      <div class="tally">TOTAL: 86 checks · 86 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
     </div>
   </div>
 </section>
 
-<!-- ============================================================
-     AUTHOR INSTRUCTIONS (delete this comment when done):
-     This is the SURVEY-shaped self-explaining edition. The arc:
-       01 the field, and why survey it (problem as a story)
-       02 established foundations (plain prose + citations)
-       03 the avenues, one by one (each labeled in place)
-       04 what would settle the open questions
-       05 synthesis
-     Conventions:
-     - Wrap technical terms:  <button class="term" data-d="3-5 sentence plain explanation">term</button>
-     - Cite with chips:       <button class="cite" data-c="KEY">Venue 'YY</button>  (+ add KEY to CITES below)
-     - ESTABLISHED claims are asserted plainly, with citations. No box.
-     - OPEN-UNVERIFIED claims get an amber .openclaim box at the claim site.
-     - FORECAST claims get a violet .forecast box: state the estimate, the
-       reasoning, and the MANDATORY dated, falsifiable signpost.
-     - REPORTED items get a coral .reported box: name the interested-party
-       source, state plainly it is not independently reproduced, and give
-       the mundane candidate explanation with equal prominence.
-     - A genuine scientific DISPUTE is not a new status: render it as an
-       ESTABLISHED meta-claim ("the field is divided on X") citing both sides.
-     ============================================================ -->
+<div class="kicker teal">CHAPTER 1 · WHAT HINDSIGHT WOULD CHANGE</div>
+<h2><span class="num">01</span>THE COIN THAT CANNOT BE EDITED</h2>
 
-<div class="kicker teal">THE CHAPTER · NARRATIVE</div>
-<h2><span class="num">01</span>THE FIELD, AND WHY SURVEY IT</h2>
+<p>On 8 August 2026 a group of Bitcoin users tried to change the rules. Their proposal was a one-year <button class="term" data-d="A soft fork is a rule change that only tightens what counts as a valid block. Old software still accepts the new blocks, so the network does not have to upgrade all at once. The catch is that it only works if most mining power enforces the tighter rule. If it does not, the nodes that enforce it follow a chain almost nobody else is extending.">soft fork</button> to limit how much arbitrary data a transaction can carry. Miners can mark the blocks they produce to signal support for such a change, and 55% of blocks signalling would have locked this one in early. Failing that, its software was built to reject, from block 961,632, every block that did not signal <button class="cite" data-c="bip110">Ohm ’25</button>. By the account of one of the editors who maintain the proposal archive, just under 2.5% of blocks had signalled. When that mandatory period began, on 8 August, the enforcing software split away. Its chain grew by two blocks while the main chain grew by 134, and by the next day, the same editor reported, its only miner had stopped <button class="cite" data-c="atack2026">Atack ’26</button>. This pass did not follow that chain further. The proposal was marked Closed.</p>
 
-<p>Open with the field as a story: what is the question everyone in this area is
-circling, why is it hard, and why is a map of the whole landscape — rather than one
-more result — the useful thing to publish right now? Introduce your first
-<button class="term" data-d="Replace this with a 3-5 sentence plain-language explanation of the term, written for a smart non-specialist. What is it, why does it matter to this field, and what is the one surprising thing about it?">tappable term</button>
-here, and your first sourced claim
-<button class="cite" data-c="ref1">Journal 'YY</button>.</p>
+<p>The last change to Bitcoin's consensus rules, Taproot, could activate no earlier than block 709,632 under its own specification <button class="cite" data-c="bip341">Wuille ’20</button>, a height the chain reached on 14 November 2021. As of 11 December 2026 that is 1,853 days, a little over five years, in which no consensus-rule change has activated. A long gap is not new: from the previous change, in August 2017, to Taproot was 1,543 days, and the present gap is about a fifth longer. What is new is the queue. A package of plain bug fixes has been written, reviewed and marked Complete, and has no activation date <button class="cite" data-c="bip54">Poinsot ’25</button>. A second proposal has had activation software in the field since February 2026, with a signalling window open until March 2027 <button class="cite" data-c="ctv2026">1440000bytes ’26</button>.</p>
 
-<p class="punch">End the opening with the one line a reader should carry into the rest of the survey.</p>
+<p>So the question in this dossier's title has two readings. One is an engineering question: knowing what is now known, what would you build differently? The other is harder: of the things you would build differently, which could Bitcoin itself still adopt? The first reading produces a long list, and most of it has been tried somewhere. The second cuts the list down.</p>
 
-<h2><span class="num">02</span>ESTABLISHED FOUNDATIONS</h2>
+<p>The answer this chapter proposes, and then tries to break, is a conjecture. <b>A better Bitcoin may differ from Bitcoin in very little that a user would see on the first day.</b> On this view, the dramatic redesigns each bought something and each carried a cost, and the changes that survive are a short set of decisions that are cheap when a chain is born and, for Bitcoin, close to impossible afterwards. The evidence for that is uneven, and there is a serious rival explanation, which says the inability to change is the product. Both get their hearing below.</p>
 
-<p>State plainly what the field has actually demonstrated — the bedrock every avenue
-shares. These are ESTABLISHED claims: asserted directly, each with a citation
-<button class="cite" data-c="ref2">Journal 'YY</button>. Being confident here is correct, not
-incautious; documented facts are bedrock, and timidity about them is its own kind of
-dishonesty. Save the hedging for the claims that have earned it.</p>
+<p class="punch">Is Bitcoin's design unfinished, or is it finished because it cannot be changed?</p>
 
-<details class="deeper"><summary>Go deeper: NAME THE TECHNICAL LAYER</summary>
-<div class="body">Equations and formal detail live here, collapsed by default. The
-narrative above must be complete without opening this.
-<div class="eq" data-tex="E = mc^2"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">E = mc^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.0576em;">E</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord mathnormal">m</span><span class="mord"><span class="mord mathnormal">c</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></span></div></div>
+<h2><span class="num">02</span>THE BILL THAT COMES DUE</h2>
+
+<p>Bitcoin pays the people who secure it in two ways. Each block creates new coins for the miner who found it, the <button class="term" data-d="The block subsidy is the batch of newly created bitcoin that the protocol awards to whoever mines a block. It started at 50 coins and is cut in half every 210,000 blocks, about every four years. It is how all bitcoin enters circulation. It is also, so far, almost the whole of what miners earn, which is why its decline matters for security.">block subsidy</button>, and each block also carries the fees its transactions offer. The subsidy halves every 210,000 blocks, which is what caps the supply just under 21 million coins <button class="cite" data-c="ccaf2026">Wu ’26</button>. It began at 50 coins and has been 3.125 since block 840,000. At block 979,653, read from a public block explorer on 11 December 2026, about 20.12 million coins had been issued, 95.8% of the cap. The next halving, to 1.5625, comes at block 1,050,000, about 489 days later at ten minutes a block, in the spring of 2028 <button class="cite" data-c="mempool2026">mempool.space Dec ’26</button>.</p>
+
+<p>The design assumes fees take over as the subsidy fades. So far they have not. In the last 4,320 blocks before that reading, about thirty days, the same explorer shows miners collecting 13,611 coins, of which 111 were fees: 0.82% <button class="cite" data-c="mempool2026">mempool.space Dec ’26</button>. A Cambridge report measured 0.67% over the ninety days to 4 October 2026 and found the share has usually sat below 5% across Bitcoin's history <button class="cite" data-c="ccaf2026">Wu ’26</button>. If fees stayed where they are, the 2028 halving would lift their share only to about 1.6%.</p>
+
+<figure class="living-figure" data-figure='{"type":"qc","kind":"budget","stage":"#ffffff","h":250,"title":"What miners were paid, 30 days to 11 December 2026","headline":"Miner pay: 99.2% new coins, 0.8% fees","segments":[{"name":"block subsidy (new coins)","pct":99.18,"color":"teal"},{"name":"transaction fees","pct":0.82,"color":"coral"}],"caption":"Miner income over blocks 975,334 to 979,653: 13,611.43 BTC in total, of which 111.43 BTC were fees [REPORTED: mempool.space public data, read 11 Dec 2026 by an automated reader]. The split is this page’s arithmetic on those two numbers; 4,320 blocks at 3.125 BTC is 13,500 BTC of subsidy, which is the total less the fees. A different window gives a different share; Cambridge reports 0.67% for the 90 days to 4 Oct 2026."}'>
+    <style class="lf-tier-style">.lf-svg text{font-size:13px}.lf-svg .lf-tick{font-size:11px}.lf-svg .lf-axis{font-size:13px}.lf-svg .lf-callout{font-size:15px}.lf-caption{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#586a6f;margin:10px 14px 0;max-width:78ch;}</style>
+    <svg data-poster="1" viewBox="0 0 800 250" width="100%" class="lf-svg" role="img" aria-label="What miners were paid, 30 days to 11 December 2026" style="background:#ffffff"><text x="26" y="44" class="lf-callout" fill="#17262c" font-weight="600">Miner pay: 99.2% new coins, 0.8% fees</text><rect x="26" y="96" width="739.87" height="56" rx="3" fill="#0c8f86"></rect><text x="396.93" y="120" class="lf-axis" fill="#ffffff" text-anchor="middle" font-weight="600">block subsidy (new coins)</text><text x="396.93" y="139" class="lf-tick" fill="#ffffff" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">99.18%</text><rect x="767.87" y="96" width="4.13" height="56" rx="3" fill="#cf5d36"></rect><line x1="770.93" y1="152" x2="770.93" y2="172" stroke="#cf5d36" stroke-width="1.5"></line><text x="762.93" y="187" class="lf-axis" fill="#cf5d36" text-anchor="end" font-weight="600">transaction fees 0.82%</text></svg>
+    <figcaption class="lf-caption">Miner income over blocks 975,334 to 979,653: 13,611.43 BTC in total, of which 111.43 BTC were fees [REPORTED: mempool.space public data, read 11 Dec 2026 by an automated reader]. The split is this page’s arithmetic on those two numbers; 4,320 blocks at 3.125 BTC is 13,500 BTC of subsidy, which is the total less the fees. A different window gives a different share; Cambridge reports 0.67% for the 90 days to 4 Oct 2026.</figcaption></figure>
+
+<p>For the dollar value of the subsidy to hold steady across a halving, the price has to double every four years, about 19% a year, indefinitely. Otherwise fees must grow to fill the gap, or the money spent on security falls.</p>
+
+<p>Does a fall matter? Two peer-reviewed results say it could. A 2016 analysis showed that when blocks are worth only their fees, a block's value varies with how long since the last one, and miners can profit by forking a rich block rather than building on it; the authors recommended keeping a permanent block reward <button class="cite" data-c="carlsten2016">Carlsten ’16</button>. A 2025 paper in economics argued something more general: because miners are paid a flow and an attacker wins a one-off prize, the yearly cost of security has to be large compared with what an attack could steal, so it rises in step with the value at risk <button class="cite" data-c="budish2025">Budish ’25</button>. Both are models, not observations, and both have limits their authors state. The first holds strictly when the subsidy is zero and no backlog of transactions is waiting. The second notes an exception that applies to Bitcoin: mining chips that are useless for anything else lose their value if an attack succeeds, which raises the attacker's cost.</p>
+
+<p>The observations, so far, are calmer. For 104 consecutive blocks after the April 2024 halving, fees exceeded the subsidy, and the Cambridge authors report that none of the predicted misbehaviour appeared <button class="cite" data-c="ccaf2026">Wu ’26</button>. That is a short test, and the subsidy has never been low for long. The theory has not been refuted and has not been confirmed.</p>
+
+<p>The obvious repair is to never let the subsidy reach zero. Monero did this: since mid-2022 it has paid a fixed 0.6 coins on every two-minute block, 157,680 a year, forever <button class="cite" data-c="ccaf2026">Wu ’26</button>. It did not prevent disruption. In 2025 a mining pool called Qubic ran a campaign of withholding and releasing blocks against it. A peer-reviewed reconstruction found that the pool's share of mining power approached or briefly passed half over six-hour windows, never held a majority over a day or a week, and earned no more than honest mining would have; what it did cause was more discarded blocks and longer stretches of the chain being replaced <button class="cite" data-c="leekim2026">Lee &amp; Kim ’26</button>. The Cambridge report, which describes the same episode as a brief majority and a six-block reorganisation, draws the lesson that a guaranteed income did not prevent it <button class="cite" data-c="ccaf2026">Wu ’26</button>. That lesson is narrow. A permanent subsidy is aimed at the instability of a fee-only chain, not at a hostile pool, and Monero is far smaller than Bitcoin. What the episode shows is that a floor under miners' income is not by itself a defence.</p>
+
+<details class="deeper"><summary>Go deeper: the arithmetic of the schedule</summary>
+<div class="body">Coins issued by a given block height are the sum of the completed halving eras plus the blocks mined in the current one. Four eras of 210,000 blocks paid 50, 25, 12.5 and 6.25 coins; the fifth pays 3.125 and had run for 139,653 blocks at height 979,653. The required price growth is the yearly rate that doubles a price in four years. Both are among the checks the console at the top of this page recomputes.
+<div class="eq" data-tex="N(979{,}653) = 210{,}000\,(50 + 25 + 12.5 + 6.25) + 139{,}653 \times 3.125 \approx 20.12 \times 10^{6}"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>N</mi><mo stretchy="false">(</mo><mn>979,653</mn><mo stretchy="false">)</mo><mo>=</mo><mn>210,000</mn><mtext> </mtext><mo stretchy="false">(</mo><mn>50</mn><mo>+</mo><mn>25</mn><mo>+</mo><mn>12.5</mn><mo>+</mo><mn>6.25</mn><mo stretchy="false">)</mo><mo>+</mo><mn>139,653</mn><mo>×</mo><mn>3.125</mn><mo>≈</mo><mn>20.12</mn><mo>×</mo><msup><mn>10</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">N(979{,}653) = 210{,}000\,(50 + 25 + 12.5 + 6.25) + 139{,}653 \times 3.125 \approx 20.12 \times 10^{6}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.109em;">N</span><span class="mopen">(</span><span class="mord">979</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">653</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">210</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">000</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord">50</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">25</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">12.5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">6.25</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">139</span><span class="mord"><span class="mpunct">,</span></span><span class="mord">653</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3.125</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">20.12</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8641em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span></span></div>
+<div class="eq" data-tex="g = 2^{1/4} - 1 \approx 0.189"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>g</mi><mo>=</mo><msup><mn>2</mn><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup><mo>−</mo><mn>1</mn><mo>≈</mo><mn>0.189</mn></mrow><annotation encoding="application/x-tex">g = 2^{1/4} - 1 \approx 0.189</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.0359em;">g</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.0213em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1/4</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≈</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.189</span></span></span></span></span></div>
+</div>
 </details>
 
-<h2><span class="num">03</span>THE AVENUES</h2>
+<p class="punch">Bitcoin's security is still paid for almost entirely by issuance that is scheduled to end, and nobody has shown what replaces it.</p>
 
-<p>The heart of the survey: walk each avenue in turn, and label each exactly as
-strongly as its evidence allows. The four conventions below show every status home.</p>
+<h2><span class="num">03</span>BIGGER AND FASTER HAS BEEN TRIED</h2>
 
-<h3>Avenue A — a mature, documented direction</h3>
-<p>Describe it in plain language and assert what is established about it, with sources
-<button class="cite" data-c="ref1">Journal 'YY</button>. No callout box — established prose carries itself.</p>
+<p>The first thing most people would change is capacity. A Bitcoin block may weigh at most four million weight units <button class="cite" data-c="bip141">Lombrozo ’15</button> and arrives about every ten minutes; for payments of 250 bytes each, counted at full weight, that is under seven transactions a second, worldwide, and for the smallest modern payments about fifteen. A 2016 measurement study concluded that the network of the time could have carried blocks of about four megabytes without most nodes falling behind, and that going much further meant redesigning the protocol, not turning a dial <button class="cite" data-c="croman2016">Croman ’16</button>. A second study the same year found that faster or larger blocks trade away security only gradually if blocks spread through the network quickly <button class="cite" data-c="gervais2016">Gervais ’16</button>. The often-quoted rule that a chain cannot be large, secure and decentralised at once has support in that narrow form: block rate and network delay set a limit. This dossier found no accepted proof of it as a general law.</p>
 
-<h3>Avenue B — a direction with a central open question</h3>
-<p>Lay out the avenue, then mark the open question honestly, right where it arises:</p>
-<div class="openclaim">
-<span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> DESCRIBE THE UNVERIFIED CLAIM. State that it is claim <span class="mono">CNN</span> in the public ledger and an open challenge: <b>the first person to confirm or refute it gets named credit in the next version.</b>
-</div>
+<p>So there was room. A dispute over using it split the community from 2015 to 2017. Bitcoin settled it with a rule change: Segregated Witness, which set the present four-million-weight limit, activated in August 2017 after users threatened to reject every block that did not signal for it <button class="cite" data-c="bip148">Shaolin Fry ’17</button>. The losing side left and produced forks with much larger blocks. Two things are worth taking from that episode. First, a chain that shares its mining hardware with a much larger one inherits a weakness: miners move between the two as profit dictates, and game-theoretic analysis shows the smaller chain can be left with only a loyal remnant guarding it <button class="cite" data-c="kwon2019">Kwon ’19</button>. Second, and more awkward for the capacity argument, Bitcoin's own blocks do not look scarce today. A fee share under one percent is what a market looks like when space is cheap. That is an inference; this pass found no current measurement of how full blocks are. If it is right, more space would lower fee income further, which runs straight into the problem of the previous section.</p>
 
-<h3>Avenue C — a direction you are making a forward bet on</h3>
-<p>Where you offer a judgment about how an avenue will develop, label it as a forecast —
-never smuggle an estimate in as a fact:</p>
-<div class="forecast">
-<span class="tag">FORECAST</span><b>Labeled estimate:</b> STATE THE ESTIMATE (e.g. ~35%) AND THE REASONING BEHIND IT. <b>Signpost:</b> name the dated, falsifiable event that will later mark this right or wrong (e.g. "by 2030, X is demonstrated at scale Y"). A forecast without a dated signpost is just an opinion with a number on it; the signpost is its verifier.
-</div>
+<p>The alternative to bigger blocks was to build payment layers on top. The best known, the Lightning Network, held 3,754 coins in public channels on 30 August 2026, down 36% from a peak of 5,851 the previous December, and about 0.019% of all coins issued <button class="cite" data-c="mempoolln2026">mempool.space Aug ’26</button>. That counts announced channels only; private capacity is not visible, and the cause of the fall is not established. It is a small number either way.</p>
 
-<h3>Avenue D — a direction sourced only to an interested party</h3>
-<p>Some avenues live mostly on vendor roadmaps, press-release figures, or claims that
-have not been independently reproduced. Record them — but mark the provenance plainly:</p>
+<p>The other route is to move coins onto a faster side system and back, across a <button class="term" data-d="A bridge, or peg, locks bitcoin on the main chain and issues a matching token on another system that can do things Bitcoin cannot. To come back, the token is destroyed and the bitcoin released. The weak point is whoever, or whatever, decides that a release is justified. If that judgment can be fooled, coins leave the main chain with nothing behind them.">bridge</button>. Here the record is worse.</p>
+
 <div class="reported">
-<span class="tag">REPORTED</span><b>Non-independent source:</b> NAME THE INTERESTED-PARTY SOURCE and state plainly it is not independently reproduced. Give the mundane candidate explanation with at least equal prominence (or state that none has been identified). This is recorded for completeness; it is NOT the author's claim, and it gets no vote on any other claim's status.
+<span class="tag">REPORTED</span><b>Source: Blockstream, the company that develops the Liquid sidechain, in its own incident report.</b> On 6 September 2026 a flaw in the software that checks Liquid's confidential amounts let an attacker create about 4,000 tokens with no bitcoin behind them and withdraw about 4,000 real coins. The bridge's reserve fell from about 4,205 coins to about 197. Blockstream says 3,400 coins were returned the next day and about 600 were outstanding when it reported. It says no key was stolen, and that the federation member through which the withdrawal passed had kept its authorisation key online against the federation's rules <button class="cite" data-c="liquid2026">Blockstream ’26</button>. By a later press account, the attacker kept about 600 coins after a demand for a bounty was refused, Blockstream supplied replacements, and the federation announced full backing on 3 November 2026 <button class="cite" data-c="theblock2026">The Block Nov ’26</button>. These are the operator's and the press's accounts and have not been independently audited in anything this dossier could read. The ordinary reading deserves equal weight: a software bug, mostly made good within a day and fully within two months, in a system that never claimed to be trustless.
 </div>
 
-<h2><span class="num">04</span>WHAT WOULD SETTLE THE OPEN QUESTIONS</h2>
+<p>Research has narrowed the trust a bridge needs. A design called BitVM2, published at a peer-reviewed security conference in 2026, cuts the requirement from an honest majority of operators to a single honest one <button class="cite" data-c="bitvm2">Linus ’26</button>. One honest party is far better than a majority. It is still not none.</p>
 
-<p>For each open avenue, spell out the specific result, measurement, or signpost that
-would move it from open to established. This is what turns a survey from a snapshot into
-an instrument: a reader knows exactly what work is worth doing next, and your OPEN claims
-become standing invitations with named credit attached.</p>
+<p class="punch">Capacity does not look like the binding constraint, and each way of adding it has moved risk somewhere a user cannot easily see.</p>
 
-<h2><span class="num">05</span>SYNTHESIS</h2>
+<h2><span class="num">04</span>A DIFFERENT ENGINE</h2>
 
-<p>Pull the landscape together: which avenues are solid, which are live bets, which are
-mostly noise, and what the honest shape of the field is once every claim wears its true
-label. Close on the line you want to leave the reader with.</p>
+<p>Bitcoin is secured by <button class="term" data-d="Proof of work makes block production expensive on purpose. Miners race to find a number that makes the block's fingerprint fall below a target, which takes enormous numbers of guesses and therefore electricity. Rewriting history means redoing that work faster than everyone else combined. The cost is the security, and it is also the main complaint.">proof of work</button>, and the work uses a great deal of electricity. Cambridge's survey-based estimate, published in April 2025 from data of mid-2024, put it at 138 terawatt-hours a year, about half a percent of world consumption <button class="cite" data-c="ccafmining2025">Neumueller ’25</button>. An index that uses a different method showed 148 in December 2026 <button class="cite" data-c="digiconomist2026">de Vries Dec ’26</button>. The estimates disagree at that level and agree on the scale.</p>
 
-<p class="punch">End with the line your readers should carry away.</p>
+<p>There is a demonstrated alternative. In September 2022 Ethereum replaced mining with <button class="term" data-d="Proof of stake replaces electricity with collateral. Validators lock up coins, take turns proposing blocks, and can have their deposit destroyed if they are caught cheating. It uses almost no energy. The price is a different kind of trust: a new node cannot tell the true history from a forged one by arithmetic alone and must start from a recent checkpoint it gets from someone it trusts.">proof of stake</button>. A peer-reviewed estimate found its power demand fell by at least 99.84% <button class="cite" data-c="devries2023">de Vries ’23</button>. A 2026 Cambridge audit measured about 105 watts for each of 8,522 nodes, which this page's arithmetic makes about 7.8 gigawatt-hours a year; Cambridge states 7.87 <button class="cite" data-c="ccafeth2026">CCAF Jul ’26</button>. On those figures, which are of different years, Bitcoin uses about 17,500 times as much. If energy were the only criterion the matter would be closed.</p>
+
+<p>It is not the only criterion. Three things came after the change. Some of the parties that assemble and relay blocks chose to comply with United States sanctions, and a peer-reviewed study measured the result: transactions touching sanctioned addresses waited 29.3 seconds for inclusion in November 2022 against 8.7 seconds for others, about 3.4 times as long <button class="cite" data-c="wahrstatter2024">Wahrstätter ’24</button>. They were delayed, not excluded. The study ties the filtering to the market for building and relaying blocks that grew up around the new engine, not to staking itself, and reports that a large mining pool had also cut back sharply on such transactions before the switch. Second, a node that joins or returns after a long absence needs a recent checkpoint from a trusted source, because old validators who have withdrawn could sign a false history at no cost; Ethereum's own documentation describes this <button class="cite" data-c="ethws2026">ethereum.org ’26</button>. Proof of work has no such requirement. Third, and by construction, influence over block production starts in proportion to coins held.</p>
+
+<p>Nor is Bitcoin's own engine as dispersed as the design intended. Miners join <button class="term" data-d="A mining pool combines many miners so that rewards arrive steadily instead of as rare jackpots. The pool operator usually decides which transactions go into the block and the miners just supply computing power. So the number that matters for control is not how many miners exist but how many pool operators choose the contents of blocks.">pools</button>, and in the month to 11 December 2026 three pools found 62.2% of all blocks, the largest 24.1% <button class="cite" data-c="mempool2026">mempool.space Dec ’26</button>. The hardware is more concentrated still: in Cambridge's survey one manufacturer, Bitmain, made 82% of the machines in use <button class="cite" data-c="ccafmining2025">Neumueller ’25</button>.</p>
+
+<p>The usual proposal is a mining algorithm that ordinary computers can run. Monero adopted one, and the Qubic campaign in section 02 happened anyway. That is one case, and the campaign did not pay. A related risk has its own case: mining power that can be hired. When Ethereum Classic was attacked in August 2020, a forensic firm's reconstruction has the attacker double-spending about 5.6 million dollars after renting the necessary mining power for about 192,000, a return of roughly 29 to one <button class="cite" data-c="bitquery2020">Studnev ’20</button>. That figure is one analytics company's estimate. It is the kind of case the flow-and-prize argument of section 02 describes: hired hardware has nothing to lose when the attack succeeds.</p>
+
+<p class="punch">Proof of stake holds up on energy and changes what must be trusted; friendlier mining hardware has one bad case on record and no clean test.</p>
+
+<h2><span class="num">05</span>HIDING THE LEDGER</h2>
+
+<p>Bitcoin publishes every payment. Names are not attached, but in 2013 researchers who made 344 transactions of their own with exchanges, vendors and other services showed that addresses could be grouped by owner and the groups named, with exchanges as the places where identities attach <button class="cite" data-c="meiklejohn2013">Meiklejohn ’13</button>. The methods have improved since. A 2022 study that followed chains of payments reported that 0.02% of its refined method's identifications were wrong, against 12.7% for the best earlier method and more than 50% for the 2013 one on the same test <button class="cite" data-c="kappos2022">Kappos ’22</button>. The test set was 120 clusters supplied by a tracing company, which limits how far the number generalises.</p>
+
+<p>The redesign is to hide amounts and parties, by default as Monero does or in an optional pool as Zcash and Litecoin do. Two things happened to the chain that hides by default. The privacy turned out weaker than advertised in the early years: an analysis of Monero, which disguises the real source of each payment among decoys, found that for about 62% of such payments the real source could still be found by elimination, a flaw later versions addressed <button class="cite" data-c="moser2018">Möser ’18</button>. And markets closed. Binance ended Monero trading in February 2024 <button class="cite" data-c="binance2024">Binance ’24</button>, and Kraken stopped offering it to customers in the European Economic Area that October, citing regulation <button class="cite" data-c="kraken2024">Kraken ’24</button>.</p>
+
+<p>The deeper cost is one that hindsight has made plain. On a transparent chain anyone can add up the coins. In August 2010 a bug let a single Bitcoin transaction create about 184.467 billion coins; it was visible to everyone and removed within hours <button class="cite" data-c="overflow2010">Bitcoin Wiki ’10</button>. A second inflation bug, in 2018, was reported and fixed before anyone used it <button class="cite" data-c="core2018">Bitcoin Core ’18</button>. When amounts are hidden, the same class of bug is invisible.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Sources: the projects' own disclosures, and one research note from Galaxy, a digital-asset firm.</b> At least five flaws that would let coins be created unseen have been disclosed in systems that hide amounts, four of them in optional pools or side systems. Monero's developers disclosed one in May 2017 <button class="cite" data-c="monero2017">Monero ’17</button>. Zcash's developers disclosed in February 2019 a counterfeiting flaw in the original shielded pool, found the previous March <button class="cite" data-c="zcash2019">ECC ’19</button>. In May 2026 a researcher found another in Zcash's newer Orchard pool, present since that pool opened in May 2022, about four years; the pool was sealed and a replacement opened <button class="cite" data-c="galaxy2026">Tcheyan ’26</button>. In Litecoin's optional privacy layer a flaw was used in March 2026 to create 85,034 coins, which were returned less a 1% bounty <button class="cite" data-c="burkett2026">Burkett ’26</button>. The fifth is the Liquid flaw of section 03, which forged hidden amounts. The Monero team reports checking its chain and finding no use. The Zcash teams report no evidence of use. Zcash limits the damage with a turnstile: no more can leave a pool than entered it, so counterfeiting inside a pool would show only as the pool drains. The ordinary reading: these are disclosed, fixed bugs of a kind all software has, the list is whatever this pass happened to find, and Bitcoin has had two inflation bugs of its own. The difference this dossier draws is only that Bitcoin's were checkable by counting.
+</div>
+
+<p class="punch">Hiding amounts trades a ledger anyone can audit at a glance for one that can be audited only at its edges, and that trade has been tested at least five times.</p>
+
+<h2><span class="num">06</span>THE DEADLINE NOBODY SET</h2>
+
+<p>Bitcoin's signatures rest on a problem that a large quantum computer running <button class="term" data-d="Shor's algorithm is a method for a quantum computer to find the secret number behind a public key in a practical number of steps, something no ordinary computer can do. It breaks the elliptic-curve signatures that Bitcoin uses and the RSA encryption that much of the internet uses. It needs a machine far larger and more reliable than any built so far, and estimates of how large have been falling.">Shor's algorithm</button> could solve. The attack needs the public key. Most Bitcoin addresses show only a fingerprint of the key until the coins are spent, but the earliest type of output shows the key itself, and so does any address that has been spent from and then reused. A 2025 review relays a count of about 1.72 million coins in outputs of the earliest type and a security company's estimate of 6.26 million with exposed keys in all <button class="cite" data-c="chaincode2025">Milton ’25</button>; a 2026 proposal puts the exposed share above 34% <button class="cite" data-c="bip361">Lopp ’26</button>. None of these counts is peer-reviewed, and they differ in what they include.</p>
+
+<p>How large a machine? A widely used count from 2017 was 2,330 error-free <button class="term" data-d="A logical qubit is a quantum bit protected against errors by spreading it across many physical qubits and checking them constantly. Physical qubits are the actual devices on the chip and each makes an error about once in a thousand operations. An algorithm like Shor's needs logical qubits that can survive tens of millions of operations, which is why the physical count is hundreds of times the logical one.">logical qubits</button> <button class="cite" data-c="roetteler2017">Roetteler ’17</button>. A peer-reviewed study in 2022 translated that into hardware: about 317 million physical qubits to break a key within an hour, or about 13 million given a day <button class="cite" data-c="webber2022">Webber ’22</button>.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Source: a March 2026 preprint by researchers at Google, the Ethereum Foundation and universities; not peer-reviewed.</b> The authors state that Bitcoin's curve can be broken with at most 1,200 logical qubits and 90 million gate operations, on fewer than half a million physical qubits, in minutes, assuming hardware with an error rate of one in a thousand. They withheld the circuits and published a zero-knowledge proof, a proof that such circuits exist which reveals nothing else about them <button class="cite" data-c="babbush2026">Babbush ’26</button>. A second preprint by an independent author reports open circuits of its own with about 1.5% more logical qubits and somewhat fewer gates <button class="cite" data-c="schrottenloher2026">Schrottenloher ’26</button>. If the estimate is right, the physical requirement is about 26 times below the 2022 one-day figure and more than six hundred times below the one-hour figure, and the logical one about half the 2017 count. Both hardware estimates assume the same error rate; they differ in circuits and in how fast the break must be. The ordinary reading has equal standing: this is a paper estimate, one of its authors' employers builds quantum computers, and no machine close to it exists.
+</div>
+
+<p>The distance to such a machine is still large. A peer-reviewed demonstration of error correction, published in 2024, held one logical qubit in memory on 101 physical qubits with an error of 0.143% per correction cycle <button class="cite" data-c="willow2024">Google ’24</button>. Half a million is about five thousand times 101. And a run of 90 million operations at that error rate would expect something like 130,000 faults where it can afford about one. That comparison is crude, since a cycle is not a gate, and is here only for scale. The gap is closing: in October 2026 a quantum-computing company reported a memory with an error of 5 in a million per cycle, some 300 times better, which would cut the crude count to about 450 <button class="cite" data-c="qcr2026">Abdel-Kareem ’26</button>. That is the company's claim through a trade publication.</p>
+
+<figure class="living-figure" data-figure='{"type":"qc","kind":"ruler","stage":"#ffffff","h":400,"title":"Physical qubits: demonstrated, and estimated for the attack","axis":{"min":10,"max":1000000000,"label":"physical qubits (log scale)"},"points":[{"v":101,"name":"demonstrated memory","sub":"101 (2024)","color":"teal"},{"v":500000,"name":"2026 estimate","sub":"under 500,000","color":"coral"},{"v":13000000,"name":"2022, a day","sub":"13 million","color":"amber"},{"v":317000000,"name":"2022, an hour","sub":"317 million","color":"violet"}],"span":{"lo":101,"hi":500000,"label":"hardware gap: about 5,000 times"},"pair":{"lo":500000,"hi":317000000,"loLab":"2026 preprint","hiLab":"2022, one hour","label":"26 to 630 times below the 2022 figures"},"caption":"Physical qubits on one logarithmic axis. The demonstrated point is a single error-corrected memory qubit [CITE: Google Quantum AI, Nature 2024]. The 2022 estimates are peer-reviewed [CITE: Webber et al. 2022] for a break within a day and within an hour. The 2026 estimate is a company-affiliated preprint [REPORTED: Babbush et al. 2026] and assumes minutes. Both sets assume a physical error rate of one in a thousand; they differ in circuits and in target time, so the ratios show a trend, not a like-for-like comparison."}'>
+    <style class="lf-tier-style">.lf-svg text{font-size:13px}.lf-svg .lf-tick{font-size:11px}.lf-svg .lf-axis{font-size:13px}.lf-svg .lf-callout{font-size:15px}.lf-caption{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#586a6f;margin:10px 14px 0;max-width:78ch;}</style>
+    <svg data-poster="1" viewBox="0 0 800 400" width="100%" class="lf-svg" role="img" aria-label="Physical qubits: demonstrated, and estimated for the attack" style="background:#ffffff"><line x1="46" y1="230" x2="754" y2="230" stroke="#17262c" stroke-width="1.5"></line><line x1="46" y1="225" x2="46" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="46" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">10</text><line x1="134.5" y1="225" x2="134.5" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="134.5" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">100</text><line x1="223" y1="225" x2="223" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="223" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">1,000</text><line x1="311.5" y1="225" x2="311.5" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="311.5" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">10⁴</text><line x1="400" y1="225" x2="400" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="400" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">10⁵</text><line x1="488.5" y1="225" x2="488.5" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="488.5" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">10⁶</text><line x1="577" y1="225" x2="577" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="577" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">10⁷</text><line x1="665.5" y1="225" x2="665.5" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="665.5" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">10⁸</text><line x1="754" y1="225" x2="754" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="754" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">10⁹</text><text x="400" y="276" class="lf-axis" fill="#586a6f" text-anchor="middle">physical qubits (log scale)</text><line x1="134.88" y1="150" x2="134.88" y2="230" stroke="#0c8f86" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="134.88" cy="150" r="8" fill="#0c8f86" stroke="#ffffff" stroke-width="2"></circle><text x="134.88" y="118" class="lf-axis" fill="#0c8f86" text-anchor="middle" font-weight="600">demonstrated memory</text><text x="134.88" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">101 (2024)</text><line x1="461.86" y1="150" x2="461.86" y2="230" stroke="#cf5d36" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="461.86" cy="150" r="8" fill="#cf5d36" stroke="#ffffff" stroke-width="2"></circle><text x="461.86" y="118" class="lf-axis" fill="#cf5d36" text-anchor="middle" font-weight="600">2026 estimate</text><text x="461.86" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">under 500,000</text><line x1="587.08" y1="150" x2="587.08" y2="230" stroke="#bd861d" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="587.08" cy="150" r="8" fill="#bd861d" stroke="#ffffff" stroke-width="2"></circle><text x="587.08" y="118" class="lf-axis" fill="#bd861d" text-anchor="middle" font-weight="600">2022, a day</text><text x="587.08" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">13 million</text><line x1="709.84" y1="150" x2="709.84" y2="230" stroke="#6b4e9b" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="709.84" cy="150" r="8" fill="#6b4e9b" stroke="#ffffff" stroke-width="2"></circle><text x="709.84" y="118" class="lf-axis" fill="#6b4e9b" text-anchor="middle" font-weight="600">2022, an hour</text><text x="709.84" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">317 million</text><line x1="134.88" y1="60" x2="461.86" y2="60" stroke="#0c8f86" stroke-width="2"></line><line x1="134.88" y1="60" x2="134.88" y2="68" stroke="#0c8f86" stroke-width="2"></line><line x1="461.86" y1="60" x2="461.86" y2="68" stroke="#0c8f86" stroke-width="2"></line><text x="298.37" y="50" class="lf-callout" fill="#0c8f86" text-anchor="middle" font-weight="600">hardware gap: about 5,000 times</text><line x1="461.86" y1="330" x2="709.84" y2="330" stroke="#586a6f" stroke-width="2" stroke-dasharray="5 4"></line><circle cx="461.86" cy="330" r="7" fill="#ffffff" stroke="#586a6f" stroke-width="2"></circle><circle cx="709.84" cy="330" r="7" fill="#ffffff" stroke="#586a6f" stroke-width="2"></circle><text x="461.86" y="354" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">2026 preprint</text><text x="709.84" y="354" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">2022, one hour</text><text x="585.85" y="318" class="lf-axis" fill="#17262c" text-anchor="middle" font-weight="600">26 to 630 times below the 2022 figures</text></svg>
+    <figcaption class="lf-caption">Physical qubits on one logarithmic axis. The demonstrated point is a single error-corrected memory qubit [CITE: Google Quantum AI, Nature 2024]. The 2022 estimates are peer-reviewed [CITE: Webber et al. 2022] for a break within a day and within an hour. The 2026 estimate is a company-affiliated preprint [REPORTED: Babbush et al. 2026] and assumes minutes. Both sets assume a physical error rate of one in a thousand; they differ in circuits and in target time, so the ratios show a trend, not a like-for-like comparison.</figcaption></figure>
+
+<p>Mining is a smaller worry. A quantum computer speeds up the guessing only quadratically, and a peer-reviewed analysis concluded that specialised mining chips outrun any foreseeable quantum machine at that task <button class="cite" data-c="aggarwal2018">Aggarwal ’18</button>. Signatures are the exposure.</p>
+
+<p>Replacements exist and they are large. Bitcoin's current signature and key take 96 bytes together. The standardised lattice scheme takes 3,732, about 39 times as much <button class="cite" data-c="fips204">NIST FIPS 204 ’24</button>. The smallest standardised hash-based scheme takes 7,888, about 82 times <button class="cite" data-c="fips205">NIST FIPS 205 ’24</button>. A more compact lattice scheme, Falcon, takes 1,563, about 16 times, and its standard has not yet been published <button class="cite" data-c="chaincode2025">Milton ’25</button>. A prototype posted to the developers' mailing list in December 2026 measured what that does to a simple payment: 444 weight units today, 1,986 with Falcon, 4,156 with the lattice standard, 8,307 with the hash-based one <button class="cite" data-c="darky2026">Darky ’26</button>. The author describes it as unaudited and for test networks only. On those weights a full block holds about 9,000 simple payments today and about 2,000, 960 or 480 with the three replacements.</p>
+
+<figure class="living-figure" data-figure='{"type":"qc","kind":"ruler","stage":"#ffffff","h":400,"title":"Bytes for one signature plus its public key","axis":{"min":50,"max":20000,"label":"bytes for signature plus public key (log scale)"},"points":[{"v":96,"name":"Schnorr (today)","sub":"96","color":"teal"},{"v":1563,"name":"Falcon","sub":"1,563","color":"amber"},{"v":3732,"name":"ML-DSA","sub":"3,732","color":"coral"},{"v":7888,"name":"SLH-DSA","sub":"7,888","color":"violet"}],"span":{"lo":96,"hi":1563,"label":"smallest replacement: 16 times larger"},"pair":{"lo":96,"hi":7888,"loLab":"96","hiLab":"7,888","label":"smallest hash-based standard: 82 times larger"},"caption":"Signature plus public key, in bytes, on a logarithmic axis, at the smallest parameter set of each scheme. ML-DSA-44 and SLH-DSA-128s sizes are from the published standards [CITE: NIST FIPS 204 and FIPS 205, 2024]. Falcon-512 sizes are from its third-round submission as tabulated by Chaincode Labs [REPORTED]; its standard is not final and the encoding may change. Schnorr is Bitcoin’s current scheme: a 32-byte key and a 64-byte signature."}'>
+    <style class="lf-tier-style">.lf-svg text{font-size:13px}.lf-svg .lf-tick{font-size:11px}.lf-svg .lf-axis{font-size:13px}.lf-svg .lf-callout{font-size:15px}.lf-caption{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;color:#586a6f;margin:10px 14px 0;max-width:78ch;}</style>
+    <svg data-poster="1" viewBox="0 0 800 400" width="100%" class="lf-svg" role="img" aria-label="Bytes for one signature plus its public key" style="background:#ffffff"><line x1="46" y1="230" x2="754" y2="230" stroke="#17262c" stroke-width="1.5"></line><line x1="127.91" y1="225" x2="127.91" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="127.91" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">100</text><line x1="400" y1="225" x2="400" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="400" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">1,000</text><line x1="672.09" y1="225" x2="672.09" y2="235" stroke="#17262c" stroke-width="1.5"></line><text x="672.09" y="254" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">10⁴</text><text x="400" y="276" class="lf-axis" fill="#586a6f" text-anchor="middle">bytes for signature plus public key (log scale)</text><line x1="123.08" y1="150" x2="123.08" y2="230" stroke="#0c8f86" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="123.08" cy="150" r="8" fill="#0c8f86" stroke="#ffffff" stroke-width="2"></circle><text x="123.08" y="118" class="lf-axis" fill="#0c8f86" text-anchor="middle" font-weight="600">Schnorr (today)</text><text x="123.08" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">96</text><line x1="452.77" y1="150" x2="452.77" y2="230" stroke="#bd861d" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="452.77" cy="150" r="8" fill="#bd861d" stroke="#ffffff" stroke-width="2"></circle><text x="452.77" y="118" class="lf-axis" fill="#bd861d" text-anchor="middle" font-weight="600">Falcon</text><text x="452.77" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">1,563</text><line x1="555.62" y1="150" x2="555.62" y2="230" stroke="#cf5d36" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="555.62" cy="150" r="8" fill="#cf5d36" stroke="#ffffff" stroke-width="2"></circle><text x="555.62" y="118" class="lf-axis" fill="#cf5d36" text-anchor="middle" font-weight="600">ML-DSA</text><text x="555.62" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">3,732</text><line x1="644.06" y1="150" x2="644.06" y2="230" stroke="#6b4e9b" stroke-width="1.5" stroke-dasharray="3 3" opacity="0.6"></line><circle cx="644.06" cy="150" r="8" fill="#6b4e9b" stroke="#ffffff" stroke-width="2"></circle><text x="644.06" y="118" class="lf-axis" fill="#6b4e9b" text-anchor="middle" font-weight="600">SLH-DSA</text><text x="644.06" y="135" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">7,888</text><line x1="123.08" y1="60" x2="452.77" y2="60" stroke="#0c8f86" stroke-width="2"></line><line x1="123.08" y1="60" x2="123.08" y2="68" stroke="#0c8f86" stroke-width="2"></line><line x1="452.77" y1="60" x2="452.77" y2="68" stroke="#0c8f86" stroke-width="2"></line><text x="287.93" y="50" class="lf-callout" fill="#0c8f86" text-anchor="middle" font-weight="600">smallest replacement: 16 times larger</text><line x1="123.08" y1="330" x2="644.06" y2="330" stroke="#586a6f" stroke-width="2" stroke-dasharray="5 4"></line><circle cx="123.08" cy="330" r="7" fill="#ffffff" stroke="#586a6f" stroke-width="2"></circle><circle cx="644.06" cy="330" r="7" fill="#ffffff" stroke="#586a6f" stroke-width="2"></circle><text x="123.08" y="354" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">96</text><text x="644.06" y="354" class="lf-tick" fill="#586a6f" text-anchor="middle" font-family="ui-monospace,Menlo,Consolas,monospace">7,888</text><text x="383.57" y="318" class="lf-axis" fill="#17262c" text-anchor="middle" font-weight="600">smallest hash-based standard: 82 times larger</text></svg>
+    <figcaption class="lf-caption">Signature plus public key, in bytes, on a logarithmic axis, at the smallest parameter set of each scheme. ML-DSA-44 and SLH-DSA-128s sizes are from the published standards [CITE: NIST FIPS 204 and FIPS 205, 2024]. Falcon-512 sizes are from its third-round submission as tabulated by Chaincode Labs [REPORTED]; its standard is not final and the encoding may change. Schnorr is Bitcoin’s current scheme: a 32-byte key and a 64-byte signature.</figcaption></figure>
+
+<p>Bitcoin's own preparation is at the drafting stage. The proposal furthest along defines an output type that never shows a key before spending. By its own text it includes no quantum-safe signature and no activation plan, says a separate proposal may follow, and protects coins at rest but not during the minutes a payment waits to be confirmed <button class="cite" data-c="bip360">Beast ’26</button>. Meanwhile the United States standards agency has said the signature family Bitcoin uses will be deprecated in federal systems after 2030 and disallowed after 2035 <button class="cite" data-c="nist8547">Moody ’26</button>. That binds agencies, not Bitcoin. It is the nearest thing to a date that anyone with authority has named. Since then, nine Bitcoin developers have said, according to a press report, that post-quantum signatures are now their top priority, with proposals planned by the end of January 2027 <button class="cite" data-c="devs2026">Bitcoin Magazine ’26</button>. That is a statement of intent, not a rule.</p>
+
+<p>A design made with hindsight would do three things at the start: show no public key until spending, let signature schemes be replaced by version, and state in advance what happens to coins whose owners never move them. The third is the hard one. Of the roughly 1.72 million coins in the oldest outputs, some unknown share belongs to keys that are lost, and a working quantum computer would give those coins to whoever builds it. Deciding now whether to freeze them means changing what ownership meant for the oldest coins in the system. A rule for exactly this has been drafted: a 2026 proposal would first stop new payments to exposed outputs, about three years after it activated, and two years later stop them being spent except through a rescue procedure <button class="cite" data-c="bip361">Lopp ’26</button>. It depends on a signature scheme that has not yet been proposed, and it is a draft.</p>
+
+<p class="punch">The cryptography can be replaced; the rule for coins that will never move has to be agreed, and no agreed way of doing that exists yet.</p>
+
+<h2><span class="num">07</span>WHO DECIDES</h2>
+
+<p>Two of the last five sections ended at the same place: a fix is known in outline, and adopting it needs a decision. The other three ended on trades that someone would also have to choose. Bitcoin has no formal procedure for either. Rule changes happen when developers write them, miners signal, and enough of the economy runs the software. That is how Taproot was adopted, and in 2017 a threat by users to reject unsignalling blocks was part of how the previous change got through. The same device failed in August 2026 with almost no support behind it. Since Taproot the record is the one in section 01.</p>
+
+<p>The stalled package of fixes shows what is at stake in small. It closes a way to manipulate the difficulty clock, bans a transaction size that makes proofs to lightweight wallets ambiguous, and caps a kind of expensive signature check so that the slowest possible block validates forty times faster, by its authors' estimate <button class="cite" data-c="bip54">Poinsot ’25</button>. A further defect cannot be fixed gently at all: block timestamps are 32-bit counts of seconds from 1970, which run out about 136 years later, in 2106, and a December 2025 proposal to widen the field was framed as a hard fork, a change old software would reject; the thread reached no agreement <button class="cite" data-c="ts2106">Haim ’25</button>. A new chain would simply use a wider number.</p>
+
+<p>Other chains chose to have a procedure. Ethereum's own timeline lists about twenty upgrades and forks between July 2015 and December 2025, some of them minor, roughly two a year, coordinated by its developers <button class="cite" data-c="ethforks">ethereum.org forks ’25</button>. One of them, in 2022, replaced the consensus engine of a running chain seven years after launch, the largest late change on record. The same timeline contains the cost. In July 2016 a fork reversed an exploit that had drained more than 3.6 million ether from a contract, undoing an outcome the code had allowed, and the chain split over it. A system that can change its rules quickly has people who can change them.</p>
+
+<p>The other formal option is to let coins vote. In Bitcoin today that would give a few custodians a large bloc.</p>
+
+<div class="reported">
+<span class="tag">REPORTED</span><b>Sources: a press report relaying a fund manager's statement, and a public aggregator of disclosed holdings.</b> One company, Coinbase, is reported to be custodian for nine of the eleven United States spot bitcoin funds <button class="cite" data-c="bitwise2026">Crypto Briefing ’26</button>. An aggregator of disclosed holdings listed about 4.05 million coins held by funds and exchanges, companies, governments and others on 11 December 2026, which is 19.3% of the 21 million cap; a single company, Strategy, held 853,000, or 4.1% <button class="cite" data-c="treasuries2026">BitcoinTreasuries ’26</button>. These are self-reported and aggregated figures with no audit behind them; the tally mixes coins held in custody for others with coins that companies and governments hold for themselves, and the press report names no source at the fund manager. The ordinary reading: custodians hold coins for millions of customers and have not, so far, tried to use them to steer the protocol.
+</div>
+
+<p>Custody concentrates because holding keys is hard. In a peer-reviewed survey of 990 users in 2016, about 22% reported having lost coins to their own mistakes or to security breaches <button class="cite" data-c="krombholz2016">Krombholz ’16</button>. Estimates of the coins lost for good run from about 1.6 million <button class="cite" data-c="river2025">CryptoSlate ’25</button> to 3.8 million <button class="cite" data-c="fortune2017">Roberts ’17</button>. Both come through press reports, and both infer loss from coins that have not moved, which cannot tell a lost key from a patient owner.</p>
+
+<p class="punch">Bitcoin's defects are mostly known. What it may lack is an agreed way to say yes.</p>
+
+<h2><span class="num">08</span>THE CONJECTURE, AND HOW IT COULD FAIL</h2>
+
+<p>Set the candidates side by side. Larger blocks: the room existed, the demand does not seem to, and the fee problem gets worse. A friendlier mining algorithm: tried on one small chain, which was disrupted by a campaign that did not pay. A permanent subsidy: a floor, not a defence, on the one chain where it has been tested. Proof of stake: an energy saving of more than 99.8%, bought with a new trust assumption. Hidden amounts: closed markets for the chain that hides by default, and at least five flaws that could not be seen from outside. Formal governance: faster fixes and a precedent for reversal. Each of these carried a cost. Whether the cost outweighed the gain is this dossier's judgement, with no common unit behind it (ledger claim <span class="mono">T2</span>); on energy alone, proof of stake plainly came out ahead.</p>
+
+<p>What is left after the trades is short. There are repairs that are written and waiting, the cleanup fixes. And there are three decisions that are cheap for a new chain and that Bitcoin has not so far taken.</p>
+
+<div class="openclaim">
+<span class="tag">OPEN-UNVERIFIED</span><b>The retrofit conjecture (ledger claim <span class="mono">T1</span>).</b> It has two parts. <b>The judgement:</b> we conjecture that what a better Bitcoin most needs is three decisions settled at the start: <b>(1)</b> how those who secure the chain are paid once issuance is negligible; <b>(2)</b> how a broken signature scheme is replaced, including what becomes of coins that never move; <b>(3)</b> by what procedure the rules change. That part is an opinion about design and no observation can refute it. <b>The prediction:</b> we conjecture that Bitcoin will have settled none of the three by 31 December 2035, the date after which the United States standards agency disallows Bitcoin's signature family. The prediction fails if by that date Bitcoin has activated a quantum-safe signature scheme together with a rule for exposed dormant coins, or a change in how miners are funded, or a written activation procedure that a later change then follows. It rests on reported figures and is conditional on them. <b>The first person to confirm or refute it gets named credit in the next version.</b>
+</div>
+
+<p>The conjecture has a rival, and the rival is at least as well supported. Call it the rigidity view: Bitcoin's refusal to change is what makes its promises believable. A supply cap that could be amended by a procedure would be worth less than one that cannot. On this view the five quiet years are the system working, and the two forced changes point the same way: in 2017 a threat by users was followed by activation, and in 2026 the same device, with under 3% of blocks behind it, split off and stalled. On this reading the system told them apart. On this view, too, Ethereum's record is a warning, not a model: a chain that can replace its engine and reverse an exploit has the discretion a store of value should not have. A chain with a tidy amendment rule would be a worse money however good its engineering.</p>
+
+<p>The two views predict the same history so far, and no observation yet favours the conjecture over its rival. They part on what happens when a change becomes necessary and not merely desirable. The nearest such test is the one in section 06, and there the rigidity view has evidence of its own: a draft rule for dormant coins exists, and the proposal for hidden keys says a signature proposal may follow.</p>
+
+<p>There is also evidence against the idea that these decisions can only be made at the start. Ethereum's 2022 switch shows that a running chain can change something as basic as its engine, so the claim cannot be a law about chains. It can only be a claim about Bitcoin, and then it is close to the rigidity view with the sign reversed. Chains also exist that made one of these choices at the start: by their own accounts Tezos amends its rules by an on-chain vote and the Quantum Resistant Ledger has used hash-based signatures since 2018. This chapter has not examined how they fared, so it cannot say whether settling the question early helped them.</p>
+
+<p>And there is a good deal the conjecture does not explain. It does not explain why these defects have not cost Bitcoin its standing, if they have not; this chapter did not measure that. It does not explain why chains that already made some of these choices have not displaced it. It says nothing about network effects, liquidity or regulation, which may matter more than design. And its premises lean on reported figures: if the fee share recovers, or the quantum estimates prove optimistic, the first two of its three parts lose much of their force.</p>
+
+<p class="punch">The better Bitcoin may be Bitcoin with three decisions made on the first day. That is a conjecture, and its rival fits the same facts.</p>
+
+<h2><span class="num">09</span>EXPLORATORY: ONE RULE FOR TWO PROBLEMS</h2>
+
+<div class="openclaim">
+<span class="tag">EXPLORATORY-CONJECTURE</span><b>A walled speculation. It asserts no truth value, and nothing else in this dossier depends on it.</b> <b>Premise.</b> Suppose a chain had this rule from its first block: a coin that has not been moved or re-signed for a long fixed period, say twenty years, lapses and is paid out gradually to those who secure the chain. <b>What it would do.</b> It would answer two of the three open decisions with one mechanism. Dormant coins could never become a prize for a quantum computer, because exposed keys would have a known expiry. And security would have an income that does not depend on issuance or on congestion, drawn from coins that are, with rising probability, already lost. A developer argued in 2022 that with a constant loss rate, a fixed perpetual issuance leads to a stable supply and not an ever-growing one <button class="cite" data-c="todd2022">Todd ’22</button>; this rule is the mirror image, recycling the lost coins and holding the cap. <b>Predicted signature.</b> On such a chain the payout to those who secure it would track the loss rate of coins two decades earlier, and would be visible on-chain as a steady stream unrelated to fees. If no such stream appeared, because owners reliably refreshed their coins, the rule would raise nothing and the idea would fail by its own measure. <b>Cost.</b> It breaks the property many holders value most: that a coin left alone is safe forever. It forces every owner to act at least once per period, which is a burden on exactly the careful, long-term holders the system attracts, and a hazard for heirs. It needs the loss rate to be meaningful, and every estimate of that rate is an inference from dormancy. It cannot be added to Bitcoin without confiscating coins under rules their owners never accepted.
+</div>
+
+<h2><span class="num">10</span>WHAT WOULD SETTLE IT</h2>
+
+<p>Three dated tests bear on the conjecture. Each is a proposal drafted by an AI system. None is the author's forecast until he adopts it. Each is written so that anyone running a full node can resolve it from the chain and the software, without relying on what an organisation chooses to announce.</p>
+
+<div class="forecast">
+<span class="tag">FORECAST</span><b>F1 (proposed; drafted by AI, not yet adopted by the author): about 30%.</b> On 31 December 2028, the then-current release of Bitcoin Core, with default settings, enforces on mainnet at least one consensus rule that it did not enforce on 11 December 2026. The reasoning: no consensus-rule change has activated in five years, the cleanup package has no activation parameters, and of the two activation attempts this pass found in 2026, one drew about 2.5% of blocks and the other has a window open until March 2027 with no signalling reported in the thread that announced it. <b>Signpost:</b> resolves on 31 December 2028 by reading that release's consensus rules; false if there is no such rule.
+</div>
+
+<div class="forecast">
+<span class="tag">FORECAST</span><b>F2 (proposed; drafted by AI, not yet adopted by the author): about 15%.</b> On 31 December 2030, a transaction authorised only by an ML-DSA, SLH-DSA or Falcon signature, or by another hash-based or lattice-based signature scheme defined in an activated proposal, is valid under Bitcoin Core's default consensus rules on mainnet. An output type that only hides the public key does not count. The reasoning: the proposal furthest along contains no signature scheme and no activation plan, the 2030 deprecation date applies to federal systems only, and the record in F1 applies here too. <b>Signpost:</b> resolves on 31 December 2030 by reading that release's consensus rules; false if no such transaction is valid.
+</div>
+
+<div class="forecast">
+<span class="tag">FORECAST</span><b>F3 (proposed; drafted by AI, not yet adopted by the author): about 20%.</b> Over the blocks timestamped in calendar year 2029, fees are 5% or more of all miner revenue, computed as total fees divided by total subsidy plus fees. The reasoning: the share was 0.67% over the ninety days to 4 October 2026, the 2028 halving roughly doubles it at constant fees, and it has passed 5% only in bursts. <b>Signpost:</b> resolves in January 2030 from block data, which any full node can sum; false if the share is below 5%.
+</div>
+
+<p>None of the three settles the conjecture alone. F1 can come true on the cleanup fixes, which touch none of the three decisions; that would show Bitcoin can still change and would weaken the prediction without refuting it. F2 coming true together with a rule for dormant coins would refute it, by the condition in section 08. F3 coming true would mean the bill in section 02 is being paid, and the first part of the conjecture would lose its force.</p>
+
+<p>Until then the fair summary is this. Most of what people would change about Bitcoin has been tried by someone, and the trials are informative: they turn a wish list into a price list. What this chapter did not find is the combination that hindsight points to, a chain as plain as Bitcoin that settled its funding, its cryptographic succession and its amendment rule before it had anything to lose. Whether one exists among the chains it did not examine is an open question.</p>
+
+<p class="punch">This chapter did not find the boring one.</p>
 
 <div class="publish-cta">
   <div class="pc-text">
@@ -506,16 +679,318 @@ label. Close on the line you want to leave the reader with.</p>
 </div>
 
 <footer>
-  <b>About this edition:</b> this page is the complete survey in self-explaining form — the avenue <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. This live edition is the paper. The <a href="dossier.html">audit trail</a> carries the citation audit and the receipts.
-  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: @@AI-USE NOTE@@ and state your actual review basis · every verification label is true</span>
+  <b>About this edition:</b> this page is Chapter 1 of the dossier in self-explaining form — the claim <a href="#landscape">landscape</a> and the consistency console up top, the narrative below. The console recomputes the arithmetic of both chapters; it checks the sums, not the inputs. <a href="chapter-2.html">Chapter 2</a>, a better Bitcoin for today, is on its own page; all chapters are listed <a href="lineage.html">here</a>. Chapters are living pages: they stay open to amendment and carry no DOI. The <a href="dossier.html">audit trail</a> carries the citation audit, the hostile-referee findings and the method. Nothing here is investment advice.
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) in a single session on 11 and 12 December 2026; sources were read by automated page readers, several only as abstracts, press relays or stored copies · review basis: none yet — the author has not reviewed this draft, and no human has checked any claim · every verification label is true</span>
 </footer>
+<script src="figures/figures.js"></script>
+<script src="figures/qcwall.js"></script>
 
 </div>
 
 <!-- cite fields. who: "Author et al. (Year)". what: 1-2 sentence plain-language summary of what it showed + why it matters. src: "Journal Vol, Page (Year), DOI/arXiv". Re-state fresh per chapter; never back-reference. -->
 <script type="application/json" id="cites-data">
-{ "ref1": { "who": "@@CITE-WHO@@", "what": "@@CITE-WHAT@@", "src": "@@CITE-SRC@@" },
-  "ref2": { "who": "@@CITE-WHO@@", "what": "@@CITE-WHAT@@", "src": "@@CITE-SRC@@" } }
+{
+ "atack2026": {
+  "who": "Atack, Murch, Towns, Provoost, Tonoski and others (bitcoindev mailing list, 2026)",
+  "what": "The thread in which Bitcoin's proposal editors discussed closing BIP 110. One editor (Murch) reports that just under 2.5% of blocks signalled for it, that its chain found two blocks while the main chain grew by 134 after the split of 8 August 2026, and that the only miner on it had stopped. One participant objected to closing and another asked to wait several weeks.",
+  "src": "“BIP 110: update status to closed”, bitcoindev mailing list, 9–10 Aug 2026, https://groups.google.com/g/bitcoindev/c/b_aV3JUtUqg"
+ },
+ "bip110": {
+  "who": "Ohm (2025)",
+  "what": "The text of BIP 110, a one-year soft fork limiting data-carrying transaction fields, with a 55% signalling threshold (1,109 of 2,016 blocks) and mandatory signalling from block 961,632. Its changelog records it as Closed on 9 August 2026 after a chain split with stalled mining.",
+  "src": "BIP 110, “Reduced Data Temporary Softfork”, assigned 3 Dec 2025, status Closed, https://bips.dev/110/"
+ },
+ "bip341": {
+  "who": "Wuille, Nick and Towns (2020)",
+  "what": "The Taproot specification. Its deployment section sets a 90% signalling threshold and a minimum activation height of block 709,632, which the chain reached on 14 November 2021. It is the most recent consensus change to activate on Bitcoin.",
+  "src": "BIP 341, “Taproot: SegWit version 1 spending rules”, 2020, https://bips.dev/341/"
+ },
+ "bip54": {
+  "who": "Poinsot and Corallo (2025)",
+  "what": "The Consensus Cleanup proposal: a fix for the timewarp weakness in difficulty adjustment, a limit of 2,500 signature operations per transaction that the authors say cuts worst-case block validation time by a factor of 40, a ban on 64-byte transactions, and a coinbase rule. Status Complete; no activation parameters are specified.",
+  "src": "BIP 54, “Consensus Cleanup”, assigned 11 Apr 2025, v1.0.0 22 May 2026, https://bips.dev/54"
+ },
+ "bip141": {
+  "who": "Lombrozo, Lau and Wuille (2015)",
+  "what": "The Segregated Witness consensus specification. It defines block weight and caps it at 4,000,000 weight units, with witness bytes counted once and other bytes four times. This is the rule that sets Bitcoin's base-layer capacity.",
+  "src": "BIP 141, “Segregated Witness (Consensus layer)”, 2015, https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki"
+ },
+ "mempool2026": {
+  "who": "mempool.space (public block explorer, read December 2026)",
+  "what": "Public chain data read by an automated reader on 11 December 2026. Over blocks 975,334 to 979,653 miners received 13,611.43 BTC, of which 111.43 BTC were fees. Over the preceding month, of 4,243 blocks, Foundry USA found 1,024, AntPool 910 and F2Pool 705. Not a peer-reviewed source; anyone running a node can recompute it.",
+  "src": "mempool.space API, mining/reward-stats/4320 and mining/pools/1m, stored copies dated 11 Dec 2026, https://mempool.space/api/v1/mining/reward-stats/4320"
+ },
+ "ccaf2026": {
+  "who": "Wu, Neumueller and Wang (Cambridge Centre for Alternative Finance, 2026)",
+  "what": "An institute report on how Bitcoin's security is paid for. It restates the subsidy schedule, measures fees at 0.67% of miner revenue over the 90 days to 4 October 2026, finds fees exceeded the subsidy for 104 consecutive blocks after the April 2024 halving with none of the predicted instabilities, and notes that Monero's permanent subsidy did not prevent a 2025 majority-hashrate episode. Not journal-reviewed.",
+  "src": "“Funding Bitcoin’s Future: Paying for Security as the Block Subsidy Fades”, CCAF and Fii, Oct 2026, https://www.jbs.cam.ac.uk/wp-content/uploads/2026/10/ccaf-2026-funding-bitcoins-future.pdf"
+ },
+ "carlsten2016": {
+  "who": "Carlsten, Kalodner, Weinberg and Narayanan (2016)",
+  "what": "A model and simulation of Bitcoin mining when blocks are worth only their fees. Block value then varies over time, and strategies such as forking a high-fee block become profitable for miners. The authors recommend retaining a permanent block reward.",
+  "src": "“On the Instability of Bitcoin Without the Block Reward”, ACM CCS 2016, 154–167, doi:10.1145/2976749.2978408"
+ },
+ "budish2025": {
+  "who": "Budish (2025)",
+  "what": "An economic model of proof-of-work security. Because miners are paid a recurring flow while an attacker gains a one-off prize, the flow must be large relative to the prize, so the cost of security scales with the value that could be attacked.",
+  "src": "“Trust at Scale: The Economic Limits of Cryptocurrencies and Blockchains”, Quarterly Journal of Economics 140(1), 1–62 (2025), doi:10.1093/qje/qjae033"
+ },
+ "leekim2026": {
+  "who": "Lee and Kim (2026)",
+  "what": "A reconstruction from chain and network data of the Qubic pool's 2025 selfish-mining campaign against Monero. In six-hour windows the pool's share approached or briefly exceeded half; daily and weekly averages never did. It gained no reward advantage over honest mining, while orphaned blocks and multi-block reorganisations became more frequent. The paper does not discuss Monero's subsidy.",
+  "src": "“Inside Qubic’s Selfish Mining Campaign on Monero: Evidence, Tactics, and Limits”, Advances in Financial Technologies (AFT) 2026, doi:10.4230/LIPIcs.AFT.2026.28, arXiv:2512.01437"
+ },
+ "croman2016": {
+  "who": "Croman, Decker, Eyal, Gencer, Juels, Kosba, Miller, Saxena, Shi, Sirer, Song and Wattenhofer (2016)",
+  "what": "A measurement study of the Bitcoin network as it was in 2015. With ten-minute blocks, about 4 MB was the largest block most nodes could keep up with, and the authors argue that larger gains need protocol redesign instead of parameter changes.",
+  "src": "“On Scaling Decentralized Blockchains (A Position Paper)”, Financial Cryptography workshops 2016, doi:10.1007/978-3-662-53357-4_8"
+ },
+ "gervais2016": {
+  "who": "Gervais, Karame, Wüst, Glykantzis, Ritzdorf and Capkun (2016)",
+  "what": "A quantitative framework relating block size and block interval to the security of proof-of-work chains. With efficient block propagation, considerably faster or larger blocks than Bitcoin's cost little security.",
+  "src": "“On the Security and Performance of Proof of Work Blockchains”, ACM CCS 2016, IACR ePrint 2016/555"
+ },
+ "kwon2019": {
+  "who": "Kwon, Kim, Shin and Kim (2019)",
+  "what": "A game-theoretic model of two chains that share one mining algorithm, applied to Bitcoin and Bitcoin Cash. Miners move between the chains as difficulty changes, and in equilibrium the lower-valued chain can be left with only a loyal group of miners.",
+  "src": "“Bitcoin vs. Bitcoin Cash: Coexistence or Downfall of Bitcoin Cash?”, IEEE Symposium on Security and Privacy 2019, arXiv:1902.11064"
+ },
+ "mempoolln2026": {
+  "who": "mempool.space (Lightning statistics, read 2026)",
+  "what": "A public series of Lightning Network capacity in announced channels. It shows 5,851.5 BTC on 28 December 2025, the peak of the series, and 3,754 BTC on 30 August 2026, where the stored series ends. Unannounced channels are not counted.",
+  "src": "mempool.space API, lightning/statistics/3y, stored copy with series ending 30 Aug 2026, https://mempool.space/api/v1/lightning/statistics/3y"
+ },
+ "liquid2026": {
+  "who": "Blockstream (2026)",
+  "what": "The operator's own assessment of the 6 September 2026 Liquid incident. A flaw in the range-proof verification cache of the Elements software allowed about 4,000 unbacked L-BTC to be created and about 4,000 BTC to be pegged out; the reserve fell from about 4,205 to about 197 BTC; 3,400 BTC were returned and about 602 remained outstanding. It states that no key was stolen and that the federation member involved had kept its peg-out key online, contrary to the federation's charter.",
+  "src": "“Liquid Network security incident assessment”, Blockstream blog 23 Sep 2026 and Liquid blog 25 Sep 2026, https://blog.liquid.net/liquid-network-security-incident-assessment/"
+ },
+ "bitvm2": {
+  "who": "Linus, Aumayr, Avarikioti, Maffei, Pelosi, Thyfronitis Litos, Stefo, Tse and Zamyatin (2026)",
+  "what": "A bridge design in which Bitcoin itself can adjudicate a dispute about an off-chain computation. It lowers the trust needed at setup from an honest majority of operators to one honest participant, and lets anyone challenge a false claim.",
+  "src": "“Bridging Bitcoin to Second Layers via BitVM2”, USENIX Security 2026, 969–988, IACR ePrint 2025/1158"
+ },
+ "ccafmining2025": {
+  "who": "Neumueller, Pieters, Mohaddes, Rousseau and Zhang (Cambridge Centre for Alternative Finance, 2025)",
+  "what": "A survey of 49 mining firms covering about 48% of the network's computing power. It estimates Bitcoin's electricity use at 138 TWh a year, about 0.5% of world consumption, and finds Bitmain made 82% of the hardware in use among respondents. An institute report, not journal-reviewed.",
+  "src": "“Cambridge Digital Mining Industry Report: Global Operations, Sentiment, and Energy Use”, CCAF, Apr 2025, https://www.jbs.cam.ac.uk/wp-content/uploads/2025/04/2025-04-cambridge-digital-mining-industry-report.pdf"
+ },
+ "digiconomist2026": {
+  "who": "de Vries (Digiconomist index, read December 2026)",
+  "what": "A running estimate of Bitcoin's electricity use built from miner revenue instead of a hardware survey. The page read on 10 December 2026 showed 148 TWh a year. A single-author index, not peer-reviewed.",
+  "src": "Bitcoin Energy Consumption Index, Digiconomist, page dated 10 Dec 2026, https://digiconomist.net/bitcoin-energy-consumption"
+ },
+ "devries2023": {
+  "who": "de Vries (2023)",
+  "what": "A peer-reviewed estimate of Ethereum's power demand before and after its September 2022 switch to proof of stake. Demand fell from about 2.44 GW (range 0.42 to 8.88 GW) to between 36 and 675 kW; across those ranges the reduction is 99.84% to 99.9996%.",
+  "src": "“Cryptocurrencies on the road to sustainability: Ethereum paving the way for Bitcoin”, Patterns 4(1), 100633 (2023), doi:10.1016/j.patter.2022.100633"
+ },
+ "ccafeth2026": {
+  "who": "Cambridge Centre for Alternative Finance (July 2026)",
+  "what": "A measurement of Ethereum's footprint after the switch to proof of stake, using wall-plug readings of node hardware. It reports about 105 W per node across about 8,522 nodes, about 7.87 GWh a year, more than 99.9% below the level before the switch. Read here through Cambridge's own press note.",
+  "src": "“Ethereum After the Merge – A Change in Power”, CCAF, press note of 10 Jul 2026, https://www.jbs.cam.ac.uk/2026/new-report-maps-ethereums-climate-footprint-with-new-precision/"
+ },
+ "wahrstatter2024": {
+  "who": "Wahrstätter, Ernstberger, Yaish, Zhou, Qin, Tsuchiya, Steinhorst, Svetinovic, Christin, Barczentewicz and Gervais (2024)",
+  "what": "A measurement of transaction filtering on Ethereum after the switch to proof of stake. Transactions involving sanctioned Tornado Cash addresses waited 29.3 seconds for inclusion in November 2022, against 8.7 seconds for other transactions; they were delayed, not permanently excluded. The paper attributes the filtering to particular block builders, relays and validators, and records that a large mining pool also reduced such transactions before the switch.",
+  "src": "“Blockchain Censorship”, The Web Conference (WWW) 2024, doi:10.1145/3589334.3645431"
+ },
+ "ethws2026": {
+  "who": "ethereum.org (developer documentation, 2026)",
+  "what": "The Ethereum project's own explanation of weak subjectivity. New nodes and nodes returning after a long absence need a recent checkpoint from a trusted source, because validators who have withdrawn could sign an alternative old history.",
+  "src": "“Weak subjectivity”, ethereum.org developer docs, page updated 26 Feb 2026, https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/weak-subjectivity/"
+ },
+ "bitquery2020": {
+  "who": "Studnev (Bitquery, 2020)",
+  "what": "A blockchain-analytics firm's reconstruction of the majority attack on Ethereum Classic of 31 July to 1 August 2020. It attributes 807,260 ETC (about 5.6 million dollars) of double-spending to an attacker who rented mining power for about 17.5 BTC (about 192,000 dollars). A company analysis, not peer-reviewed.",
+  "src": "“Attacker Stole 807K ETC in Ethereum Classic 51% Attack”, Bitquery blog, Aug 2020, https://bitquery.io/blog/attacker-stole-807k-etc-in-ethereum-classic-51-attack"
+ },
+ "meiklejohn2013": {
+  "who": "Meiklejohn, Pomarole, Jordan, Levchenko, McCoy, Voelker and Savage (2013)",
+  "what": "The founding study of Bitcoin tracing. The authors made 344 of their own transactions with services, then grouped addresses by owner using spending patterns and named the groups, showing that exchanges are where identities attach.",
+  "src": "“A Fistful of Bitcoins: Characterizing Payments Among Men with No Names”, ACM Internet Measurement Conference 2013, doi:10.1145/2504730.2504747"
+ },
+ "kappos2022": {
+  "who": "Kappos, Yousaf, Stütz, Rollet, Haslhofer and Meiklejohn (2022)",
+  "what": "A method for following chains of Bitcoin payments, tested against ground truth supplied by a tracing company. Its refined change-identification heuristic had a false-discovery rate of 0.02%, against 12.7% for the best earlier heuristic and 51.64% for the 2013 one, on a test set of 120 clusters.",
+  "src": "“How to Peel a Million: Validating and Expanding Bitcoin Clusters”, USENIX Security 2022, 2207–2223"
+ },
+ "moser2018": {
+  "who": "Möser, Soska, Heilman, Lee, Heffan, Srivastava, Hogan, Hennessey, Miller, Narayanan and Christin (2018)",
+  "what": "An empirical study of early Monero. About 62% of transaction inputs that used decoys could be traced by a process of elimination, and guessing the newest decoy was right about 80% of the time. The weaknesses mainly affect early transactions and prompted protocol changes.",
+  "src": "“An Empirical Analysis of Traceability in the Monero Blockchain”, Proceedings on Privacy Enhancing Technologies 2018(3), 143–163, doi:10.1515/popets-2018-0025"
+ },
+ "binance2024": {
+  "who": "Binance (2024)",
+  "what": "The exchange's own notice, dated 6 February 2024, that it would stop trading Monero and several other tokens on 20 February 2024.",
+  "src": "Binance delisting announcement, 6 Feb 2024, https://www.binance.com/en/support/articles/f73b083ba6834771b07dbe5319917ae5"
+ },
+ "kraken2024": {
+  "who": "Kraken (2024)",
+  "what": "The exchange's own support notice that it would halt Monero trading and deposits for clients in the European Economic Area on 31 October 2024, giving regulatory changes as the reason.",
+  "src": "Kraken support notice on Monero in Europe, 2024, https://support.kraken.com/articles/support-for-monero-xmr-in-europe"
+ },
+ "overflow2010": {
+  "who": "Bitcoin Wiki (value overflow incident of 2010)",
+  "what": "The community record of 15 August 2010, when block 74,638 contained a transaction creating about 184.467 billion bitcoin through an arithmetic overflow. A patched client was released within hours and the corrected chain overtook the bad one. Catalogued as CVE-2010-5139.",
+  "src": "“Value overflow incident”, Bitcoin Wiki, https://en.bitcoin.it/wiki/Value_overflow_incident"
+ },
+ "core2018": {
+  "who": "Bitcoin Core project (2018)",
+  "what": "The developers' full disclosure of CVE-2018-17144. A bug in versions 0.15.0 to 0.16.2 could have let a miner create coins by spending the same input twice in one block. It was reported on 17 September 2018, fixed the next day, and the project knew of no exploitation.",
+  "src": "“CVE-2018-17144 Full Disclosure”, bitcoincore.org, 20 Sep 2018, https://bitcoincore.org/en/2018/09/20/notice/"
+ },
+ "monero2017": {
+  "who": "Monero project (2017)",
+  "what": "The developers' disclosure of a flaw in CryptoNote-based currencies that would have allowed unlimited coins to be created without detection by anyone unaware of the flaw. Found on 19 February 2017, patched within days, disclosed on 17 May 2017; the team reports its chain was checked and found unaffected.",
+  "src": "“Disclosure of a Major Bug in CryptoNote Based Currencies”, getmonero.org, 17 May 2017, https://www.getmonero.org/2017/05/17/disclosure-of-a-major-bug-in-cryptonote-based-currencies.html"
+ },
+ "zcash2019": {
+  "who": "Electric Coin Company (2019)",
+  "what": "The Zcash developers' disclosure of a counterfeiting vulnerability in the original shielded pool, found by a staff cryptographer on 1 March 2018 and removed by the Sapling upgrade of 28 October 2018. The company states it believes the flaw was not exploited.",
+  "src": "“Zcash Counterfeiting Vulnerability Successfully Remediated”, Electric Coin Co., 5 Feb 2019, https://zodl.com/zcash-counterfeiting-vulnerability-successfully-remediated"
+ },
+ "galaxy2026": {
+  "who": "Tcheyan (Galaxy Research, 2026)",
+  "what": "A research note on Zcash's Ironwood upgrade. It reports that a researcher found a soundness flaw in the Orchard pool's proof circuit on 29 May, present since Orchard opened in May 2022, which could in theory have allowed undetectable counterfeit coins; that Orchard was sealed and a new pool opened; and that supply can only be checked as Orchard empties. A digital-asset firm's note, not peer-reviewed.",
+  "src": "Galaxy Research note on the Zcash Ironwood upgrade, 31 Jul 2026, https://www.galaxy.com/insights/research/zcash-ironwood-upgrade"
+ },
+ "burkett2026": {
+  "who": "Burkett (Litecoin project, 2026)",
+  "what": "The lead developer's postmortem of two incidents in Litecoin's optional privacy layer. In March 2026 a validation gap was used to withdraw 85,034.47 LTC that had no backing; the actor returned the coins less an 850 LTC bounty. In April 2026 a second fault produced a 13-block invalid chain that was reorganised away.",
+  "src": "“Litecoin MWEB Security Incident Postmortem”, litecoin.com, 28 Apr 2026, https://litecoin.com/news/litecoin-mweb-security-incident-postmortem"
+ },
+ "chaincode2025": {
+  "who": "Milton and Shikhelman (Chaincode Labs, 2025)",
+  "what": "A review of Bitcoin's exposure to quantum computers. It relays a 2023 count of about 1.72 million BTC in pay-to-public-key outputs and a security company's estimate of 6.26 million BTC with exposed keys, and tabulates signature sizes including Falcon-512 (897-byte key, 666-byte signature). A developer organisation's report, not peer-reviewed.",
+  "src": "“Bitcoin and Quantum Computing: Current Status and Future Directions”, Chaincode Labs, May 2025, https://chaincode.com/bitcoin-post-quantum.pdf"
+ },
+ "bip361": {
+  "who": "Lopp, Papathanasiou, Smith, Ross, Vaile and Dallaire-Demers (2026)",
+  "what": "A draft proposal to retire Bitcoin's current signatures in two phases: about three years after activation, no new payments to quantum-vulnerable outputs; two years after that, no spending from them except through a rescue protocol. It requires a post-quantum signature proposal that is not yet named. It states that on 1 March 2026 over 34% of all bitcoin had a revealed public key.",
+  "src": "BIP 361, “Post Quantum Migration and Legacy Signature Sunset” (draft, informational), https://raw.githubusercontent.com/bitcoin/bips/master/bip-0361.mediawiki"
+ },
+ "roetteler2017": {
+  "who": "Roetteler, Naehrig, Svore and Lauter (2017)",
+  "what": "The first detailed count of the quantum resources needed to solve the elliptic-curve discrete logarithm problem. For a 256-bit curve the formula gives 2,330 error-free logical qubits.",
+  "src": "“Quantum resource estimates for computing elliptic curve discrete logarithms”, ASIACRYPT 2017, arXiv:1706.06752"
+ },
+ "webber2022": {
+  "who": "Webber, Elfving, Weidt and Hensinger (2022)",
+  "what": "A peer-reviewed translation of the logical requirement into hardware. Breaking a 256-bit elliptic-curve key within one hour would need about 317 million physical qubits, and within a day about 13 million, under stated assumptions about error rates and cycle times.",
+  "src": "“The impact of hardware specifications on reaching quantum advantage in the fault tolerant regime”, AVS Quantum Science 4, 013801 (2022), doi:10.1116/5.0073075"
+ },
+ "babbush2026": {
+  "who": "Babbush, Zalcman, Gidney, Broughton, Khattar, Neven, Bergamaschi, Drake and Boneh (2026)",
+  "what": "A preprint stating that the discrete logarithm on Bitcoin's curve can be computed with at most 1,200 logical qubits and 90 million Toffoli gates, on fewer than half a million physical qubits in minutes, for superconducting hardware with a 0.1% error rate. The circuits are withheld; a zero-knowledge proof of their existence is published.",
+  "src": "“Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations”, arXiv:2603.28846 (v2, Apr 2026)"
+ },
+ "schrottenloher2026": {
+  "who": "Schrottenloher (2026)",
+  "what": "A preprint by an author outside the Babbush team giving open circuits for the same computation. It reports logical qubit counts about 1.5% above, and gate counts 6.5% to 10% below, those stated for the withheld circuits.",
+  "src": "“Optimized Point Addition Circuits for Elliptic Curve Discrete Logarithms”, arXiv:2606.02235 (2026)"
+ },
+ "willow2024": {
+  "who": "Google Quantum AI and collaborators (2024)",
+  "what": "A peer-reviewed demonstration of quantum error correction improving as the code grows. A single logical memory qubit encoded on 101 physical qubits had an error of 0.143% per correction cycle, and each increase in code size cut the error by about half.",
+  "src": "“Quantum error correction below the surface code threshold”, Nature (2024), doi:10.1038/s41586-024-08449-y"
+ },
+ "aggarwal2018": {
+  "who": "Aggarwal, Brennen, Lee, Santha and Tomamichel (2018)",
+  "what": "A peer-reviewed assessment of quantum attacks on Bitcoin. Specialised mining hardware is fast enough that quantum search offers no near-term advantage in mining, while the signature scheme is the component at risk.",
+  "src": "“Quantum Attacks on Bitcoin, and How to Protect Against Them”, Ledger 3 (2018), doi:10.5195/ledger.2018.127"
+ },
+ "fips204": {
+  "who": "National Institute of Standards and Technology (2024)",
+  "what": "The United States standard for the lattice-based signature scheme ML-DSA. At its smallest parameter set, ML-DSA-44, a public key is 1,312 bytes and a signature 2,420 bytes.",
+  "src": "FIPS 204, “Module-Lattice-Based Digital Signature Standard”, NIST, 13 Aug 2024, doi:10.6028/NIST.FIPS.204"
+ },
+ "fips205": {
+  "who": "National Institute of Standards and Technology (2024, hash-based standard)",
+  "what": "The United States standard for the hash-based signature scheme SLH-DSA. At the small 128-bit parameter set a public key is 32 bytes and a signature 7,856 bytes.",
+  "src": "FIPS 205, “Stateless Hash-Based Digital Signature Standard”, NIST, 13 Aug 2024, doi:10.6028/NIST.FIPS.205"
+ },
+ "darky2026": {
+  "who": "Darky (bitcoindev mailing list, 2026)",
+  "what": "A post describing a test-network prototype of quantum-safe opcodes on top of the BIP 360 output type. It measures a one-input, one-output payment at 444 weight units with today's Taproot key path, 1,986 with Falcon-512, 4,156 with ML-DSA-44 and 8,307 with SLH-DSA-128s. The author calls it unaudited and unfit for real funds.",
+  "src": "bitcoindev mailing list thread, 4 and 9 Dec 2026, https://groups.google.com/g/bitcoindev/c/Zq8d4cpe_-k"
+ },
+ "bip360": {
+  "who": "Beast, Heilman and Duke (2026)",
+  "what": "The draft proposal for a Bitcoin output type, Pay-to-Merkle-Root, that never reveals a public key before spending. Its text states that it adds no post-quantum signature scheme (a separate proposal may follow), gives no activation method, and protects against attacks on long-exposed keys but not on keys exposed while a transaction waits for confirmation.",
+  "src": "BIP 360, “Pay-to-Merkle-Root (P2MR)”, draft v0.12.1, 24 Jul 2026, https://raw.githubusercontent.com/bitcoin/bips/master/bip-0360.mediawiki"
+ },
+ "nist8547": {
+  "who": "Moody, Perlner, Regenscheid, Robinson and Cooper (NIST, 2026)",
+  "what": "The United States standards agency's transition plan for quantum-vulnerable cryptography in federal systems. ECDSA, EdDSA and RSA signatures are to be deprecated after 2030 and disallowed after 2035.",
+  "src": "NIST IR 8547, “Transition to Post-Quantum Cryptography Standards”, Oct 2026, https://nvlpubs.nist.gov/nistpubs/ir/2026/NIST.IR.8547.pdf"
+ },
+ "ts2106": {
+  "who": "Haim and others (bitcoindev mailing list, 2025)",
+  "what": "A mailing-list proposal to widen Bitcoin's 32-bit block timestamp, which overflows in February 2106, to 64 bits by hard fork. The discussion reached no agreement.",
+  "src": "“Year 2106 Timestamp Overflow – Proposal for uint64 Migration”, bitcoindev mailing list, Dec 2025, https://groups.google.com/g/bitcoindev/c/PHZEIRb04RY"
+ },
+ "ethforks": {
+  "who": "ethereum.org (fork timeline, read 2026)",
+  "what": "The Ethereum project's own list of its network upgrades: about twenty dated entries from Frontier on 30 July 2015 to Fusaka on 3 December 2025, including the launch, several forks that only delayed a difficulty increase, and the 2022 switch to proof of stake. It records that a contract was drained of over 3.6 million ETH and that the fork of 20 July 2016 moved the funds to a recovery contract, after which dissenting miners continued as Ethereum Classic.",
+  "src": "“Timeline of all Ethereum forks”, ethereum.org, https://ethereum.org/ethereum-forks.md"
+ },
+ "bitwise2026": {
+  "who": "Crypto Briefing (press report, August 2026)",
+  "what": "A press article relaying a statement attributed to the fund manager Bitwise that Coinbase is custodian for nine of the eleven United States spot bitcoin exchange-traded funds, holding roughly four-fifths of their assets. The original statement was not located.",
+  "src": "Crypto Briefing article on spot ETF custody, 4 Aug 2026, https://cryptobriefing.com/coinbase-dominates-spot-etf-custody/"
+ },
+ "treasuries2026": {
+  "who": "BitcoinTreasuries.net (aggregator, read December 2026)",
+  "what": "A public tally of disclosed bitcoin holdings. On 11 December 2026 it listed 1,589,940 BTC with funds and exchanges, 1,239,004 with public companies (Strategy holding 853,000), 645,654 with governments, 373,158 in decentralised finance and other, and 201,884 with private companies. Self-reported and unaudited.",
+  "src": "BitcoinTreasuries.net front page, stored copy of 11 Dec 2026, https://bitcointreasuries.net/"
+ },
+ "krombholz2016": {
+  "who": "Krombholz, Judmayer, Gusenbauer and Weippl (2016)",
+  "what": "A survey of 990 Bitcoin users about how they manage coins and keys. About 22% reported having lost bitcoin through security breaches or their own errors, and nearly half used web-hosted wallets.",
+  "src": "“The Other Side of the Coin: User Experiences with Bitcoin Security and Privacy”, Financial Cryptography 2016, doi:10.1007/978-3-662-54970-4_33"
+ },
+ "river2025": {
+  "who": "CryptoSlate (press report on a River study, January 2025)",
+  "what": "A press summary of a study by the bitcoin company River estimating that about 1.6 million BTC have been lost through self-custody, using bands of inactivity weighted by assumed probabilities of loss. River's own report was not opened.",
+  "src": "CryptoSlate summary of a River study, 15 Jan 2025, https://cryptoslate.com/insights/river-study-suggests-over-1-5-billion-in-bitcoin-lost-to-self-custody"
+ },
+ "fortune2017": {
+  "who": "Roberts and Rapp (Fortune, 2017)",
+  "what": "A press report of an estimate by the tracing company Chainalysis that between 2.78 and 3.79 million BTC were already lost, based on how long coins had sat unmoved and assumed loss rates by age. The method was not published.",
+  "src": "Fortune, 25 Nov 2017, https://fortune.com/crypto/2017/11/25/lost-bitcoins"
+ },
+ "todd2022": {
+  "who": "Todd (bitcoin-dev mailing list, 2022)",
+  "what": "A mailing-list argument that if coins are lost at a constant rate, a fixed perpetual issuance does not inflate supply without limit: supply converges to the level at which yearly losses equal yearly issuance.",
+  "src": "bitcoin-dev mailing list post, 9 Jul 2022, https://gnusha.org/pi/bitcoindev/YsmbKPrsM0wKXAYQ@petertodd.org"
+ },
+ "bip148": {
+  "who": "Shaolin Fry (2017)",
+  "what": "The user-activated soft fork proposal of 2017. Nodes running it would, from 1 August 2017, reject any block that did not signal for Segregated Witness. Segregated Witness locked in and activated that month and the mandatory rule lapsed.",
+  "src": "BIP 148, “Mandatory activation of segwit deployment”, 2017, https://bips.dev/148/"
+ },
+ "ctv2026": {
+  "who": "1440000bytes (Delving Bitcoin forum, 2026)",
+  "what": "A forum post of 9 February 2026 announcing activation software for BIP 119: signalling on bit 5 from 30 March 2026 to 30 March 2027, a 90% threshold (1,815 of 2,016 blocks) and a minimum activation height of 1,001,952. Replies through October 2026 question community readiness; none reports any signalling.",
+  "src": "“BIP 119 CTV activation client”, Delving Bitcoin, 9 Feb 2026, https://delvingbitcoin.org/t/bip-119-ctv-activation-client/2242"
+ },
+ "theblock2026": {
+  "who": "The Block (press report, November 2026)",
+  "what": "A press report that the Liquid Federation announced full backing on 3 November 2026. It says the attacker kept about 600 BTC after Blockstream refused a demand for a 10% bounty, and that a federation board member said Blockstream supplied replacement deposits of 50, 300 and 250 BTC.",
+  "src": "The Block, 3 Nov 2026, https://theblock.co/news/ecosystems/2026-11-03-liquid-network-restores-full-bitcoin-backing-following-exploit-432387"
+ },
+ "qcr2026": {
+  "who": "Abdel-Kareem (Quantum Computing Report, 2026)",
+  "what": "A trade-press report of a claim by the company Quantinuum: a distance-7 colour-code memory on its Helios trapped-ion processor, 73 physical qubits per block, with a logical error of 5.0 in a million per correction round. It cites a company technical report and preprint, which were not opened.",
+  "src": "Quantum Computing Report, 19 Oct 2026, https://quantumcomputingreport.com/quantinuum-demonstrates-99-9995-logical-memory-fidelity-on-helios-trapped-ion-processor/"
+ },
+ "devs2026": {
+  "who": "Bitcoin Magazine (press report, December 2026)",
+  "what": "A report of a statement signed on 3 December 2026 by nine Bitcoin developers as individuals: making post-quantum signatures available in Bitcoin is their top priority, proposals for a scheme, its script integration and at least one output type are planned by the end of January 2027, and a hash-based scheme is being looked at.",
+  "src": "Bitcoin Magazine, Dec 2026, https://bitcoinmagazine.com/news/bitcoin-developers-post-quantum-signatures"
+ }
+}
 </script>
 <script>
 // citation database — add an entry per chip:
@@ -616,10 +1091,37 @@ function buildChecks(){
   const expSign = signpostReq ? forecasts.length : withSignpost;
   c.push(["Consistency: every FORECAST has a dated signpost", withSignpost, [expSign, expSign]]);
   c.push(["Consistency: all forecast probabilities lie in ["+pctMin+","+pctMax+"]", outOfRange, [0, 0]]);
+  // NUMERIC CLAIMS — declarative, single-sourced from avenues.json ("checks" -> "numeric").
+  // verification/verify_numbers.py evaluates the SAME {label, expr, lo, hi} entries with the
+  // SAME closed vocabulary, so this page and CI cannot disagree about a number.
+  (RULES.numeric || []).forEach(n => c.push([n.label, evalClaim(n.expr), [n.lo, n.hi]]));
   return c;
 }
+// Closed claim vocabulary (mirror of verify_numbers.py): numbers, + - * / **, parentheses,
+// and the names in CLAIM_FNS. Every token is checked before the expression is evaluated.
+const CLAIM_FNS = {
+  sqrt: Math.sqrt,
+  exp: Math.exp,
+  pi: Math.PI,
+  sin_deg: d => Math.sin(d * Math.PI / 180),
+  asin_deg: x => Math.asin(x) * 180 / Math.PI
+};
+function evalClaim(expr){
+  const tok = /\s*(\d+\.?\d*(?:[eE][+-]?\d+)?|\*\*|[-+*/(),]|[a-z_]+)/y;
+  let pos = 0;
+  while(pos < expr.length){
+    if(expr.slice(pos).trim() === '') break;
+    tok.lastIndex = pos;
+    const m = tok.exec(expr);
+    if(!m) throw new Error('illegal token in claim expression: ' + expr);
+    if(/^[a-z_]/.test(m[1]) && !(m[1] in CLAIM_FNS)) throw new Error('name not in claim vocabulary: ' + m[1]);
+    pos = tok.lastIndex;
+  }
+  const names = Object.keys(CLAIM_FNS);
+  return Number(new Function(...names, '"use strict"; return (' + expr + ');')(...names.map(k => CLAIM_FNS[k])));
+}
 
-const fmt = v => v >= 1e4 ? v.toExponential(2) : (Number.isInteger(v) ? String(v) : v.toFixed(4));
+const fmt = v => v >= 1e4 ? v.toExponential(2) : (Number.isInteger(v) ? String(v) : Number(v.toPrecision(4)).toString());
 const runBtn = document.getElementById('run');
 const logEl  = document.getElementById('log');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -682,11 +1184,11 @@ fetch('provenance.json').then(r=>r.json()).then(p=>{
     d.href='verify.html';
   } else if(isIndex){
     var cd=p.concept_doi||'';
-    if(!cd || cd.indexOf('TODO')===0){ v.textContent='DOI after first release'; d.href='https://github.com/YOURUSER/YOURREPO'; }
+    if(!cd || cd.indexOf('TODO')===0){ v.textContent='DOI after first release'; d.href='https://github.com/m4gr4th34/dossier-BTC-001'; }
     else { d.href='https://doi.org/'+cd; v.textContent=cd+' \u2197'; }
   } else if(!p.version_doi || p.version_doi.indexOf('TODO')===0){
     v.textContent='DOI after first release';
-    d.href='https://github.com/YOURUSER/YOURREPO';
+    d.href='https://github.com/m4gr4th34/dossier-BTC-001';
   } else {
     d.href='https://doi.org/'+p.version_doi; v.textContent=p.version_doi+' \u2197';
   }
@@ -761,7 +1263,7 @@ fetch('provenance.json').then(r=>r.json()).then(p=>{
   // drafts are never baked, so they still fall through to the generic fallback below.
   if(document.querySelector('#pv-doi[data-doi-baked]')) return;
   document.getElementById('pv-doi-v').textContent='see repository \u2197';
-  document.getElementById('pv-doi').href='https://github.com/YOURUSER/YOURREPO';});
+  document.getElementById('pv-doi').href='https://github.com/m4gr4th34/dossier-BTC-001';});
 </script>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Figure, full size" aria-hidden="true">
   <img id="lbx-img" alt="">
